@@ -1,0 +1,8 @@
+key,pages,chars,title_word_hit,verdict
+antbench,36,120042,1.0,TITLE_MATCH
+finqa,14,54695,1.0,TITLE_MATCH
+finverbench,37,106504,1.0,TITLE_MATCH
+pyramathbench,31,104439,1.0,TITLE_MATCH
+questbench,49,126459,1.0,TITLE_MATCH
+tatqa,11,47279,0.0,CHECK_MANUALLY
+text_and_math,18,67388,1.0,TITLE_MATCH

@@ -1,0 +1,8 @@
+key,title,url,pdf_url,status,sha256_16
+finqa,FinQA,https://finqasite.github.io/,https://arxiv.org/pdf/2109.00122,FULLTEXT_DOWNLOADED,ce0c8b8f525be9c9
+tatqa,TAT-QA,https://aclanthology.org/2021.acl-long.254/,https://aclanthology.org/2021.acl-long.254.pdf,FULLTEXT_DOWNLOADED,173a6509a599c4e9
+antbench,AnTBench,https://aclanthology.org/2026.findings-emnlp.1039/,https://aclanthology.org/2026.findings-emnlp.1039.pdf,FULLTEXT_DOWNLOADED,e7663faf60398771
+finverbench,FinVerBench,https://arxiv.org/abs/2605.29586,https://arxiv.org/pdf/2605.29586,FULLTEXT_DOWNLOADED,32dff1ee0a417795
+questbench,QuestBench,https://arxiv.org/abs/2503.22674,https://arxiv.org/pdf/2503.22674,FULLTEXT_DOWNLOADED,b31478f1eea31e99
+pyramathbench,PyraMathBench,https://aclanthology.org/2026.findings-acl.1869/,https://aclanthology.org/2026.findings-acl.1869.pdf,FULLTEXT_DOWNLOADED,2fe9f448b6201478
+text_and_math,Disentangling Text and Math,https://aclanthology.org/2025.findings-acl.656/,https://aclanthology.org/2025.findings-acl.656.pdf,FULLTEXT_DOWNLOADED,7ed2a6bfa2fde37c
