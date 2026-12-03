@@ -9,6 +9,12 @@ amendments:
   reason: 'Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); V1c wording aligned to V1;
     parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; outcome distribution reported with every
     headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened.'
+- n: 2
+  date: '2026-12-03'
+  prior_lock_sha256: f1bdf411065b10534a4d55c029ad8e7b655172f2fd816aa50c5d5b780483809f
+  reason: 'Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports (per-variant,
+    confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses a precision
+    that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.'
 research_question: Can language models preserve exactly the numerical information supported by a document when qualifications, rounding, dependencies and missing inputs change what can be inferred?
 scope_limits:
 - Synthetic a-b controlled-natural-language items only; this pilot cannot support the document-grounding claim (C2).

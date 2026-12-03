@@ -17,3 +17,6 @@ Open before launch: user sign-off on 24x8 vs 32x6, two-annotator audit (>=60 ite
 
 ## 2026-12-03 Amendment 1 to pilot_v1 (no model calls yet)
 Codex 6.1 medium review (docs/reviews/codex_round1_raw.md) found real defects; fixed and re-locked (configs/pilot/LOCK.json, old lock kept as LOCK.v1.json). Summary and dispositions: docs/reviews/codex_round1_summary.md. Autonomy granted by the user the same day: use judgement, ARIS/Codex 6.1 medium, push periodically.
+
+## 2026-12-03 Amendment 2 to pilot_v1 (no model calls yet)
+After Codex round 2 (review-stage/round2_raw.md: A=2, B=6 not ready). See configs/pilot/protocol.yaml amendments, LOCK.v2.json. New design docs: docs/document_layer_protocol.md, docs/confirmation_design.md. GPU benchmark deferred while another session's processes hold 5.6 GB of the 8 GB GPU.

@@ -9,6 +9,10 @@ from precisiontrap.bench import snapshot_dir
 ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--precision", choices=["bf16", "nf4"], required=True); a = ap.parse_args()
 proto = preflight(ROOT)
 m = [x for x in proto["models"] if a.model.lower() in (x["family"].lower(), x["id"].lower())]; assert len(m) == 1; m = m[0]
+prop = ROOT / "artifacts/manifests/hardware_freeze_proposal.json"
+if not prop.exists(): sys.exit("no hardware freeze proposal: run scripts/benchmark_hardware.py --propose and record the amendment first")
+pm = [x for x in json.loads(prop.read_text())["models"] if x["model"] == m["id"]][0]
+if not pm["measured"] or pm["precision"] != a.precision: sys.exit(f"--precision {a.precision} contradicts the hardware freeze ({pm['precision']}, measured={pm['measured']})")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 snap = str(snapshot_dir(m["id"], m["revision"])); tok = AutoTokenizer.from_pretrained(snap); d = proto["decoding"]; torch.manual_seed(d["seed"])

@@ -51,7 +51,6 @@ def run(model, precision, proto):
             with torch.no_grad(): out = mdl.generate(ids, max_new_tokens=cap, min_new_tokens=cap if forced else 0, do_sample=False, pad_token_id=tok.pad_token_id or tok.eos_token_id)
             torch.cuda.synchronize(); n = out.shape[1] - ids.shape[1]; dt = time.time() - a
             ended = bool((out[0, ids.shape[1]:] == tok.eos_token_id).any()) if tok.eos_token_id is not None else None
-            with open(ledger, "a", encoding="utf-8") as f: f.write(json.dumps(dict(t=time.time(), model=model["id"], precision=precision, kind="benchmark")) + "\n")
             return n, dt, ended
         base = tok(chat("Summarize the following filing. " + "Revenue rose 3 percent. " * 700), return_tensors="pt", truncation=True, max_length=lim).input_ids
         ids = base[:, :lim].to("cuda"); assert ids.shape[1] <= lim

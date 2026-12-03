@@ -6,10 +6,16 @@
    "date": "2026-12-03",
    "prior_lock_sha256": "5e24f8769b0d79841bc71317c83ac6a00f775b1993c745800285c761d178b274",
    "reason": "Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); V1c wording aligned to V1; parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; outcome distribution reported with every headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-03",
+   "prior_lock_sha256": "f1bdf411065b10534a4d55c029ad8e7b655172f2fd816aa50c5d5b780483809f",
+   "reason": "Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt."
   }
  ],
  "files": {
-  "configs/pilot/protocol.yaml": "a3c0e87788296a31a2fbfb6105529b329a75d61b058592523f8127e41fb11b2f",
+  "configs/pilot/protocol.yaml": "1e1282c0b4e5485695e516c48b0eed0d6f6b9d5247ec7b643ca5df7dc5c76141",
   "configs/pilot/pilot_items.jsonl": "9fa8b65919c245b14d67afd9304efe7782c84fbb05d0303e67703c6f22c6d181",
   "configs/pilot/pilot_prompts.jsonl": "e8e2cc969a231e0027ad57f93f5fe017ec147539e0645b183e09cb555bef3f51",
   "src/precisiontrap/gold/exact.py": "58fac25770166cf5468c6e809a5bb3ccc45cef132d75f6e1244d582c6c69d9ee",
@@ -17,11 +23,11 @@
   "src/precisiontrap/rendering.py": "e75cd4b154661c36a5ab11a486d32ec2620242ecb0ab705e705af05453fd47b9",
   "src/precisiontrap/evaluation/scoring.py": "494dadc5d23be2172d47c54c4fc81d54d48a89f4efc3a33ceeb66ecb1ba3140b",
   "src/precisiontrap/data/manifest.py": "2f907536483654c16a2fdb560df50378e59cddf95ceef23125a34b25a7d73ef1",
-  "src/precisiontrap/runner_guard.py": "a13a6521637e1568e47a01ac569e9c262c375083d6b29e708be5cc0548a8fd5c",
-  "src/precisiontrap/runner.py": "f9c78c0f11fd42f1c23033ad16642d67b4b7dcf3bb5248dcecb292d464e7a079",
-  "src/precisiontrap/analysis.py": "c0ab444ea55f099ac6978345570c0def770633aa6b19d4a74270645363a70989",
-  "scripts/run_experiment.py": "2f68dfae0ba54d49d251694a5e46cccc6f498f2eb8747e005fbe8bc3e98c3875",
-  "scripts/analyse_results.py": "a587a92921e92c2d9a00162d05a8addfd143d19b1691c0a8906a57669d06c31e",
-  "scripts/freeze_pilot.py": "9b454d995ba19dc132e4ab0d020f0c5eae4577f7e4682289af3bf4d381f7afbe"
+  "src/precisiontrap/runner_guard.py": "8a0c79e30bf06bbd24b18825a190cd6da949382407d25a7bb468bcbaebb54fd3",
+  "src/precisiontrap/runner.py": "a010caedc7edddc91cab14ecc3f35c0bdb3b7bf5d16eb281d553a8e63a49684d",
+  "src/precisiontrap/analysis.py": "3f29879431841110c9337ba758671e6e4f11b2dcf45be16702d2bec5fbef4e51",
+  "scripts/run_experiment.py": "58296b31d8076cc54ced188a0201eb922c1a7d70855b0522217024bf2b048f16",
+  "scripts/analyse_results.py": "9ad5675df574967550492e0b6f43a70f1d34e5102bc03f8f1b585c4d3fded614",
+  "scripts/freeze_pilot.py": "a0bc546d459f751d19c518dfaebd679b74a0065d208be00b3442540326025335"
  }
 }

@@ -18,13 +18,16 @@ def run(prompts, model, generate, out_path, budget: CallBudget, precision, only_
         if only_arms and pr["arm"] not in only_arms: continue
         key = (model, pr["arm"], pr["item_id"])
         if key in done: continue
-        attempts, rec = 0, None
+        # Reservations without a cached output are INTERRUPTED attempts (process died mid-call): each counts as one failed
+        # infrastructure attempt, so a restart resumes through the declared retry allowance and never exceeds 3 attempts per call.
+        attempts, rec = budget.attempts(model, pr["arm"], pr["item_id"]), None
         while attempts <= 2:
             budget.reserve("primary" if attempts == 0 else "retry", model, pr["arm"], pr["item_id"])
             try:
                 g = generate(pr["prompt"]); rec = dict(g, status="ok"); break
             except InfrastructureError as e:
                 rec = dict(status="infrastructure_failure", error=str(e)[:200]); attempts += 1
+        if rec is None: rec = dict(status="infrastructure_failure", error="interrupted attempts exhausted the retry allowance")
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(dict(model=model, arm=pr["arm"], item_id=pr["item_id"], precision=precision, attempts=attempts + (rec["status"] == "ok"), t=time.time(), **rec)) + "\n"); f.flush()
         n_new += 1
