@@ -14,4 +14,4 @@ else:
     else:
         ag, p = au.write_adjudication(ROOT, A, B, json.loads((D / "audit_key.json").read_text()))
         print(json.dumps({k: v for k, v in ag.items() if k != "to_adjudicate"}, indent=1, default=str)); print(len(ag["to_adjudicate"]), "rows to adjudicate ->", p)
-        print(au.adjudication_status(ROOT, ag["n"]))
+        print(au.adjudication_status(ROOT, set(json.loads((D / 'audit_key.json').read_text()))))

@@ -14,18 +14,20 @@ Identified set of a linear target over a convex polytope is a closed-where-finit
 from __future__ import annotations
 from dataclasses import dataclass, field
 from fractions import Fraction as F
-from decimal import Decimal
+import re
 
 class UnsupportedDomain(Exception): pass
 
+_NUM = re.compile(r"[+-]?\d{1,30}(\.\d{1,30})?|[+-]?\d{1,30}/\d{1,30}")
 def parse_rational(v) -> F:
-    """Exact parse of ints, Fractions and decimal/fraction strings. Floats are refused (binary rounding)."""
+    """Exact parse of ints, Fractions and plain decimal / a/b strings (<=30 digits). Floats are refused (binary rounding);
+    exponent notation is refused (a model answer like '1e400000000' must be a parse failure, not a hang)."""
     if isinstance(v, bool) or isinstance(v, float): raise TypeError(f"refusing float/bool {v!r}; pass a decimal string")
     if isinstance(v, (int, F)): return F(v)
     if isinstance(v, str):
         s = v.strip().replace(",", "")
-        try: return F(s)
-        except (ValueError, ZeroDivisionError): return F(Decimal(s))
+        if not _NUM.fullmatch(s): raise ValueError(f"not a plain decimal or fraction: {v[:40]!r}")
+        return F(s)
     raise TypeError(f"cannot parse {v!r}")
 
 @dataclass

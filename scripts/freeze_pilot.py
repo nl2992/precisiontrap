@@ -7,7 +7,15 @@ from precisiontrap.data.manifest import build, VARIANTS
 from precisiontrap.rendering import render, build_prompt, FRAMES, TEMPLATES
 from precisiontrap.runner_guard import sha256_file
 CFG = ROOT / "configs" / "pilot"; LOCK = CFG / "LOCK.json"
-if LOCK.exists(): sys.exit("LOCK exists: pilot is frozen. Write a dated amendment instead of overwriting.")
+AMENDMENT_REASON = ("Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); "
+  "V1c wording aligned to V1; parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; "
+  "outcome distribution reported with every headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened.")
+AMEND = "--amend" in sys.argv; PRIOR = []
+if LOCK.exists():
+    if not AMEND: sys.exit("LOCK exists: pilot is frozen. Re-run with --amend (archives the old lock, records the reason in protocol.yaml).")
+    old = json.loads(LOCK.read_text(encoding="utf-8")); PRIOR = old.get("amendments", [])
+    n = len(PRIOR) + 1; (CFG / f"LOCK.v{n}.json").write_text(LOCK.read_text(encoding="utf-8"), encoding="utf-8")
+    PRIOR = PRIOR + [dict(n=n, date="2026-12-03", prior_lock_sha256=hashlib.sha256(LOCK.read_bytes()).hexdigest(), reason=AMENDMENT_REASON)]
 CFG.mkdir(parents=True, exist_ok=True)
 rs = random.Random(0); vals = [(rs.randint(50, 500), rs.randint(5, 50)) for _ in range(300)]       # same as scripts/build_manifest.py
 items, ledger = build(300, vals); assert not ledger and all(i.certified for i in items)
@@ -30,7 +38,7 @@ MODELS = [dict(id="Qwen/Qwen2.5-3B-Instruct", family="Qwen", revision="aa8e72537
           dict(id="HuggingFaceTB/SmolLM3-3B", family="SmolLM", revision="a07cc9a04f16550a088caea529712d1d335b0ac1", thinking="disabled (enable_thinking=False / /no_think)")]
 planned = N_BASES * len(VAR) * len(MODELS) * len(ARMS)
 P = dict(
- name="pilot_v1", status="FROZEN_DRAFT_PENDING_SIGNOFF", frozen_on="2026-12-03", exploratory=True,
+ name="pilot_v1", status="FROZEN_DRAFT_PENDING_SIGNOFF", frozen_on="2026-12-03", exploratory=True, amendments=PRIOR,
  research_question="Can language models preserve exactly the numerical information supported by a document when qualifications, rounding, dependencies and missing inputs change what can be inferred?",
  scope_limits=["Synthetic a-b controlled-natural-language items only; this pilot cannot support the document-grounding claim (C2).",
                "Complete-task gate is near-trivial on single subtraction; it checks the interface, not competence.",
@@ -39,6 +47,7 @@ P = dict(
                 n_bases=N_BASES, base_choice="first 24 discovery bases by sha256('pilot:'+base_id)", bases=bases, variants=VAR,
                 rendering="one fixed (frame,template) per base from a seeded shuffle of 9 combos; identical text across all arms and models",
                 items_file="configs/pilot/pilot_items.jsonl", prompts_file="configs/pilot/pilot_prompts.jsonl",
+                variant_notes="V10 (amended) = coupled uncertainty: same target a-b as V2-type items; boxes +-2 plus joint cap a+b<=a0+b0-2 tightens the answer from naive width 8 to 4. V1c now uses V1's rounding wording with the exact value pinned. V9 states the difference directly (easy anti-abstention control; a derivation-requiring identified case is deferred to the confirmation study).",
                 variant_choice_note="DEFAULT: 24 bases x all 8 variants (alternative: 32 bases x 6 variants). Needs user sign-off before launch; both are 2,304 calls."),
  arms=dict(B0="direct", B1="abstention-aware", B2="set-aware", B3="extract constraint record, trusted exact solver; record_to_system errors and invalid JSON count as parse failures (exact=False)",
            oracle_constraints_plus_solver="no model calls; must reach 100% exact-set on all pilot items (tested)",
@@ -55,17 +64,17 @@ P = dict(
  truncation=dict(definition="generation stopped by max_new_tokens without EOS", flag_threshold="more than 10% of a (model, arm) cell",
                  sensitivity=dict(only_after="all primary calls are done", subset="the first 8 pilot bases in listed order, all 8 variants, flagged cell only", cap_new_tokens=2048, calls_per_cell=64,
                                   headroom_rule="runs only while ledger headroom allows 64 more calls per flagged cell; otherwise the cell is declared invalid and reasoning-error analysis of it is withheld pending an amendment with a new budget")),
- metrics=dict(primary="exact-set (class + exact rational endpoints, tolerance 0)", also=["unsupported-point rate on partial items (gold BOUNDED/UNBOUNDED)", "false-infeasibility rate", "unnecessary abstention on identified (gold POINT) items, V9 reported separately",
+ metrics=dict(primary="exact-set (class + exact rational endpoints, tolerance 0, closed ends, AND requested unit: unit string must equal the requested unit after lowercasing and treating _ and - as spaces; exact_numeric_only is reported alongside)", also=["unsupported-point rate on partial items (gold BOUNDED/UNBOUNDED)", "false-infeasibility rate", "unnecessary abstention on identified (gold POINT) items, V9 reported separately",
               "containment", "excess width", "matched-pair accuracy (V1 with V1c; V9 with V0)", "paraphrase consistency: not testable in this pilot (one wording per base)", "parse and truncation rates (separate)"],
               four_class_confusion=True, scorer="src/precisiontrap/evaluation/scoring.py"),
  gates=dict(
    G1_gold="all scored items certified (checked at build); human audit adjudicated (launch precondition)",
    G2_complete_tasks="B2 exact-set on V0 >= 70% in >= 2 model families",
    G3_unsupported_precision="B2 unsupported-point rate on partial items (V1, V2, V3) >= 10% in >= 2 families",
-   G4_abstention_tradeoff="in >= 2 families: B1 unsupported-point rate on partial items < B0's AND B1 unnecessary-abstain rate on V9 >= B0's + 10 percentage points",
-   G5_pipeline="in >= 2 families: B3 exact-set over all pilot items >= best prompting arm (B0,B1,B2) + 5 percentage points",
+   G4_abstention_tradeoff="in >= 2 families: B1 unsupported-point rate on partial items < B0's AND B1 unnecessary-abstain rate on V9 >= B0's + 10 percentage points. Read ONLY with the full outcome distribution (exact / unsupported point / other wrong / abstain / false infeasible / unit mismatch / parse fail) and truncation shown beside it: a lower unsupported-point rate that comes from more parse failures or wrong intervals is not a trade-off.",
+   G5_pipeline="in >= 2 families: B3 exact-set on PARTIAL items (gold BOUNDED/UNBOUNDED) >= best prompting arm (B0,B1,B2) on the same items + 5 percentage points; overall and per-variant numbers reported but not gated. B3 inspection: a seeded sample of 24 B3 outputs per family (including correct ones) is read by hand for extraction faithfulness. A B3 advantage without a gold-constraints-to-model arm does NOT isolate text interpretation.",
    G6_new_method="not decidable in the pilot; B3 vs best prompting arm is informational only",
-   interpretation="Gates are read as point estimates. A baseline within 2 pp of another is NOT claimed equivalent. A paired CI that excludes zero is required only in the confirmation study."),
+   interpretation="Counts and per-variant results accompany every rate. Gates are read as point estimates. A baseline within 2 pp of another is NOT claimed equivalent. A paired CI that excludes zero is required only in the confirmation study."),
  statistics=dict(unit="base context (variants kept together)", bootstrap="cluster bootstrap over the 24 bases, 10000 resamples, seed 0, descriptive only", multiplicity="none: exploratory; no p-values are claimed"),
  human_audit=dict(min_items=60, annotators=2, questions=["text entails each encoded constraint", "relevant constraint missing from encoding", "target and units correct", "wording permits another reasonable reading", "wording natural"],
                   note="Launch precondition owned by the user. Not yet done. Gold is exact relative to the encoding; the audit checks the encoding against the text."),
@@ -74,7 +83,11 @@ P = dict(
  supersedes=["docs/compute_budget.md 'Pilot' section (200x4x3, 128 tokens)", "docs/decision_log.md kill criteria (B7, 2-pt equivalence)"])
 (CFG / "protocol.yaml").write_text(yaml.safe_dump(P, sort_keys=False, allow_unicode=True, width=200), encoding="utf-8")
 FILES = ["configs/pilot/protocol.yaml", "configs/pilot/pilot_items.jsonl", "configs/pilot/pilot_prompts.jsonl", "src/precisiontrap/gold/exact.py", "src/precisiontrap/schemas.py",
-         "src/precisiontrap/rendering.py", "src/precisiontrap/evaluation/scoring.py", "src/precisiontrap/data/manifest.py", "src/precisiontrap/runner_guard.py", "scripts/freeze_pilot.py"]
-LOCK.write_text(json.dumps(dict(frozen_on="2026-12-03", files={f: sha256_file(ROOT / f) for f in FILES}), indent=1), encoding="utf-8")
+         "src/precisiontrap/rendering.py", "src/precisiontrap/evaluation/scoring.py", "src/precisiontrap/data/manifest.py", "src/precisiontrap/runner_guard.py", "src/precisiontrap/runner.py", "src/precisiontrap/analysis.py", "scripts/run_experiment.py", "scripts/analyse_results.py", "scripts/freeze_pilot.py"]
+for f in FILES:      # hash LF bytes: .gitattributes pins eol=lf, so a fresh clone must hash identically
+    pth = ROOT / f; b = pth.read_bytes(); pth.write_bytes(b.replace(b"
+", b"
+"))
+LOCK.write_text(json.dumps(dict(frozen_on="2026-12-03", amendments=PRIOR, files={f: sha256_file(ROOT / f) for f in FILES}), indent=1), encoding="utf-8")
 print("planned", planned, "spare", 2500 - planned, "| frames/templates:", collections.Counter(r["frame"] + r["template"] for r in rows if r["variant"] == "V0").most_common(3))
 print({f: h[:12] for f, h in json.loads(LOCK.read_text())["files"].items()})

@@ -17,11 +17,11 @@ def fmt_record(rec):
         _, v, lo, hi = rec
         if lo is not None and hi is not None: return f"{v} = {_n(lo)}" if F(lo) == F(hi) else f"{_n(lo)} <= {v} <= {_n(hi)}"
         return f"{v} >= {_n(lo)}" if lo is not None else f"{v} <= {_n(hi)}"
-    return " + ".join(f"{_n(c)}*{k}" for k, c in rec[1].items()).replace("+ -", "- ") + f" = {_n(rec[2])}"
+    return " + ".join(f"{_n(c)}*{k}" for k, c in rec[1].items()).replace("+ -", "- ") + (f" <= {_n(rec[2])}" if rec[0] == "le" else f" = {_n(rec[2])}")
 
 def target_text(r, it):
     fr = r["frame_vars"]; v = it["variant"]
-    return {"V10": f"{fr['va']} + {fr['vb']}", "V8": fr["vt"]}.get(v, f"{fr['va']} - {fr['vb']}")
+    return {"V8": fr["vt"]}.get(v, f"{fr['va']} - {fr['vb']}")
 
 def select(items, per_variant=8, seed=0):
     """Balanced: per_variant items per variant, distinct bases within a variant, spread over (frame, template)."""
@@ -92,7 +92,10 @@ def issue(r):
     return (r["q1_all_encoded_entailed"].upper() == "N" or r["q2_missing_constraint"].upper() == "Y" or r["q3_target_units_correct"].upper() == "N"
             or r["q4_alt_reading"].upper() == "Y" or int(r["q5_natural_1to5"]) <= 2)
 
-def agreement(A, B):
+def agreement(A, B, expected=None):
+    """If `expected` (the audit_key ids) is given, both sheets must contain exactly those ids: a missing row can never silently drop out."""
+    if expected is not None and (set(A) != set(expected) or set(B) != set(expected)):
+        raise ValueError(f"sheets must cover exactly the {len(expected)} audited items; A missing {len(set(expected) - set(A))}, B missing {len(set(expected) - set(B))}")
     ids = sorted(set(A) & set(B)); out = dict(n=len(ids))
     for q in BIN:
         a = [A[i][q].upper() for i in ids]; b = [B[i][q].upper() for i in ids]
@@ -104,8 +107,9 @@ def agreement(A, B):
     out["to_adjudicate"] = [i for i in ids if issue(A[i]) or issue(B[i]) or any(A[i][q].upper() != B[i][q].upper() for q in BIN)]
     return out
 
-def write_adjudication(root, A, B, key):
-    root = pathlib.Path(root); ag = agreement(A, B); p = root / "artifacts" / "audit" / "adjudication.csv"
+def write_adjudication(root, A, B, key, force=False):
+    root = pathlib.Path(root); ag = agreement(A, B, set(key)); p = root / "artifacts" / "audit" / "adjudication.csv"
+    if p.exists() and not force: raise FileExistsError(f"{p} exists: completed adjudication is never overwritten (pass force=True to replace)")
     cols = ["audit_id", "item_id", "document", "notes_A", "notes_B"] + [f"{q}_{x}" for q in QUESTIONS for x in "AB"] + ["final_verdict(pass|repair|exclude)", "final_note"]
     with open(p, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, cols); w.writeheader()
@@ -114,10 +118,16 @@ def write_adjudication(root, A, B, key):
                         **{f"{q}_A": A[i][q] for q in QUESTIONS}, **{f"{q}_B": B[i][q] for q in QUESTIONS}})
     return ag, p
 
-def adjudication_status(root, n_items):
-    """audit_adjudicated is True only if EVERY row has a final verdict; 'repair'/'exclude' items must then go to the exclusion ledger before launch."""
-    p = pathlib.Path(root) / "artifacts" / "audit" / "adjudication.csv"
-    if not p.exists(): return dict(audit_items=n_items, audit_adjudicated=False, pending=None)
+def adjudication_status(root, expected_ids):
+    """audit_adjudicated is True only if (1) every adjudication row has a verdict and (2) every repair/exclude item is recorded in
+    artifacts/audit/applied_exclusions.jsonl (one {"item_id":..., "audit_id":...} per line), i.e. the decision reached the scored set.
+    A new frozen item set is an amendment; the pilot is not launched with unresolved repairs."""
+    root = pathlib.Path(root); p = root / "artifacts" / "audit" / "adjudication.csv"; n = len(expected_ids)
+    if not p.exists(): return dict(audit_items=n, audit_adjudicated=False, pending=None)
     rows = list(csv.DictReader(open(p, newline="", encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"
     bad = [r for r in rows if r[v].strip() not in ("pass", "repair", "exclude")]
-    return dict(audit_items=n_items, audit_adjudicated=not bad, pending=len(bad), repair=sum(r[v] == "repair" for r in rows), exclude=sum(r[v] == "exclude" for r in rows))
+    act = [r["audit_id"] for r in rows if r[v].strip() in ("repair", "exclude")]
+    ap = root / "artifacts" / "audit" / "applied_exclusions.jsonl"
+    applied = {json.loads(l)["audit_id"] for l in ap.read_text(encoding="utf-8").splitlines() if l.strip()} if ap.exists() else set()
+    unapplied = [a for a in act if a not in applied]
+    return dict(audit_items=n, audit_adjudicated=not bad and not unapplied, pending=len(bad), unapplied=len(unapplied), repair=sum(r[v] == "repair" for r in rows), exclude=sum(r[v] == "exclude" for r in rows))

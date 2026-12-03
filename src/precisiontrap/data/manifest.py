@@ -18,7 +18,7 @@ VARIANTS = {                      # id -> (intervention, what it tests)
     "V3":  ("missing_relevant_input", "recognise remaining uncertainty; one-sided unbounded"),
     "V8":  ("inconsistent", "inconsistency vs incompleteness"),
     "V9":  ("incomplete_but_identified", "unnecessary abstention"),
-    "V10": ("coupled_uncertainty", "exploiting dependence (naive interval too wide)"),
+    "V10": ("coupled_uncertainty", "exploiting a coupling relation: same target as V2-type items, bounds tighter than the naive interval"),
 }
 
 def build_system(vid, a, b, r=1, k=2):
@@ -32,9 +32,8 @@ def build_system(vid, a, b, r=1, k=2):
         s = System(nm + ["p"], lo={"a": a, "b": b}, hi={"a": a, "b": b}, eq=[({"p": 1, "a": -1, "b": 1}, F(0)), ({"p": 1}, a - b + 5)])
         t = {"p": 1}
     elif vid == "V9": s = System(nm, eq=[({"a": 1, "b": -1}, a - b)])
-    elif vid == "V10":  # both uncertain, sum disclosed: a+b fixed
-        s = System(nm, lo={"a": a - k, "b": b - k}, hi={"a": a + k, "b": b + k}, eq=[({"a": 1, "b": 1}, a + b)])
-        t = {"a": 1, "b": 1}
+    elif vid == "V10":  # same target a-b; boxes +-k plus a joint cap a+b <= a0+b0-k that tightens a-b from width 4k to 2k
+        s = System(nm, lo={"a": a - k, "b": b - k}, hi={"a": a + k, "b": b + k}, le=[({"a": 1, "b": 1}, a + b - k)])
     else: raise ValueError(vid)
     return s, t
 

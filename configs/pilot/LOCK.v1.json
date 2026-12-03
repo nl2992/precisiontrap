@@ -1,0 +1,15 @@
+{
+ "frozen_on": "2026-12-03",
+ "files": {
+  "configs/pilot/protocol.yaml": "4948bb285b6cd591d345e2dae93008845b5ea99c9e294fdb4a734194aa6763c6",
+  "configs/pilot/pilot_items.jsonl": "ca8e9758c2be085a18c8c3441d96bc37d140eb4259726178cc96ae466f44c80d",
+  "configs/pilot/pilot_prompts.jsonl": "cb6f523e82a4c05e0e477bb0ed04c210d65d331305983f6d1feb169d0908cfae",
+  "src/precisiontrap/gold/exact.py": "1ebffe3c2c7c829cc4a39bad2ce05c25aa7f9e4ff3aceea2a8799bcfc6adeaa9",
+  "src/precisiontrap/schemas.py": "005ec337ad357dd8ae352d9da6a3d95f8973a5f285fb01c82a88cfd27c8f1007",
+  "src/precisiontrap/rendering.py": "8e32c10f3d3b464b06e6d1946774cc2ddc3e39f281516498c2eefa14dfccb435",
+  "src/precisiontrap/evaluation/scoring.py": "013199bb13a145c2e26922ff41404f8f5207ce0d5aba3c8f0a92f6b5424ff297",
+  "src/precisiontrap/data/manifest.py": "24eeb6f61e2b8878191174aa02298ec3685bedc6cea2192c4f766338df089d2c",
+  "src/precisiontrap/runner_guard.py": "58bda3c6e3f4b745a3138731c61cb214f75df9c6f1665e461890d0c36370d92e",
+  "scripts/freeze_pilot.py": "02e9c5954041265f75a720d7deaca1179b1baeb8476c20bb0cce05b0b67b3b07"
+ }
+}

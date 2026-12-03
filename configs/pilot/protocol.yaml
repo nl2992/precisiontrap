@@ -2,6 +2,13 @@ name: pilot_v1
 status: FROZEN_DRAFT_PENDING_SIGNOFF
 frozen_on: '2026-12-03'
 exploratory: true
+amendments:
+- n: 1
+  date: '2026-12-03'
+  prior_lock_sha256: 5e24f8769b0d79841bc71317c83ac6a00f775b1993c745800285c761d178b274
+  reason: 'Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); V1c wording aligned to V1;
+    parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; outcome distribution reported with every
+    headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened.'
 research_question: Can language models preserve exactly the numerical information supported by a document when qualifications, rounding, dependencies and missing inputs change what can be inferred?
 scope_limits:
 - Synthetic a-b controlled-natural-language items only; this pilot cannot support the document-grounding claim (C2).
@@ -50,6 +57,8 @@ selection:
   rendering: one fixed (frame,template) per base from a seeded shuffle of 9 combos; identical text across all arms and models
   items_file: configs/pilot/pilot_items.jsonl
   prompts_file: configs/pilot/pilot_prompts.jsonl
+  variant_notes: 'V10 (amended) = coupled uncertainty: same target a-b as V2-type items; boxes +-2 plus joint cap a+b<=a0+b0-2 tightens the answer from naive width 8 to 4. V1c now uses V1''s rounding wording
+    with the exact value pinned. V9 states the difference directly (easy anti-abstention control; a derivation-requiring identified case is deferred to the confirmation study).'
   variant_choice_note: 'DEFAULT: 24 bases x all 8 variants (alternative: 32 bases x 6 variants). Needs user sign-off before launch; both are 2,304 calls.'
 arms:
   B0: direct
@@ -104,7 +113,8 @@ truncation:
     headroom_rule: runs only while ledger headroom allows 64 more calls per flagged cell; otherwise the cell is declared invalid and reasoning-error analysis of it is withheld pending an amendment with
       a new budget
 metrics:
-  primary: exact-set (class + exact rational endpoints, tolerance 0)
+  primary: 'exact-set (class + exact rational endpoints, tolerance 0, closed ends, AND requested unit: unit string must equal the requested unit after lowercasing and treating _ and - as spaces; exact_numeric_only
+    is reported alongside)'
   also:
   - unsupported-point rate on partial items (gold BOUNDED/UNBOUNDED)
   - false-infeasibility rate
@@ -120,10 +130,15 @@ gates:
   G1_gold: all scored items certified (checked at build); human audit adjudicated (launch precondition)
   G2_complete_tasks: B2 exact-set on V0 >= 70% in >= 2 model families
   G3_unsupported_precision: B2 unsupported-point rate on partial items (V1, V2, V3) >= 10% in >= 2 families
-  G4_abstention_tradeoff: 'in >= 2 families: B1 unsupported-point rate on partial items < B0''s AND B1 unnecessary-abstain rate on V9 >= B0''s + 10 percentage points'
-  G5_pipeline: 'in >= 2 families: B3 exact-set over all pilot items >= best prompting arm (B0,B1,B2) + 5 percentage points'
+  G4_abstention_tradeoff: 'in >= 2 families: B1 unsupported-point rate on partial items < B0''s AND B1 unnecessary-abstain rate on V9 >= B0''s + 10 percentage points. Read ONLY with the full outcome distribution
+    (exact / unsupported point / other wrong / abstain / false infeasible / unit mismatch / parse fail) and truncation shown beside it: a lower unsupported-point rate that comes from more parse failures
+    or wrong intervals is not a trade-off.'
+  G5_pipeline: 'in >= 2 families: B3 exact-set on PARTIAL items (gold BOUNDED/UNBOUNDED) >= best prompting arm (B0,B1,B2) on the same items + 5 percentage points; overall and per-variant numbers reported
+    but not gated. B3 inspection: a seeded sample of 24 B3 outputs per family (including correct ones) is read by hand for extraction faithfulness. A B3 advantage without a gold-constraints-to-model arm
+    does NOT isolate text interpretation.'
   G6_new_method: not decidable in the pilot; B3 vs best prompting arm is informational only
-  interpretation: Gates are read as point estimates. A baseline within 2 pp of another is NOT claimed equivalent. A paired CI that excludes zero is required only in the confirmation study.
+  interpretation: Counts and per-variant results accompany every rate. Gates are read as point estimates. A baseline within 2 pp of another is NOT claimed equivalent. A paired CI that excludes zero is required
+    only in the confirmation study.
 statistics:
   unit: base context (variants kept together)
   bootstrap: cluster bootstrap over the 24 bases, 10000 resamples, seed 0, descriptive only

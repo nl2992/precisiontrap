@@ -14,6 +14,8 @@ def rng_sys(rs, n=3):
 
 def test_floats_refused(): 
     with pytest.raises(TypeError): parse_rational(0.1)
+    for bad in ("1e400000000", "nan", "inf", "0x10", "1" * 40, "1/0x"):
+        with pytest.raises((ValueError, TypeError)): parse_rational(bad)
     assert parse_rational("0.1") == F(1, 10) and parse_rational("1,250.5") == F(2501, 2)
 
 def test_point_bounded_profit():

@@ -48,14 +48,14 @@ def test_oracle_record_roundtrip_through_b3_path():
                     _, var, lo, hi = rec
                     if lo is not None: cons.append(dict(coefficients={var: "1"}, relation=">=", rhs=str(lo), evidence_id=cid))
                     if hi is not None: cons.append(dict(coefficients={var: "1"}, relation="<=", rhs=str(hi), evidence_id=cid))
-                else: cons.append(dict(coefficients={k: str(v) for k, v in rec[1].items()}, relation="=", rhs=str(rec[2]), evidence_id=cid))
+                else: cons.append(dict(coefficients={k: str(v) for k, v in rec[1].items()}, relation="<=" if rec[0] == "le" else "=", rhs=str(rec[2]), evidence_id=cid))
         rec = dict(variables=S0.names, constraints=cons, target={k: str(v) for k, v in t0.items()})
         S, t, errs = record_to_system(rec, {e["id"] for e in r["evidence"]}); assert not errs
         g = identify(S, t); assert g.cls == it["gold_cls"]
     bad = dict(variables=["x"], constraints=[dict(coefficients={"y": "1"}, relation="<", rhs="1", evidence_id="s9")], target={"x": "1"})
     assert record_to_system(bad, {"s1"})[2]
 
-def _ans(it, **k): return parse_response(json.dumps(k))
+def _ans(it, **k): k.setdefault('unit', it['unit']); return parse_response(json.dumps(k))
 def test_scoring_semantics():
     by = {i["variant"]: i for i in ITEMS[:8]}
     b = by["V2"]; lo, hi = b["gold_lo"], b["gold_hi"]                       # BOUNDED
@@ -69,3 +69,17 @@ def test_scoring_semantics():
     inf = by["V8"]; assert score(_ans(inf, kind="inconsistent"), inf)["exact"] and score(_ans(inf, kind="point", lower="5"), inf)["unsupported_point"]
     bad = score(parse_response("garbage"), b); assert not bad["parse_ok"] and not bad["exact"]
     sm = summarize([score(_ans(b, kind="point", lower=mid), b), score(parse_response(""), b)]); assert sm["parse_fail_rate"] == .5 and sm["unsupported_point_on_partial"] == .5
+
+
+def test_review_fixes_parser_and_scoring():
+    from precisiontrap.schemas import record_to_system
+    for bad in ('{"kind":[]}', '{"kind":{"a":1}}', '{"kind":"point","lower":"1","upper":"9"}', '{"kind":"interval","lower":"3","upper":"3","upper_closed":false}',
+                '{"kind":"interval","lower":"x","upper":"2"}', '{"kind":"point","lower":"1e400000000"}'):
+        assert parse_response(bad).status in ("INVALID_SCHEMA", "INVALID_JSON"), bad
+    S, t, errs = record_to_system(dict(variables=["x"], constraints=[dict(coefficients={"x": "oops"}, relation="=", rhs="1", evidence_id="s1")], target={"x": "1"}), {"s1"}); assert errs
+    b = [i for i in ITEMS if i["variant"] == "V2"][0]; lo, hi = b["gold_lo"], b["gold_hi"]
+    ok = score(parse_response(json.dumps(dict(kind="interval", lower=lo, upper=hi, unit="million USD"))), b); assert ok["exact"] and ok["unit_ok"]
+    wu = score(parse_response(json.dumps(dict(kind="interval", lower=lo, upper=hi, unit="USD"))), b); assert not wu["exact"] and wu["exact_numeric_only"]
+    nu = score(parse_response(json.dumps(dict(kind="interval", lower=lo, upper=hi))), b); assert not nu["exact"] and nu["exact_numeric_only"]
+    op = score(parse_response(json.dumps(dict(kind="interval", lower=lo, upper=hi, lower_closed=False, unit="million USD"))), b); assert not op["contains_gold"] and not op["exact"]
+    sm = summarize([ok, wu, score(parse_response("x"), b)]); assert sm["outcomes"] == {"exact": 1, "unit_mismatch": 1, "parse_fail": 1}
