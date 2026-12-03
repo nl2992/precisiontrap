@@ -1,0 +1,21 @@
+{
+ "split": "dev",
+ "n_entries": 883,
+ "eligibility": {
+  "program_not_single_add_subtract": 716,
+  "ELIGIBLE": 69,
+  "redundancy_audit_failed": 43,
+  "operand_a_not_in_table": 37,
+  "percentage_operand": 6,
+  "constant_or_reference_operand": 6,
+  "operand_b_not_in_table": 4,
+  "operand_unparsable_or_equal": 2
+ },
+ "selection_exclusions": {
+  "program_not_single_add_subtract": 105,
+  "d3_quantity_not_inherently_nonnegative": 5,
+  "operand_a_not_in_table": 4,
+  "redundancy_audit_failed": 3,
+  "same_source_document": 4
+ }
+}
