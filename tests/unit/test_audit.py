@@ -48,6 +48,9 @@ def test_exclusion_must_reach_the_frozen_selection(tmp_path):
     st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["still_in_selection"] == 2       # verdicts alone change nothing
     sel = tmp_path / "configs/pilot/pilot_items.jsonl"; drop = {key[r["audit_id"]] for r in rows}
     sel.write_text("".join(l for l in sel.read_text().splitlines(True) if json.loads(l)["item_id"] not in drop))      # the amended selection
+    stale = tmp_path / "configs/pilot/pilot_prompts.jsonl"; stale.write_text(json.dumps(dict(item_id=sorted(drop)[0], arm="B0", prompt="old")) + chr(10))
+    assert au.adjudication_status(tmp_path, key)["still_in_selection"] >= 1                                           # a stale prompt of a removed item still blocks completion
+    stale.write_text("")
     (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[0]["audit_id"])) + chr(10))
     st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["repairs_not_reaudited"] == 1       # the repair still needs its re-audit
     (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[1]["audit_id"], reaudited=True)) + chr(10))

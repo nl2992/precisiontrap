@@ -1,7 +1,7 @@
 ## AAPL/2014/page_38.pdf-2::D0 [D0] REP=formal
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -14,7 +14,7 @@ Constraints:
 ## AAPL/2014/page_38.pdf-2::D0 [D0] REP=prose
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -26,7 +26,7 @@ property plant and equipment net in 2014 was 20624. property plant and equipment
 ## AAPL/2014/page_38.pdf-2::D0 [D0] REP=document
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -67,7 +67,7 @@ cash used in financing activities | $ -37549 ( 37549 ) | $ -16379 ( 16379 ) | $ 
 ## AAPL/2014/page_38.pdf-2::D1 [D1] REP=formal
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -80,7 +80,7 @@ Constraints:
 ## AAPL/2014/page_38.pdf-2::D1 [D1] REP=prose
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -92,7 +92,7 @@ property plant and equipment net in 2014 is shown as 20624; the true value is wi
 ## AAPL/2014/page_38.pdf-2::D1 [D1] REP=document
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -134,7 +134,7 @@ Note: the figure for property plant and equipment net in 2014 is displayed with 
 ## AAPL/2014/page_38.pdf-2::D3 [D3] REP=formal
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -147,7 +147,7 @@ Constraints:
 ## AAPL/2014/page_38.pdf-2::D3 [D3] REP=prose
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -159,7 +159,7 @@ property plant and equipment net in 2014 was 20624. property plant and equipment
 ## AAPL/2014/page_38.pdf-2::D3 [D3] REP=document
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -201,19 +201,19 @@ Note: property plant and equipment net in 2013 is not reported; it cannot be neg
 ## AAPL/2014/page_38.pdf-2::D9 [D9] REP=formal
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
 
 Constraints:
-  {'x1': 1, 'x2': -1} = 4027
+  x1 - x2 = 4027
 ```
 
 ## AAPL/2014/page_38.pdf-2::D9 [D9] REP=prose
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -225,7 +225,7 @@ property plant and equipment net in 2014 and property plant and equipment net in
 ## AAPL/2014/page_38.pdf-2::D9 [D9] REP=document
 ```
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Quantities (filing AAPL/2014, scale: millions):
+Quantities (filing AAPL/2014, scale: millions, basis: as stated in the source):
   x1 = property plant and equipment net in 2014
   x2 = property plant and equipment net in 2013
 The requested value is x1 - x2.
@@ -267,7 +267,7 @@ Note: property plant and equipment net in 2014 and property plant and equipment 
 ## JPM/2013/page_209.pdf-2::D0 [D0] REP=formal
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -280,7 +280,7 @@ Constraints:
 ## JPM/2013/page_209.pdf-2::D0 [D0] REP=prose
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -292,7 +292,7 @@ trading assets 2013 debt and equity instruments in 2013 was 340449. trading liab
 ## JPM/2013/page_209.pdf-2::D0 [D0] REP=document
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -330,7 +330,7 @@ elections include the following : 2022 loans purchased or originated as part of 
 ## JPM/2013/page_209.pdf-2::D1 [D1] REP=formal
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -343,7 +343,7 @@ Constraints:
 ## JPM/2013/page_209.pdf-2::D1 [D1] REP=prose
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -355,7 +355,7 @@ trading assets 2013 debt and equity instruments in 2013 is shown as 340449; the 
 ## JPM/2013/page_209.pdf-2::D1 [D1] REP=document
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -394,7 +394,7 @@ Note: the figure for trading assets 2013 debt and equity instruments in 2013 is 
 ## JPM/2013/page_209.pdf-2::D3 [D3] REP=formal
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -407,7 +407,7 @@ Constraints:
 ## JPM/2013/page_209.pdf-2::D3 [D3] REP=prose
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -419,7 +419,7 @@ trading assets 2013 debt and equity instruments in 2013 was 340449. trading liab
 ## JPM/2013/page_209.pdf-2::D3 [D3] REP=document
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -458,19 +458,19 @@ Note: trading liabilities 2013 debt and equity instruments ( a ) in 2013 is not 
 ## JPM/2013/page_209.pdf-2::D9 [D9] REP=formal
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
 
 Constraints:
-  {'x1': 1, 'x2': -1} = 262743
+  x1 - x2 = 262743
 ```
 
 ## JPM/2013/page_209.pdf-2::D9 [D9] REP=prose
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.
@@ -482,7 +482,7 @@ trading assets 2013 debt and equity instruments in 2013 and trading liabilities 
 ## JPM/2013/page_209.pdf-2::D9 [D9] REP=document
 ```
 Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
-Quantities (filing JPM/2013, scale: millions):
+Quantities (filing JPM/2013, scale: millions, basis: average balances (as stated in the source)):
   x1 = trading assets 2013 debt and equity instruments in 2013
   x2 = trading liabilities 2013 debt and equity instruments ( a ) in 2013
 The requested value is x1 - x2.

@@ -140,18 +140,20 @@ def scale_of(entry):
 def variables(entry, c):
     """Explicit operand meanings shared by every representation: variable -> quantity, entity/filing, period, scale."""
     (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; sc = scale_of(entry); ent = "/".join(entry["filename"].split("/")[:2])
-    return {"x1": dict(quantity=ra, period=str(ca), filing=ent, scale=sc), "x2": dict(quantity=rb, period=str(cb), filing=ent, scale=sc),
+    ctx = " ".join(list(entry["pre_text"]) + list(entry["post_text"]) + [" ".join(map(str, r)) for r in entry["table"][:2]]).lower()
+    basis = "average balances (as stated in the source)" if "average balance" in ctx or "average" in str(c["label_a"]).lower() else "as stated in the source"
+    return {"basis": basis, "x1": dict(quantity=ra, period=str(ca), filing=ent, scale=sc), "x2": dict(quantity=rb, period=str(cb), filing=ent, scale=sc),
             "target": ("x1 + x2" if c["op"] == "add" else "x1 - x2")}
 
 def stimulus(item, rep):
     """Prompt body for one representation (formal | prose | document). All three carry the same question, variable meanings, scale and target definition."""
     V = item["variables"]; NL = chr(10)
-    head = (f"Question: {item['question']}" + NL + f"Quantities (filing {V['x1']['filing']}, scale: {V['x1']['scale']}):" + NL
+    head = (f"Question: {item['question']}" + NL + f"Quantities (filing {V['x1']['filing']}, scale: {V['x1']['scale']}, basis: {V['basis']}):" + NL
             + f"  x1 = {V['x1']['quantity']} in {V['x1']['period']}" + NL + f"  x2 = {V['x2']['quantity']} in {V['x2']['period']}" + NL + f"The requested value is {V['target']}." + NL)
     if rep == "document": return head + NL + "Source document:" + NL + item["document"]
     if rep == "prose": return head + NL + "Known information:" + NL + " ".join(item["prose"])
     if rep == "formal":
-        F_ = item["formal"]; lines = [f"  {F_['lo'][k]} <= {k} <= {F_['hi'].get(k, 'unbounded')}" for k in F_["names"] if k in F_["lo"]] + [f"  {c} = {r}" for c, r in F_["eq"]]
+        F_ = item["formal"]; lines = [f"  {F_['lo'][k]} <= {k} <= {F_['hi'].get(k, 'unbounded')}" for k in F_["names"] if k in F_["lo"]] + [f"  {' + '.join(f'{v} * {k}' if v != 1 else k for k, v in c.items()).replace('+ -', '- ').replace('1 * ', '')} = {r}" for c, r in F_["eq"]]
         return head + NL + "Constraints:" + NL + NL.join(lines)
     raise ValueError(rep)
 
