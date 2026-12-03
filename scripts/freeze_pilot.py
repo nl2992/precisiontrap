@@ -7,7 +7,7 @@ from precisiontrap.data.manifest import build, VARIANTS
 from precisiontrap.rendering import render, build_prompt, FRAMES, TEMPLATES
 from precisiontrap.runner_guard import sha256_file
 CFG = ROOT / "configs" / "pilot"; LOCK = CFG / "LOCK.json"
-AMENDMENT_REASON = ("Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, "
+AMENDMENT_REASON = ("Amendment 3 (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, "
   "full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; "
   "run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.")
 AMEND = "--amend" in sys.argv; PRIOR = []
@@ -60,10 +60,9 @@ P = dict(
  frozen_after_hardware_benchmark=dict(
    rule="Before the first scored call run scripts/benchmark_hardware.py per model on the 5 longest pilot prompts; write results to artifacts/manifests. Then record by dated amendment (NOT by editing this file): precision, backend/library versions.",
    precision_rule="bf16 if peak VRAM incl. KV cache <= 7.0 GiB at max_input_tokens+1024; otherwise 4-bit nf4 (bitsandbytes, no double quant). Same rule for every model; the outcome is recorded, not negotiated.",
-   output_cap_rule="Keep 1024 unless a model's benchmark outputs show >10% truncation, in which case the declared sensitivity below applies."),
+   output_cap_rule="Keep 1024. A model whose benchmark or pilot outputs truncate in more than 10% of a cell is declared invalid for that cell (see truncation); raising the cap needs a new amendment."),
  truncation=dict(definition="generation stopped by max_new_tokens without EOS", flag_threshold="more than 10% of a (model, arm) cell",
-                 sensitivity=dict(only_after="all primary calls are done", subset="the first 8 pilot bases in listed order, all 8 variants, flagged cell only", cap_new_tokens=2048, calls_per_cell=64,
-                                  headroom_rule="runs only while ledger headroom allows 64 more calls per flagged cell; otherwise the cell is declared invalid and reasoning-error analysis of it is withheld pending an amendment with a new budget")),
+                 consequence="Amendment 3: the cell's model is INVALID for every gate and its reasoning errors are not analysed. No automatic sensitivity run is part of this protocol (it was promised earlier but never implemented); any larger-cap rerun needs a new dated amendment with its own call budget."),
  metrics=dict(primary="exact-set (class + exact rational endpoints, tolerance 0, closed ends, AND requested unit: unit string must equal the requested unit after lowercasing and treating _ and - as spaces; exact_numeric_only is reported alongside)", also=["unsupported-point rate on partial items (gold BOUNDED/UNBOUNDED)", "false-infeasibility rate", "unnecessary abstention on identified (gold POINT) items, V9 reported separately",
               "containment", "excess width", "matched-pair accuracy (V1 with V1c; V9 with V0)", "paraphrase consistency: not testable in this pilot (one wording per base)", "parse and truncation rates (separate)"],
               four_class_confusion=True, scorer="src/precisiontrap/evaluation/scoring.py"),
@@ -71,7 +70,7 @@ P = dict(
    G1_gold="all scored items certified (checked at build); human audit adjudicated (launch precondition)",
    G2_complete_tasks="B2 exact-set on V0 >= 70% in >= 2 model families",
    G3_unsupported_precision="B2 unsupported-point rate on partial items (V1, V2, V3) >= 10% in >= 2 families",
-   G4_abstention_tradeoff="in >= 2 families: B1 unsupported-point rate on partial items < B0's AND B1 unnecessary-abstain rate on V9 >= B0's + 10 percentage points. Read ONLY with the full outcome distribution (exact / unsupported point / other wrong / abstain / false infeasible / unit mismatch / parse fail) and truncation shown beside it: a lower unsupported-point rate that comes from more parse failures or wrong intervals is not a trade-off.",
+   G4_abstention_tradeoff="in >= 2 families: B1 unsupported-point rate on partial items < B0's AND B1 unnecessary-abstain rate on V9 >= B0's + 10 percentage points. Read ONLY with the full outcome distribution (exact / unsupported point / other wrong / abstain / false infeasible / unit mismatch / parse fail) and truncation shown beside it: a lower unsupported-point rate that comes from more parse failures or wrong intervals is not a trade-off. Amendment 3: if B1's share of parse-fail/other-wrong/false-infeasible outcomes exceeds B0's at all (strict, no tolerance), G4 does NOT pass for that family.",
    G5_pipeline="in >= 2 families: B3 exact-set on PARTIAL items (gold BOUNDED/UNBOUNDED) >= best prompting arm (B0,B1,B2) on the same items + 5 percentage points; overall and per-variant numbers reported but not gated. B3 inspection: a seeded sample of 24 B3 outputs per family (including correct ones) is read by hand for extraction faithfulness. A B3 advantage without a gold-constraints-to-model arm does NOT isolate text interpretation.",
    G6_new_method="not decidable in the pilot; B3 vs best prompting arm is informational only",
    interpretation="Counts and per-variant results accompany every rate. Gates are read as point estimates. A baseline within 2 pp of another is NOT claimed equivalent. A paired CI that excludes zero is required only in the confirmation study."),
