@@ -9,4 +9,6 @@ No paid APIs. Codex-quota/luna-low-effort and hard `--max-calls` rules from the 
 All inference must write append-only, resumable caches under `artifacts/runs/<run_id>/` with a manifest (model revision, prompt version, seed, decoding).
 
 ## Pilot
+> **SUPERSEDED 2026-12-03** by docs/pilot_protocol.md and configs/pilot/protocol.yaml: 24 bases x 8 variants x 3 families x 4 arms = 2,304 calls, hard cap 2,500, 1,024 max new tokens; free disk is now ~43 GB, not 7.9 GB. Text below is kept for history only.
+
 200 source problems x 4 variants x 3 model families = 2,400 generations (<=128 tokens). CPU gold validation runs first (done on synthetic seed).

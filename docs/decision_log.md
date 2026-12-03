@@ -7,3 +7,10 @@ Stop the method claim if: unsupported-point answers are rare (<10% of partial ta
 
 ## 2026-12-02 Phase 0 literature (reader-reported)
 Benchmark claim narrowed to sharp-set gold plus V9; engine exactness claim corrected (tolerance-based). Not independently reviewed yet.
+
+## 2026-12-03 Pilot protocol frozen (draft, pending user sign-off)
+Files: docs/pilot_protocol.md, configs/pilot/protocol.yaml (sha256 4948bb285b6cd591...), pilot_items.jsonl, pilot_prompts.jsonl, LOCK.json (hashes of protocol, items, prompts and the gold/schema/render/scoring/manifest/guard code). Enforced by src/precisiontrap/runner_guard.py. No model calls made.
+**SUPERSEDES** the 2026-12-02 'Kill criteria' above (B7, 2-pt equivalence): they conflict with the staged plan (benchmark/analysis first; equivalence needs a declared margin and interval analysis). Replaced by the gates in configs/pilot/protocol.yaml.
+Gold engine: kill-criterion about independent reproduction is met by exact certificates (src/precisiontrap/gold) plus SciPy cross-checks in tests/unit/test_gold_exact.py.
+Open before launch: user sign-off on 24x8 vs 32x6, two-annotator audit (>=60 items), hardware benchmark and precision freeze, novelty rows C1/C2 still open (SHARPSETBENCH full text unavailable).
+- 2026-12-03: user confirmed the 24 bases x 8 variants design (default in protocol.yaml). Recorded here, not in protocol.yaml, so the lock is unchanged. artifacts/signoff/pilot_v1.json is NOT created yet: human audit and hardware freeze are outstanding.
