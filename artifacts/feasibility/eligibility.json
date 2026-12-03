@@ -4,10 +4,10 @@
  "eligibility": {
   "program_not_single_add_subtract": 716,
   "redundancy_audit_failed": 43,
-  "arithmetic_reconstruction": 40,
+  "arithmetic_reconstruction": 41,
   "operand_a_not_in_table": 37,
   "header_or_row_label_not_clean": 16,
-  "ELIGIBLE": 12,
+  "ELIGIBLE": 11,
   "percentage_operand": 6,
   "constant_or_reference_operand": 6,
   "operand_b_not_in_table": 4,
@@ -15,17 +15,19 @@
   "target_stated_in_text": 1
  },
  "selection_exclusions": {
-  "program_not_single_add_subtract": 577,
-  "header_or_row_label_not_clean": 14,
-  "operand_a_not_in_table": 26,
-  "redundancy_audit_failed": 32,
+  "program_not_single_add_subtract": 716,
+  "header_or_row_label_not_clean": 16,
+  "operand_a_not_in_table": 37,
+  "redundancy_audit_failed": 43,
   "same_company_year": 3,
-  "arithmetic_reconstruction": 36,
-  "percentage_operand": 4,
-  "constant_or_reference_operand": 5,
-  "author_screen_semantics": 3,
+  "arithmetic_reconstruction": 41,
+  "percentage_operand": 6,
+  "constant_or_reference_operand": 6,
+  "author_screen_semantics": 4,
+  "author_screen_component bound": 1,
   "target_stated_in_text": 1,
-  "operand_b_not_in_table": 3,
-  "d3_quantity_not_inherently_nonnegative": 3
+  "operand_b_not_in_table": 4,
+  "author_screen_target fixed": 1,
+  "operand_unparsable_or_equal": 2
  }
 }
