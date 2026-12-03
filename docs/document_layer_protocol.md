@@ -9,7 +9,7 @@ Goal: items whose evidence is a real FinQA/TAT-QA context, with an exact certifi
 
 ## Interventions (each is an explicit edit, listed in the item record; the original is kept)
 - D0 complete: unedited context. Gold POINT.
-- D1 rounding: the operand's table cell is kept, and one sentence is appended: "The figure for <row>, <column> is rounded to the nearest unit; the true value is within 0.5 of the displayed value." Closed interval +-0.5. Bare "about" / "approximately" is NEVER given an invented tolerance: no item uses it without an explicit numeric tolerance.
+- D1 rounding: the operand's table cell is kept, and one sentence is appended: "The figure for <row>, <column> is displayed with limited precision; the true value is within 0.5 of the displayed value." (no claim about rounding rules) Closed interval +-0.5. Bare "about" / "approximately" is NEVER given an invented tolerance: no item uses it without an explicit numeric tolerance.
 - D3 missing input: the operand's cell is replaced by "n/a" and one sentence states it cannot be negative. Gold UNBOUNDED one-sided.
 - D9 identified-despite-gaps: both operands' cells become "n/a" and one sentence states the exact difference (the answer is derivable but neither operand is). Gold POINT.
 (Deferred to confirmation: inconsistent, coupled-uncoupled pair with identical boxes, a derivation-requiring identified case where the stated relation involves a third quantity.)
@@ -22,7 +22,7 @@ Goal: items whose evidence is a real FinQA/TAT-QA context, with an exact certifi
 ## Grouping and splits
 Group by company-year (e.g. AMT/2005), not page: all pages of a filing share a group and at most one source per group enters the set. The feasibility set is drawn from **FinQA dev**, which is DEVELOPMENT data here (train was not fully downloadable). It is used to build and debug the layer, never for confirmatory claims. FinQA test and TAT-QA stay untouched until the confirmation design is frozen.
 
-Screening budget: 18 of 883 dev entries are eligible after all filters (25 more were rejected specifically for arithmetic reconstruction; about 2% yield), so 300 confirmatory candidates would need roughly 10,000 entries screened; the FinQA test split alone cannot supply that, so the confirmation size must be set from the achievable yield, not the other way round. Every manual screen exclusion (`SCREEN_EXCLUDE` in `doc_layer.py`) is an author screen, not an independent audit.
+Yield (development split, 883 entries): 11 automatic candidates after every filter; after company-year grouping and author screening 2 sources remain (AAPL/2014 p38; JPM/2013 p209 q2), 8 items, all unaudited. This is a TINY FEASIBILITY EXEMPLAR set. It shows the construction works and where it fails; it does not estimate scalable yield, variance or breadth. The implemented program class is exactly one add or subtract of two table cells; broader programs are out of scope. Every manual exclusion (`SCREEN_EXCLUDE`) is an author screen, not an independent audit. The shared definitions (`variables`, `stimulus`) fix the quantity, period, scale and basis for all three representations, so the study measures interpretation GIVEN that mapping, not discovery of the relevant operands.
 
 ## Audit
 Every document item is checked by two annotators with the same five questions as the synthetic audit plus: (6) does any other part of the context state or imply a value for the edited quantity? (7) is the target (and period) unambiguous? Disagreements are adjudicated; failed items are excluded in the ledger.

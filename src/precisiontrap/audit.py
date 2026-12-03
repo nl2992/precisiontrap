@@ -130,7 +130,8 @@ def adjudication_status(root, key):
     uncovered = sorted(flagged - have); bad = [r for r in rows if r[v].strip() not in ("pass", "repair", "exclude")]
     sel = {json.loads(l)["item_id"] for l in (root / "configs/pilot/pilot_items.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
     act = [r for r in rows if r[v].strip() in ("repair", "exclude")]
-    still_scored = [r["audit_id"] for r in act if key[r["audit_id"]] in sel]
+    pf0 = root / "configs/pilot/pilot_prompts.jsonl"; pr0 = {json.loads(l)["item_id"] for l in pf0.read_text(encoding="utf-8").splitlines() if l.strip()} if pf0.exists() else set()
+    still_scored = [r["audit_id"] for r in act if key[r["audit_id"]] in sel or key[r["audit_id"]] in pr0]         # removed from items AND prompts (the runner consumes prompts)
     ap = D / "applied_exclusions.jsonl"
     applied = {j["audit_id"]: j for j in (json.loads(l) for l in ap.read_text(encoding="utf-8").splitlines() if l.strip())} if ap.exists() else {}
     pf_ = root / "configs/pilot/pilot_prompts.jsonl"; pr = {json.loads(l)["item_id"] for l in pf_.read_text(encoding="utf-8").splitlines() if l.strip()} if pf_.exists() else set()

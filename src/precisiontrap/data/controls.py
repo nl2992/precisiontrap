@@ -4,21 +4,28 @@
 from fractions import Fraction as F
 from ..gold.exact import System, identify
 
-def derivation_identified(x, y, b):
-    x, y, b = F(x), F(y), F(b)
-    S = System(["a", "b", "x", "y"], lo={"x": x, "y": y, "b": b}, hi={"x": x, "y": y, "b": b}, eq=[({"a": 1, "x": -1, "y": -1}, F(0))])
-    return S, {"a": 1, "b": -1}
+def derivation_identified(total, c):
+    """Identified despite unresolved inputs: a and b are NOT individually known; only a + b = total and c are stated; the target a + b - c needs one derivation step."""
+    total, c = F(total), F(c)
+    S = System(["a", "b", "c"], lo={"c": c}, hi={"c": c}, eq=[({"a": 1, "b": 1}, total)])
+    return S, {"a": 1, "b": 1, "c": -1}
 
 def uncoupled_v10(a, b, k=2):
     a, b, k = F(a), F(b), F(k)
     return System(["a", "b"], lo={"a": a - k, "b": b - k}, hi={"a": a + k, "b": b + k}), {"a": 1, "b": -1}
 
+def render(S, t, name):
+    """Model-facing constraint text for a control system (same layout as the document-layer formal representation)."""
+    NL = chr(10); term = lambda cf: " ".join((("+ " if v > 0 else "- ") + (f"{abs(v)} * " if abs(v) != 1 else "") + k) for k, v in cf.items()).lstrip("+ ").strip()
+    lines = [f"  {S.lo[k]} <= {k} <= {S.hi.get(k, 'unbounded')}" for k in S.names if k in S.lo] + [f"  {term(cf)} = {r}" for cf, r in S.eq] + [f"  {term(cf)} <= {r}" for cf, r in S.le]
+    return f"Control {name}. The requested value is {term(t)}." + NL + "Constraints:" + NL + NL.join(lines)
+
 def build(vals):
-    """vals: list of (a, b) integers -> list of control item dicts with certified gold."""
+    """vals: list of (a, b) integers -> control item dicts with certified gold and model-facing text; the systems stay reproducible from (a, b)."""
     out = []
     for i, (a, b) in enumerate(vals):
-        x = a // 2; y = a - x
-        for cid, (S, t) in (("derivation_identified", derivation_identified(x, y, b)), ("uncoupled_v10", uncoupled_v10(a, b))):
+        pairs = (("derivation_identified", derivation_identified(a + b, b // 2)), ("uncoupled_v10", uncoupled_v10(a, b)))
+        for cid, (S, t) in pairs:
             g = identify(S, t); assert g.certified
-            out.append(dict(item_id=f"ctl{i}::{cid}", control=cid, a=a, b=b, gold_cls=g.cls, gold_lo=None if g.lo is None else str(g.lo), gold_hi=None if g.hi is None else str(g.hi)))
+            out.append(dict(item_id=f"ctl{i}::{cid}", control=cid, a=a, b=b, gold_cls=g.cls, gold_lo=None if g.lo is None else str(g.lo), gold_hi=None if g.hi is None else str(g.hi), text=render(S, t, cid)))
     return out
