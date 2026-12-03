@@ -13,6 +13,6 @@ out = ROOT / "artifacts" / "feasibility"; out.mkdir(parents=True, exist_ok=True)
 (out / "eligibility.json").write_text(json.dumps(dict(split=split, n_entries=len(entries), eligibility=dict(elig.most_common()), selection_exclusions=excl), indent=1), encoding="utf-8")
 md = [f"# Feasibility review sheet ({split}, {len({i['source_id'] for i in items})} sources, {len(items)} items)\nJudge TEXT vs the stated gold. For each item: is the formal system entailed by the document, does anything else in the context state the edited quantity, is the target/period unambiguous?\n"]
 for i in items:
-    md.append(f"## {i['item_id']}  [{i['variant']}]  gold={i['gold_cls']} [{i['gold_lo']}, {i['gold_hi']}] lo_inf={i['gold_lo_inf']}\nQuestion: {i['question']}\nEdits: {i['edits']}\n\nPROSE: {' '.join(i['prose'])}\n\nDOCUMENT:\n```\n{i['document'][:2500]}\n```\n")
+    md.append(f"## {i['item_id']}  [{i['variant']}]  gold={i['gold_cls']} [{i['gold_lo']}, {i['gold_hi']}] lo_inf={i['gold_lo_inf']}\nQuestion: {i['question']}\nEdits: {i['edits']}\n\nPROSE: {' '.join(i['prose'])}\n\nDOCUMENT:\n```\n{i["document"]}\n```\n")
 (out / "review.md").write_text("\n".join(md), encoding="utf-8")
 print(f"entries={len(entries)} eligible={elig['ELIGIBLE']} items={len(items)}"); print(dict(elig.most_common(8)))

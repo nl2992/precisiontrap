@@ -121,7 +121,8 @@ def prose(c, v):
     if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
     return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
 
-SCREEN_EXCLUDE = {}      # source id -> "reason: detail" after author screening of the review sheet (NOT an independent audit); filled below by scripts/build_feasibility.py
+SCREEN_EXCLUDE = {"AMT/2005/page_85.pdf-1": "recoverable: removed debt derivable from other table lines (round-3 review)",
+                  "APTV/2014/page_49.pdf-3": "semantics: highest/lowest return over a series, not a two-operand period difference"}      # source id -> "reason: detail" after author screening of the review sheet (NOT an independent audit); filled below by scripts/build_feasibility.py
 
 def build_items(entries, n_sources, seed_key=lambda e: e["id"]):
     """Deterministic: first n_sources eligible entries in sorted-id order (grouped by source filename: at most one entry per filename). Returns (items, exclusions)."""

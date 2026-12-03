@@ -8,3 +8,6 @@ Two scores are requested each round: (A) top-venue paper readiness, (B) research
 
 ## Round 2 actions (Amendment 2, LOCK.v2.json)
 Analysis refuses partial/duplicate runs, G3 uses V1/V2/V3, 10000 bootstrap, full exports, truncation-invalid gates, G4 interpretation flag; runner recovers interrupted reservations (tested); audit adjudication status verifies the frozen selection and re-audit of repairs (tested with real flagged items); run_experiment binds precision to the hardware freeze; benchmark ledger one entry per attempt; docs/document_layer_protocol.md and docs/confirmation_design.md written. Pending: feasibility set from FinQA train; hardware benchmark (GPU busy with another session's jobs: 5.6 GB used by pids 44664/10552).
+
+| Round 3 | gpt-6.1-sol medium | A=2, B=6 | not ready | runner/ledger fixed; doc-layer validity, grouping/power, audit linkage, G4/truncation, novelty docs open |
+| Round 3 fixes (partial) | - | - | - | reconstruction audit, header check, company-year grouping, author-screen exclusions (AMT p85, APTV p49), untruncated review.md |
