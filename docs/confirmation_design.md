@@ -12,10 +12,10 @@ Primary question: does presenting equivalent evidence as a real document (rather
 
 Estimand: for each independent company-year group g, d_g = (D-minus-F accuracy gap on qualified items) minus (the same gap on unqualified items), averaged with equal weight over groups; D1 and D3 enter with equal weight per group, and a group missing a variant contributes only the contrasts it has (reported). One primary model family is named before the run; other models are secondary and not pooled.
 
-Detectable effect at 80% power, two-sided alpha 0.05: about 2.8 * s / sqrt(G), where s is the SD of d_g. Taking s = 0.5 (bounded rates, conservative for a paired design) gives: G = 25 -> 0.28; G = 50 -> 0.20; G = 100 -> 0.14; G = 200 -> 0.10.
+Detectable effect at 80% power, two-sided alpha 0.05: about 2.8 * s / sqrt(G), where s is the SD of d_g. Taking s = 0.5 as a planning assumption (not a bound: the difference-in-differences can range from -2 to 2; re-estimate s from development data and show sensitivity at s = 0.7) gives: G = 25 -> 0.28; G = 50 -> 0.20; G = 100 -> 0.14; G = 200 -> 0.10.
 
 Supply: the dev screen yields about 12 to 18 eligible sources in 883 entries (1.4 to 2%), with fewer after human audit. FinQA test (about 1,147 entries) would give roughly 15 to 25 groups, so only differences of about 0.3 or more are detectable from FinQA alone. A confirmatory claim at G >= 100 would need an extra source (TAT-QA, not yet validated) or a looser but still audited extraction. Until that supply exists the document layer is a pilot-scale diagnostic and no confirmatory claim is pre-committed.
 
-Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at 8 items per group and 4 arms that is 96 calls per group per model, so G = 100 costs about 9,600 calls per model. The capable-model subset is capped at 25 groups (2,400 calls). Both caps are proposals pending a dated freeze.
+Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at 8 items per group and 4 call-bearing arms that is 32 calls per group per model (the oracle arm needs none), so G = 100 costs about 3,200 calls per model and a capable-model subset capped at 25 groups costs 800. Both caps are proposals pending a dated freeze.
 
 Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.

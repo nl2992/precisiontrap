@@ -63,3 +63,9 @@ def test_target_stated_in_text_is_rejected():
     e = entry(); e["post_text"] = list(e.get("post_text", [])) + ["operating profits were 94 million lower in 2010"]; e["table"] = [["", "2010"], ["revenue", "5829"], ["cost", "5735"]]
     e["answer"] = "94"
     c, why = candidate(e); assert c is None
+
+
+def test_duplicated_percent_rendering():
+    from precisiontrap.data.doc_layer import norm_num
+    from fractions import Fraction as F
+    assert norm_num("14% ( 14 % )") == F(14) and norm_num("100% ( 100 % )") == F(100)

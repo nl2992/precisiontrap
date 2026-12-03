@@ -12,6 +12,8 @@ def norm_num(tok):
     t = tok.strip()
     m = re.fullmatch(r"-?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*\(\s*\$?\s*([\d,]+(?:\.\d+)?)\s*\)", t)         # duplicated rendering "-1035 ( 1035 )": one negative number, not 10351035
     if m and m.group(1) == m.group(2): return -F(m.group(1).replace(",", ""))
+    m = re.fullmatch(r"\(?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*%?\s*\)?\s*\(\s*\$?\s*([\d,]+(?:\.\d+)?)\s*%?\s*\)", t)       # "14% ( 14 % )": duplicated positive rendering
+    if m and m.group(1) == m.group(2): return F(m.group(1).replace(",", ""))
     neg = t.startswith("(") and t.endswith(")") or t.startswith("-")
     t = re.sub(r"[()$%\s,\-]", "", t)
     if not re.fullmatch(r"\d+(\.\d+)?", t): return None
@@ -126,7 +128,11 @@ def prose(c, v):
     if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
     return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
 
-SCREEN_EXCLUDE = {"JPM/2013/page_209.pdf-1": "semantics: compound question (ratio-style phrasing), not a plain two-operand difference",
+SCREEN_EXCLUDE = {"IP/2009/page_37.pdf-3": "target fixed: prose enumerates the components summing to the change (round-5)",
+                  "MRO/2011/page_73.pdf-4": "semantics: revenue minus pretax income is not cost of goods sold (round-5)",
+                  "PNC/2009/page_46.pdf-2": "reconstructible: rating shares reconstruct both operands (round-5)",
+                  "C/2008/page_102.pdf-2": "component bound: total capital includes retained tier 1 value (round-5)",
+                  "JPM/2013/page_209.pdf-1": "semantics: compound question (ratio-style phrasing), not a plain two-operand difference",
                   "MRO/2011/page_73.pdf-2": "semantics: question asks for a level, program is a derived sum; operand meaning unclear",
                   "IP/2005/page_19.pdf-1": "target stated: text says operating profits were $117 million lower, fixing the requested change (round-4 review)",
                   "AMT/2005/page_85.pdf-1": "recoverable: removed debt derivable from other table lines (round-3 review)",
