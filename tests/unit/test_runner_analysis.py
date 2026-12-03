@@ -81,6 +81,20 @@ def test_coverage_gates_and_truncation():
 
 def test_g4_blocked_when_confounded():
     from precisiontrap.analysis import gates
-    def row(m, arm, variant, gold, outcome_kind):
-        return dict(model=m, arm=arm, variant=variant, gold_cls=gold, truncated=False, **outcome_kind)
-    import inspect; assert "confounded" in inspect.getsource(gates)
+    def mk(conf):
+        rows = []
+        for m in ("M1", "M2"):
+            for arm in ("B0", "B1", "B2", "B3"):
+                for i in range(10):
+                    v = "V9" if i < 5 else "V2"; ident = v == "V9"
+                    r = dict(model=m, arm=arm, variant=v, gold_cls="POINT" if ident else "BOUNDED", truncated=False, parse_ok=True, exact=False, exact_numeric_only=False, unit_ok=True,
+                             false_infeasible=False, answered_class="POINT", unsupported_point=(not ident and arm != "B1"), unnecessary_abstain=(ident and arm == "B1"), contains_gold=False)
+                    if arm == "B1" and ident: r["answered_class"] = "ABSTAIN"
+                    if arm == "B1" and not ident:
+                        if conf: r["parse_ok"] = False                  # lower unsupported-point rate bought with parse failures
+                        else: r["answered_class"] = "ABSTAIN"
+                    rows.append(r)
+        return rows
+    ok, bad = gates(mk(False)), gates(mk(True))
+    assert ok["G4"]["families_passing"] == 2 and ok["G4"]["passed"]
+    assert bad["G4"]["families_passing"] == 0 and not bad["G4"]["passed"] and any("G4" in k for k in bad["notes"])

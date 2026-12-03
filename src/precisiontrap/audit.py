@@ -133,7 +133,10 @@ def adjudication_status(root, key):
     still_scored = [r["audit_id"] for r in act if key[r["audit_id"]] in sel]
     ap = D / "applied_exclusions.jsonl"
     applied = {j["audit_id"]: j for j in (json.loads(l) for l in ap.read_text(encoding="utf-8").splitlines() if l.strip())} if ap.exists() else {}
-    unreaudited = [r["audit_id"] for r in act if r[v].strip() == "repair" and not applied.get(r["audit_id"], {}).get("reaudited")]
+    def repaired_ok(j):         # a repair needs a NAMED replacement that is in the amended selection AND has a completed pass from two annotators
+        rep = j.get("replacement_item_id"); au = j.get("replacement_audit") or {}
+        return bool(j.get("reaudited") and rep and rep in sel and rep != j.get("item_id_removed") and au.get("verdict") == "pass" and len(set(au.get("annotators", []))) >= 2)
+    unreaudited = [r["audit_id"] for r in act if r[v].strip() == "repair" and not repaired_ok(applied.get(r["audit_id"], {}))]
     ok = not uncovered and not bad and not still_scored and not unreaudited
     return dict(audit_items=n, audit_adjudicated=ok, pending=len(bad), uncovered=len(uncovered), still_in_selection=len(still_scored), repairs_not_reaudited=len(unreaudited),
                 repair=sum(r[v] == "repair" for r in rows), exclude=sum(r[v] == "exclude" for r in rows))

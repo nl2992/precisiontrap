@@ -51,5 +51,12 @@ def test_exclusion_must_reach_the_frozen_selection(tmp_path):
     (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[0]["audit_id"])) + chr(10))
     st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["repairs_not_reaudited"] == 1       # the repair still needs its re-audit
     (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[1]["audit_id"], reaudited=True)) + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # a bare reaudited=true flag is no longer enough
+    keep = next(json.loads(l)["item_id"] for l in sel.read_text().splitlines() if l.strip())
+    bad = dict(audit_id=rows[1]["audit_id"], reaudited=True, replacement_item_id="NOT_IN_SELECTION", replacement_audit=dict(verdict="pass", annotators=["A", "B"]))
+    (out / "applied_exclusions.jsonl").write_text(json.dumps(bad) + chr(10)); assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]
+    bad["replacement_item_id"] = keep; bad["replacement_audit"] = dict(verdict="pass", annotators=["A"]); (out / "applied_exclusions.jsonl").write_text(json.dumps(bad) + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # one annotator is not a completed audit
+    bad["replacement_audit"] = dict(verdict="pass", annotators=["A", "B"]); (out / "applied_exclusions.jsonl").write_text(json.dumps(bad) + chr(10))
     assert au.adjudication_status(tmp_path, key)["audit_adjudicated"] is True
     rows2 = rows[:1]; _save(p, {0: rows2[0]}); assert au.adjudication_status(tmp_path, key)["uncovered"] == 1                  # a dropped flagged row is detected
