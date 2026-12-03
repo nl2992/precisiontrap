@@ -2,7 +2,7 @@
 Goal: items whose evidence is a real FinQA/TAT-QA context, with an exact certified answer set, and three **equivalent** representations of the same formal system, so a document penalty can be separated from a reasoning penalty. Status: protocol + a small feasibility set (see `scripts/build_feasibility.py`, `artifacts/feasibility/`). Nothing here is confirmatory.
 
 ## Eligibility (exclusion criteria are recorded, never silently applied)
-- Source program is a chain of `add` / `subtract` over 2-3 operands, each a number that appears in the context table or text. Programs with `divide`, `multiply` by a non-constant, `exp`, percentages-of-total, or table aggregates (`table_sum`, ...) are out of scope for v0 (linear only; ratios need a separately validated extension).
+Eligibility: the FinQA program must be exactly one add or subtract of two table cells (implemented; longer chains are out of scope).
 - Each operand must occur as exactly one numeric token in the **whole supplied context** (pre-text, table, post-text). If the same value occurs elsewhere (a repeated figure, a rounded copy, a derived total), the item is excluded by the redundancy audit: editing one occurrence would leave an exact value that contradicts the intended intervention.
 - Units and scale: the answer unit is "document units" (the table's stated scale); items whose scale or period is ambiguous between operands are excluded.
 - The source answer must equal the recomputed program result (checked), and the program must not rely on a constant (`const_*`).
@@ -26,3 +26,6 @@ Yield (development split, 883 entries): 11 automatic candidates after every filt
 
 ## Audit
 Every document item is checked by two annotators with the same five questions as the synthetic audit plus: (6) does any other part of the context state or imply a value for the edited quantity? (7) is the target (and period) unambiguous? Disagreements are adjudicated; failed items are excluded in the ledger.
+
+
+See docs/development_study_spec.md for the dated development-study specification (arms, call counts, expansion rule).
