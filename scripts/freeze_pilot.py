@@ -7,9 +7,9 @@ from precisiontrap.data.manifest import build, VARIANTS
 from precisiontrap.rendering import render, build_prompt, FRAMES, TEMPLATES
 from precisiontrap.runner_guard import sha256_file
 CFG = ROOT / "configs" / "pilot"; LOCK = CFG / "LOCK.json"
-AMENDMENT_REASON = ("Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); "
-  "V1c wording aligned to V1; parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; "
-  "outcome distribution reported with every headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened.")
+AMENDMENT_REASON = ("Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, "
+  "full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; "
+  "run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.")
 AMEND = "--amend" in sys.argv; PRIOR = []
 if LOCK.exists():
     if not AMEND: sys.exit("LOCK exists: pilot is frozen. Re-run with --amend (archives the old lock, records the reason in protocol.yaml).")
@@ -85,9 +85,7 @@ P = dict(
 FILES = ["configs/pilot/protocol.yaml", "configs/pilot/pilot_items.jsonl", "configs/pilot/pilot_prompts.jsonl", "src/precisiontrap/gold/exact.py", "src/precisiontrap/schemas.py",
          "src/precisiontrap/rendering.py", "src/precisiontrap/evaluation/scoring.py", "src/precisiontrap/data/manifest.py", "src/precisiontrap/runner_guard.py", "src/precisiontrap/runner.py", "src/precisiontrap/analysis.py", "scripts/run_experiment.py", "scripts/analyse_results.py", "scripts/freeze_pilot.py"]
 for f in FILES:      # hash LF bytes: .gitattributes pins eol=lf, so a fresh clone must hash identically
-    pth = ROOT / f; b = pth.read_bytes(); pth.write_bytes(b.replace(b"
-", b"
-"))
+    pth = ROOT / f; b = pth.read_bytes(); pth.write_bytes(b.replace(bytes([13, 10]), bytes([10])))
 LOCK.write_text(json.dumps(dict(frozen_on="2026-12-03", amendments=PRIOR, files={f: sha256_file(ROOT / f) for f in FILES}), indent=1), encoding="utf-8")
 print("planned", planned, "spare", 2500 - planned, "| frames/templates:", collections.Counter(r["frame"] + r["template"] for r in rows if r["variant"] == "V0").most_common(3))
 print({f: h[:12] for f, h in json.loads(LOCK.read_text())["files"].items()})

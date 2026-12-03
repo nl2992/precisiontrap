@@ -19,36 +19,37 @@ def _fill(sheet, **over):
     for r in sheet.values():
         r.update(q1_all_encoded_entailed="Y", q2_missing_constraint="N", q3_target_units_correct="Y", q4_alt_reading="N", q5_natural_1to5="4", **over)
 
-def test_validation_agreement_and_adjudication(tmp_path):
+def _setup(tmp_path):
     (tmp_path / "configs/pilot").mkdir(parents=True); shutil.copy(ROOT / "configs/pilot/pilot_items.jsonl", tmp_path / "configs/pilot")
-    out, _ = au.build_sheets(tmp_path); A, B = au.load_sheet(out / "annotator_A.csv"), au.load_sheet(out / "annotator_B.csv")
-    assert len(au.validate(A)) > 100                                                    # blank sheets are rejected loudly
+    out, _ = au.build_sheets(tmp_path); A, B = au.load_sheet(out / "annotator_A.csv"), au.load_sheet(out / "annotator_B.csv"); return out, A, B, json.loads((out / "audit_key.json").read_text())
+
+def _save(path, A):
+    cols = list(next(iter(A.values())).keys())
+    with open(path, "w", newline="", encoding="utf-8-sig") as f: w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(A.values())
+
+def test_validation_and_agreement(tmp_path):
+    out, A, B, key = _setup(tmp_path); assert len(au.validate(A)) > 100
     _fill(A); _fill(B); assert au.validate(A) == [] and au.validate(B) == []
     ids = sorted(A); A[ids[0]]["q4_alt_reading"] = "Y"
     assert "flagged answer without notes" in au.validate(A)[0]; A[ids[0]]["problem_sentences_or_notes"] = "s1 ambiguous"
     B[ids[1]].update(q1_all_encoded_entailed="N", problem_sentences_or_notes="s2 unsupported")
-    ag = au.agreement(A, B); assert ag["n"] == 64 and set(ag["to_adjudicate"]) == {ids[0], ids[1]} and ag["q1_all_encoded_entailed"]["agree"] == 63 / 64
-    key = json.loads((out / "audit_key.json").read_text()); _, p = au.write_adjudication(tmp_path, A, B, key)
-    assert au.adjudication_status(tmp_path, set(key))["audit_adjudicated"] is False
-    rows = list(csv.DictReader(open(p, encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"
-    for r in rows: r[v] = "pass"
-    with open(p, "w", newline="", encoding="utf-8-sig") as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
-    assert au.adjudication_status(tmp_path, set(key))["audit_adjudicated"] is True
+    ag = au.agreement(A, B, set(key)); assert ag["n"] == 64 and set(ag["to_adjudicate"]) == {ids[0], ids[1]} and ag["q1_all_encoded_entailed"]["agree"] == 63 / 64
 
-
-def test_missing_rows_and_overwrite_protection(tmp_path):
+def test_exclusion_must_reach_the_frozen_selection(tmp_path):
     import pytest
-    (tmp_path / "configs/pilot").mkdir(parents=True); shutil.copy(ROOT / "configs/pilot/pilot_items.jsonl", tmp_path / "configs/pilot")
-    out, _ = au.build_sheets(tmp_path); A, B = au.load_sheet(out / "annotator_A.csv"), au.load_sheet(out / "annotator_B.csv"); key = json.loads((out / "audit_key.json").read_text())
-    _fill(A); _fill(B); del B[sorted(B)[0]]
-    with pytest.raises(ValueError): au.agreement(A, B, set(key))
-    B = au.load_sheet(out / "annotator_B.csv"); _fill(B); _, p = au.write_adjudication(tmp_path, A, B, key)
+    out, A, B, key = _setup(tmp_path); _fill(A); _fill(B); ids = sorted(A)
+    A[ids[0]]["q4_alt_reading"] = "Y"; A[ids[0]]["problem_sentences_or_notes"] = "s1"; B[ids[1]].update(q1_all_encoded_entailed="N", problem_sentences_or_notes="s2")
+    _save(out / "annotator_A.csv", A); _save(out / "annotator_B.csv", B)
+    _, p = au.write_adjudication(tmp_path, A, B, key)
     with pytest.raises(FileExistsError): au.write_adjudication(tmp_path, A, B, key)
-    rows = list(csv.DictReader(open(p, encoding="utf-8-sig")))
-    if rows:
-        v = "final_verdict(pass|repair|exclude)"; rows[0][v] = "exclude"
-        for r in rows[1:]: r[v] = "pass"
-        with open(p, "w", newline="", encoding="utf-8-sig") as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
-        assert au.adjudication_status(tmp_path, set(key))["audit_adjudicated"] is False          # exclusion not yet applied
-        (tmp_path / "artifacts/audit/applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[0]["audit_id"])) + chr(10))
-        assert au.adjudication_status(tmp_path, set(key))["audit_adjudicated"] is True
+    rows = list(csv.DictReader(open(p, encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"; assert len(rows) == 2
+    assert au.adjudication_status(tmp_path, key)["pending"] == 2 and not au.adjudication_status(tmp_path, key)["audit_adjudicated"]
+    rows[0][v] = "exclude"; rows[1][v] = "repair"; _save(p, {i: r for i, r in enumerate(rows)})
+    st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["still_in_selection"] == 2       # verdicts alone change nothing
+    sel = tmp_path / "configs/pilot/pilot_items.jsonl"; drop = {key[r["audit_id"]] for r in rows}
+    sel.write_text("".join(l for l in sel.read_text().splitlines(True) if json.loads(l)["item_id"] not in drop))      # the amended selection
+    (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[0]["audit_id"])) + chr(10))
+    st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["repairs_not_reaudited"] == 1       # the repair still needs its re-audit
+    (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[1]["audit_id"], reaudited=True)) + chr(10))
+    assert au.adjudication_status(tmp_path, key)["audit_adjudicated"] is True
+    rows2 = rows[:1]; _save(p, {0: rows2[0]}); assert au.adjudication_status(tmp_path, key)["uncovered"] == 1                  # a dropped flagged row is detected

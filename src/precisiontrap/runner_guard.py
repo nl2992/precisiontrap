@@ -36,6 +36,9 @@ class CallBudget:
         self.path.parent.mkdir(parents=True, exist_ok=True); self.path.touch(exist_ok=True)
     def _rows(self): return [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
     def used(self): return len(self._rows())
+    def attempts(self, model, arm, item_id):
+        """Reservations already made for this key (completed or interrupted)."""
+        return sum([r["model"], r["arm"], r["item_id"]] == [model, arm, item_id] for r in self._rows())
     def reserve(self, kind, model, arm, item_id):
         rows = self._rows()
         if len(rows) >= self.cap: raise BudgetExceeded(f"cap {self.cap} reached: log it, re-plan with a stated revision, do not analyse partial results")

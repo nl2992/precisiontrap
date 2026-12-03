@@ -118,16 +118,22 @@ def write_adjudication(root, A, B, key, force=False):
                         **{f"{q}_A": A[i][q] for q in QUESTIONS}, **{f"{q}_B": B[i][q] for q in QUESTIONS}})
     return ag, p
 
-def adjudication_status(root, expected_ids):
-    """audit_adjudicated is True only if (1) every adjudication row has a verdict and (2) every repair/exclude item is recorded in
-    artifacts/audit/applied_exclusions.jsonl (one {"item_id":..., "audit_id":...} per line), i.e. the decision reached the scored set.
-    A new frozen item set is an amendment; the pilot is not launched with unresolved repairs."""
-    root = pathlib.Path(root); p = root / "artifacts" / "audit" / "adjudication.csv"; n = len(expected_ids)
-    if not p.exists(): return dict(audit_items=n, audit_adjudicated=False, pending=None)
-    rows = list(csv.DictReader(open(p, newline="", encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"
-    bad = [r for r in rows if r[v].strip() not in ("pass", "repair", "exclude")]
-    act = [r["audit_id"] for r in rows if r[v].strip() in ("repair", "exclude")]
-    ap = root / "artifacts" / "audit" / "applied_exclusions.jsonl"
-    applied = {json.loads(l)["audit_id"] for l in ap.read_text(encoding="utf-8").splitlines() if l.strip()} if ap.exists() else set()
-    unapplied = [a for a in act if a not in applied]
-    return dict(audit_items=n, audit_adjudicated=not bad and not unapplied, pending=len(bad), unapplied=len(unapplied), repair=sum(r[v] == "repair" for r in rows), exclude=sum(r[v] == "exclude" for r in rows))
+def adjudication_status(root, key):
+    """audit_adjudicated is True only if all of: (1) the adjudication file covers EVERY item flagged by either annotator or on which they disagree
+    (recomputed from the two sheets); (2) every row has a verdict; (3) every repair/exclude item has been removed from the ACTUAL frozen
+    selection (configs/pilot/pilot_items.jsonl no longer lists its item_id); (4) every repair has a record in applied_exclusions.jsonl with
+    reaudited=true (the replacement was audited in the amended selection). `key` maps audit_id -> item_id."""
+    root = pathlib.Path(root); D = root / "artifacts" / "audit"; p = D / "adjudication.csv"; n = len(key)
+    if not p.exists(): return dict(audit_items=n, audit_adjudicated=False, pending=None, reason="no adjudication file")
+    A, B = load_sheet(D / "annotator_A.csv"), load_sheet(D / "annotator_B.csv"); flagged = set(agreement(A, B, set(key))["to_adjudicate"])
+    rows = list(csv.DictReader(open(p, newline="", encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"; have = {r["audit_id"] for r in rows}
+    uncovered = sorted(flagged - have); bad = [r for r in rows if r[v].strip() not in ("pass", "repair", "exclude")]
+    sel = {json.loads(l)["item_id"] for l in (root / "configs/pilot/pilot_items.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
+    act = [r for r in rows if r[v].strip() in ("repair", "exclude")]
+    still_scored = [r["audit_id"] for r in act if key[r["audit_id"]] in sel]
+    ap = D / "applied_exclusions.jsonl"
+    applied = {j["audit_id"]: j for j in (json.loads(l) for l in ap.read_text(encoding="utf-8").splitlines() if l.strip())} if ap.exists() else {}
+    unreaudited = [r["audit_id"] for r in act if r[v].strip() == "repair" and not applied.get(r["audit_id"], {}).get("reaudited")]
+    ok = not uncovered and not bad and not still_scored and not unreaudited
+    return dict(audit_items=n, audit_adjudicated=ok, pending=len(bad), uncovered=len(uncovered), still_in_selection=len(still_scored), repairs_not_reaudited=len(unreaudited),
+                repair=sum(r[v] == "repair" for r in rows), exclude=sum(r[v] == "exclude" for r in rows))

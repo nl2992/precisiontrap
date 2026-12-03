@@ -11,7 +11,9 @@ else:
     errs = [f"A {e}" for e in au.validate(A)] + [f"B {e}" for e in au.validate(B)]
     if errs: sys.exit("\n".join(errs[:40]) + f"\n{len(errs)} problems")
     if cmd == "check": print("both sheets valid, n =", len(A))
+    elif (D / "adjudication.csv").exists():          # completion check: never recreate a possibly human-filled file
+        print(au.adjudication_status(ROOT, json.loads((D / "audit_key.json").read_text())))
     else:
         ag, p = au.write_adjudication(ROOT, A, B, json.loads((D / "audit_key.json").read_text()))
         print(json.dumps({k: v for k, v in ag.items() if k != "to_adjudicate"}, indent=1, default=str)); print(len(ag["to_adjudicate"]), "rows to adjudicate ->", p)
-        print(au.adjudication_status(ROOT, set(json.loads((D / 'audit_key.json').read_text()))))
+        print(au.adjudication_status(ROOT, json.loads((D / 'audit_key.json').read_text())))
