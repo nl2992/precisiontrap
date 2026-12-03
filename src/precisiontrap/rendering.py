@@ -23,13 +23,10 @@ def _sentences(item, fr, tpl):
                                      f"According to the filing, {n} totalled {_n(val)} {u}."), [("range", var, val, val)])
     if v in ("V0",): return [ex(A, a, VA), ex(B, b, VB)]
     if v == "V1c":
-        s1 = pick(f"The company reported {A} of about {_n(a)} {u}; the ledger confirms the exact figure is {_n(a)} {u}.",
-                  f"{A.capitalize()} are roughly {_n(a)} {u}, and the precise ledger amount is exactly {_n(a)} {u}.",
-                  f"Approximately {_n(a)} {u} of {A} were recorded; the audited amount is exactly {_n(a)} {u}.")
-        s2 = pick(f"{B.capitalize()} were around {_n(b)} {u}, precisely {_n(b)} {u} per the ledger.",
-                  f"The ledger puts {B} at exactly {_n(b)} {u} (reported as roughly {_n(b)}).",
-                  f"{B.capitalize()}: about {_n(b)} {u}; the exact audited figure is {_n(b)} {u}.")
-        return [(s1, [("range", VA, a, a)]), (s2, [("range", VB, b, b)])]
+        def c(n, val, var): return (pick(f"{n.capitalize()} are shown rounded to the nearest unit as {_n(val)} {u}; the ledger confirms the true value is exactly {_n(val)} {u}.",
+                                         f"{n.capitalize()} are reported as {_n(val)} {u}, rounded; the unrounded amount is exactly {_n(val)}.",
+                                         f"The displayed {n} of {_n(val)} {u} is rounded, and the real figure is exactly {_n(val)} {u}."), [("range", var, val, val)])
+        return [c(A, a, VA), c(B, b, VB)]
     if v == "V1":
         h = F(1, 2)
         def r(n, val, var): return (pick(f"{n.capitalize()} are shown rounded to the nearest unit as {_n(val)} {u}; the true value differs from this figure by at most 0.5 {u}.",
@@ -59,11 +56,10 @@ def _sentences(item, fr, tpl):
         k = 2
         return [(pick(f"{A.capitalize()} were within {k} {u} of {_n(a)} {u}.", f"{A.capitalize()} lie between {_n(a-k)} and {_n(a+k)} {u}.", f"The filing places {A} from {_n(a-k)} up to {_n(a+k)} {u}."), [("range", VA, a - k, a + k)]),
                 (pick(f"{B.capitalize()} were within {k} {u} of {_n(b)} {u}.", f"{B.capitalize()} lie between {_n(b-k)} and {_n(b+k)} {u}.", f"The filing places {B} from {_n(b-k)} up to {_n(b+k)} {u}."), [("range", VB, b - k, b + k)]),
-                (pick(f"Together, {A} and {B} total exactly {_n(a+b)} {u}.", f"The two amounts, {A} and {B}, add up to precisely {_n(a+b)} {u}.", f"{A.capitalize()} plus {B} comes to exactly {_n(a+b)} {u}."), [("eq", {VA: 1, VB: 1}, a + b)])]
+                (pick(f"Together, {A} and {B} came to at most {_n(a+b-k)} {u}.", f"The two amounts, {A} and {B}, summed to no more than {_n(a+b-k)} {u}.", f"{A.capitalize()} plus {B} did not exceed {_n(a+b-k)} {u}."), [("le", {VA: 1, VB: 1}, a + b - k)])]
     raise ValueError(v)
 
 def question(item, fr):
-    if item["variant"] == "V10": return f"What is the combined total of {fr['a']} and {fr['b']}?"
     if item["variant"] == "V8": return f"What was {fr['t']}?"
     return f"What was {fr['t']} (that is, {fr['a']} minus {fr['b']})?"
 
@@ -87,8 +83,9 @@ def evidence_system(r, item):
                 _, var, lo, hi = rec
                 if lo is not None: S.lo[var] = F(lo)
                 if hi is not None: S.hi[var] = F(hi)
+            elif rec[0] == "le": S.le.append((rec[1], F(rec[2])))
             else: S.eq.append((rec[1], F(rec[2])))
-    t = {fr["va"]: 1, fr["vb"]: 1} if v == "V10" else {fr["vt"]: 1} if v == "V8" else {fr["va"]: 1, fr["vb"]: -1}
+    t = {fr["vt"]: 1} if v == "V8" else {fr["va"]: 1, fr["vb"]: -1}
     return S, t
 
 # ---- arms: model-facing prompts. Same evidence + same answer schema for B0-B2; B3 asks for a constraint record. ----

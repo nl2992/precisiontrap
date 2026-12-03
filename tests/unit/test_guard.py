@@ -19,7 +19,7 @@ def test_budget_cap_and_no_regeneration(tmp_path):
     b = CallBudget(tmp_path / "l.jsonl", cap=3, planned_primary=2)
     b.reserve("primary", "m", "B0", "i1")
     with pytest.raises(BudgetExceeded): b.reserve("primary", "m", "B0", "i1")           # no regeneration
-    with pytest.raises(BudgetExceeded): b.reserve("retry", "m", "B0", "i1")            # retries only after all primaries
-    b.reserve("primary", "m", "B0", "i2"); b.reserve("retry", "m", "B0", "i1")
+    with pytest.raises(BudgetExceeded): b.reserve("retry", "m", "B0", "never-attempted")   # retry needs a prior primary
+    b.reserve("retry", "m", "B0", "i1"); b.reserve("primary", "m", "B0", "i2")
     with pytest.raises(BudgetExceeded): b.reserve("retry", "m", "B0", "i1")            # cap reached
     assert b.used() == 3

@@ -42,8 +42,12 @@ class CallBudget:
         key = [model, arm, item_id]
         if kind == "primary" and any(r["kind"] == "primary" and [r["model"], r["arm"], r["item_id"]] == key for r in rows):
             raise BudgetExceeded(f"primary call already made for {key}; regenerating outputs is not allowed")
-        if kind in ("retry", "sensitivity") and sum(r["kind"] == "primary" for r in rows) < self.planned:
-            raise BudgetExceeded(f"{kind} calls only after all {self.planned} primary calls are done")
+        if kind == "retry":
+            prior = [r for r in rows if [r["model"], r["arm"], r["item_id"]] == key]
+            if not any(r["kind"] == "primary" for r in prior): raise BudgetExceeded("retry without a prior primary attempt")
+            if sum(r["kind"] == "retry" for r in prior) >= 2: raise BudgetExceeded("max 2 infrastructure retries per call")
+        if kind == "sensitivity" and sum(r["kind"] == "primary" for r in rows) < self.planned:
+            raise BudgetExceeded(f"sensitivity calls only after all {self.planned} primary calls are done")
         with open(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(dict(t=time.time(), kind=kind, model=model, arm=arm, item_id=item_id)) + "\n"); f.flush(); os.fsync(f.fileno())
         return len(rows) + 1

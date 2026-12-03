@@ -38,20 +38,23 @@ def parse_response(text) -> Parsed:
     obj = _json_block(text)
     if not isinstance(obj, dict): return Parsed("INVALID_JSON")
     kind = obj.get("kind")
-    if kind not in KINDS: return Parsed("INVALID_SCHEMA", detail=f"kind={kind!r}")
+    if not isinstance(kind, str) or kind not in KINDS: return Parsed("INVALID_SCHEMA", detail=f"kind={kind!r}")
     if kind in ("inconsistent", "abstain"): return Parsed("OK", kind=kind, unit=obj.get("unit"))
     try:
         if kind == "point":
             v = obj.get("value", obj.get("lower")); lo, li = _bound(v, "lo"); hi, hi_i = lo, li
             if li: return Parsed("INVALID_SCHEMA", detail="infinite point")
+            up = obj.get("upper")
+            if up is not None and _bound(up, "hi") != (lo, False): return Parsed("INVALID_SCHEMA", detail="point with contradictory upper")
             return Parsed("OK", "point", lo, hi, False, False, True, True, obj.get("unit"))
         lo, li = _bound(obj.get("lower"), "lo"); hi, hi_i = _bound(obj.get("upper"), "hi")
         lc, uc = obj.get("lower_closed", True), obj.get("upper_closed", True)
         if not isinstance(lc, bool) or not isinstance(uc, bool): return Parsed("INVALID_SCHEMA", detail="closed flags must be bool")
         if (li and lc) or (hi_i and uc): lc, uc = (False if li else lc), (False if hi_i else uc)   # infinite ends are open
         if not li and not hi_i and lo > hi: return Parsed("INVALID_SCHEMA", detail="lower>upper")
+        if not li and not hi_i and lo == hi and not (lc and uc): return Parsed("INVALID_SCHEMA", detail="empty interval (equal endpoints, open end)")
         return Parsed("OK", "interval", lo, hi, li, hi_i, lc, uc, obj.get("unit"))
-    except (TypeError, ValueError, ZeroDivisionError, ArithmeticError, Exception) as e:
+    except Exception as e:      # any malformed field is a recorded schema failure, never a crash
         return Parsed("INVALID_SCHEMA", detail=str(e)[:120])
 
 # ---- B3 constraint record -> System (validated, inert; nothing is executed) ----
@@ -78,6 +81,6 @@ def record_to_system(rec, evidence_ids):
             if rel == "=": S.eq.append((co, rhs))
             elif rel == "<=": S.le.append((co, rhs))
             else: S.le.append(({k: -a for k, a in co.items()}, -rhs))
-    except (KeyError, TypeError, ValueError, AttributeError, ZeroDivisionError) as e:
+    except Exception as e:
         errs.append(f"malformed: {e!r}"[:160])
     return (None, None, errs) if errs else (S, target, [])

@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT 
 from precisiontrap.runner_guard import load_frozen
 from precisiontrap.bench import longest_prompts, snapshot_dir, analytic_floor_gib, decide_precision, THRESHOLD_GIB, GIB
 M = ROOT / "artifacts" / "manifests"; M.mkdir(parents=True, exist_ok=True)
+MAX_BENCH_CALLS = 40      # 3 models x 2 precisions x (1 worst-case + 5 prompts) = 36, +4 spare
 
 def smi():
     try: return subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"], capture_output=True, text=True, timeout=20).stdout.strip() or None
@@ -44,6 +45,8 @@ def run(model, precision, proto):
         chat = lambda text: tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False, add_generation_prompt=True, **({"enable_thinking": False} if "SmolLM3" in model["id"] else {}))
         ledger = M / "benchmark_ledger.jsonl"
         def gen(ids, forced):
+            if ledger.exists() and len(ledger.read_text().splitlines()) >= MAX_BENCH_CALLS: raise SystemExit(f"benchmark call cap {MAX_BENCH_CALLS} reached")
+            with open(ledger, "a", encoding="utf-8") as f: f.write(json.dumps(dict(t=time.time(), model=model["id"], precision=precision, kind="benchmark")) + chr(10))   # reserved BEFORE generating
             torch.cuda.synchronize(); a = time.time()
             with torch.no_grad(): out = mdl.generate(ids, max_new_tokens=cap, min_new_tokens=cap if forced else 0, do_sample=False, pad_token_id=tok.pad_token_id or tok.eos_token_id)
             torch.cuda.synchronize(); n = out.shape[1] - ids.shape[1]; dt = time.time() - a

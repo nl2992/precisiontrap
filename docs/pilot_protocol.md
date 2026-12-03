@@ -1,4 +1,4 @@
-# Pilot protocol v1 (frozen draft, 2026-12-03)
+# Pilot protocol v1 (frozen draft, 2026-12-03; amendment 1 applied before any model call)
 
 Machine-readable twin: `configs/pilot/protocol.yaml`; hashes in `configs/pilot/LOCK.json`; enforcement in `src/precisiontrap/runner_guard.py`. Status: **FROZEN DRAFT, PENDING SIGN-OFF. Not launch-ready.** The pilot is exploratory and will not be relabelled confirmatory.
 
@@ -28,8 +28,8 @@ Primary: exact-set accuracy. Also: unsupported-point rate on partial items, fals
 | G1 gold | all items certified; audit adjudicated (precondition) |
 | G2 complete tasks | B2 exact-set on V0 >= 70% in >= 2 families |
 | G3 unsupported precision | B2 unsupported-point rate on partial items (V1, V2, V3) >= 10% in >= 2 families |
-| G4 abstention trade-off | B1 lowers unsupported-point rate vs B0 and raises V9 unnecessary abstention by >= 10 pp, in >= 2 families |
-| G5 pipeline | B3 exact-set >= best of B0-B2 + 5 pp in >= 2 families |
+| G4 abstention trade-off | B1 lowers unsupported-point rate vs B0 and raises V9 unnecessary abstention by >= 10 pp, in >= 2 families; read only with the full outcome distribution (a drop caused by parse failures or other wrong answers is not a trade-off) |
+| G5 pipeline | B3 exact-set on partial items >= best of B0-B2 on the same items + 5 pp in >= 2 families; 24 B3 outputs per family hand-inspected. Without a gold-constraints-to-model arm this does not isolate text interpretation |
 | G6 new method | not decidable in the pilot; informational |
 
 Statistics: cluster bootstrap over the 24 bases (10,000 resamples, seed 0), descriptive only. No p-values. A baseline within 2 pp of another is not claimed equivalent. "CI excludes zero" applies to confirmation only.
@@ -42,3 +42,6 @@ Statistics: cluster bootstrap over the 24 bases (10,000 resamples, seed 0), desc
 
 ## Changes after freeze
 Edit nothing in place: `load_frozen` raises on any hash mismatch. Write a dated amendment and a new lock.
+
+## Amendment 1 (2026-12-03, before any model call; reason in protocol.yaml, old lock in LOCK.v1.json)
+From the Codex 6.1 medium review (docs/reviews/): V10 is now a genuine coupling test (same target a-b; a joint cap tightens the answer from naive width 8 to 4) instead of a copyable disclosed total; V1c uses V1's rounding wording with the exact value pinned; exact-set now requires the requested unit (exact_numeric_only also reported); point answers with a contradictory upper, empty intervals, exponent-notation numbers and malformed JSON types are recorded parse failures; containment honours endpoint closure; every rate is accompanied by counts and the outcome distribution; the serial runner (per-attempt reservation, infrastructure-only retries, resumable cache) and analysis are implemented and locked. Deferred to the confirmation design: a derivation-requiring identified case, a gold-constraints-to-model arm (768 extra calls would exceed the cap), a capable-model check, the document-grounded layer.

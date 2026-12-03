@@ -14,3 +14,6 @@ Files: docs/pilot_protocol.md, configs/pilot/protocol.yaml (sha256 4948bb285b6cd
 Gold engine: kill-criterion about independent reproduction is met by exact certificates (src/precisiontrap/gold) plus SciPy cross-checks in tests/unit/test_gold_exact.py.
 Open before launch: user sign-off on 24x8 vs 32x6, two-annotator audit (>=60 items), hardware benchmark and precision freeze, novelty rows C1/C2 still open (SHARPSETBENCH full text unavailable).
 - 2026-12-03: user confirmed the 24 bases x 8 variants design (default in protocol.yaml). Recorded here, not in protocol.yaml, so the lock is unchanged. artifacts/signoff/pilot_v1.json is NOT created yet: human audit and hardware freeze are outstanding.
+
+## 2026-12-03 Amendment 1 to pilot_v1 (no model calls yet)
+Codex 6.1 medium review (docs/reviews/codex_round1_raw.md) found real defects; fixed and re-locked (configs/pilot/LOCK.json, old lock kept as LOCK.v1.json). Summary and dispositions: docs/reviews/codex_round1_summary.md. Autonomy granted by the user the same day: use judgement, ARIS/Codex 6.1 medium, push periodically.
