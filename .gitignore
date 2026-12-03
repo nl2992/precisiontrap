@@ -16,3 +16,5 @@ data/processed/*
 data/private_gold/*
 !data/**/.gitkeep
 
+data/external_inspect/
+artifacts/manifest/

@@ -1,3 +1,4 @@
+"""DEPRECATED legacy float engine (HiGHS + tolerance). Use precisiontrap.gold for scored items: exact, certified."""
 """Gold identification engine for linear evidence systems.
 Evidence: variable boxes, linear equalities/inequalities (exact Fractions). Target: linear functional t.x, or ratio num/den.
 Classes: POINT, BOUNDED, UNBOUNDED, INFEASIBLE.
