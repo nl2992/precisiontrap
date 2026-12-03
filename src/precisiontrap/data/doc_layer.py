@@ -128,6 +128,33 @@ def prose(c, v):
     if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
     return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
 
+SCALE = re.compile(r"in (thousands|millions|billions)", re.I)
+
+def scale_of(entry):
+    """Stated scale from the question or the context (first match), else 'as displayed'."""
+    for t in [entry["qa"]["question"]] + list(entry["pre_text"]) + list(entry["post_text"]) + [" ".join(map(str, r)) for r in entry["table"][:2]]:
+        m = SCALE.search(t)
+        if m: return m.group(1).lower()
+    return "as displayed"
+
+def variables(entry, c):
+    """Explicit operand meanings shared by every representation: variable -> quantity, entity/filing, period, scale."""
+    (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; sc = scale_of(entry); ent = "/".join(entry["filename"].split("/")[:2])
+    return {"x1": dict(quantity=ra, period=str(ca), filing=ent, scale=sc), "x2": dict(quantity=rb, period=str(cb), filing=ent, scale=sc),
+            "target": ("x1 + x2" if c["op"] == "add" else "x1 - x2")}
+
+def stimulus(item, rep):
+    """Prompt body for one representation (formal | prose | document). All three carry the same question, variable meanings, scale and target definition."""
+    V = item["variables"]; NL = chr(10)
+    head = (f"Question: {item['question']}" + NL + f"Quantities (filing {V['x1']['filing']}, scale: {V['x1']['scale']}):" + NL
+            + f"  x1 = {V['x1']['quantity']} in {V['x1']['period']}" + NL + f"  x2 = {V['x2']['quantity']} in {V['x2']['period']}" + NL + f"The requested value is {V['target']}." + NL)
+    if rep == "document": return head + NL + "Source document:" + NL + item["document"]
+    if rep == "prose": return head + NL + "Known information:" + NL + " ".join(item["prose"])
+    if rep == "formal":
+        F_ = item["formal"]; lines = [f"  {F_['lo'][k]} <= {k} <= {F_['hi'].get(k, 'unbounded')}" for k in F_["names"] if k in F_["lo"]] + [f"  {c} = {r}" for c, r in F_["eq"]]
+        return head + NL + "Constraints:" + NL + NL.join(lines)
+    raise ValueError(rep)
+
 SCREEN_EXCLUDE = {"IP/2009/page_37.pdf-3": "target fixed: prose enumerates the components summing to the change (round-5)",
                   "MRO/2011/page_73.pdf-4": "semantics: revenue minus pretax income is not cost of goods sold (round-5)",
                   "PNC/2009/page_46.pdf-2": "reconstructible: rating shares reconstruct both operands (round-5)",
@@ -153,7 +180,7 @@ def build_items(entries, n_sources, seed_key=lambda e: e["id"]):
             S, t = formal(c, v); g = identify(S, t)
             if not g.certified: excl["gold_not_certified"] = excl.get("gold_not_certified", 0) + 1; continue
             items.append(dict(item_id=f"{e['id']}::{v}", source_id=e["id"], group=grp, variant=v, op=c["op"], unit="document units",
-                              question=e["qa"]["question"], source_answer=str(c["result"]),
+                              question=e["qa"]["question"], variables=variables(e, c), source_answer=str(c["result"]),
                               edits=dict(table_cells_blanked=[c[k] for k, on in (("loc_b", v in ("D3", "D9")), ("loc_a", v == "D9")) if on], appended_notes=notes(c, v)),
                               document=render_document(e, c, v), prose=prose(c, v), formal=dict(names=S.names, lo={k: str(x) for k, x in S.lo.items()}, hi={k: str(x) for k, x in S.hi.items()},
                               eq=[(cc, str(r)) for cc, r in S.eq], target=t), gold_cls=g.cls, gold_lo=None if g.lo is None else str(g.lo), gold_hi=None if g.hi is None else str(g.hi),

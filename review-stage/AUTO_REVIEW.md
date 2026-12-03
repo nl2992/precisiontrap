@@ -17,3 +17,5 @@ Analysis refuses partial/duplicate runs, G3 uses V1/V2/V3, 10000 bootstrap, full
 
 | Round 5 | gpt-6.1-sol medium | A=2, B=7 | not ready | retained D1/D3 failures (IP/2009, PNC, C/2008, MRO q4), anonymous x1/x2 stimuli, 96 vs 32 call arithmetic, replacement audit still summary-only, novelty_matrix/mathematical_spec stale |
 | Round 5 fixes | - | - | - | four sources excluded, percent-duplicate normalisation, call arithmetic corrected. LOOP ENDED at max rounds; B stayed at 7 (target 8 not met) |
+
+| Round 6 dev | - | - | - | explicit variable meanings + matched stimulus renderer (artifacts/feasibility/stimuli.md), replacement-audit lookup in replacement_ratings.csv + prompt selection, controls module (derivation-identified, uncoupled V10), historical banners on stale docs; feasibility set now 2 sources / 8 items after screening |

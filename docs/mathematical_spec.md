@@ -1,3 +1,5 @@
+> STATUS (round 6): the gold engine is now `src/precisiontrap/gold/exact.py` (exact rationals, primal/dual, Farkas and recession-ray certificates re-verified over the original system; linear, non-strict, real-valued only; ratios excluded). `methods/identify.py` (SciPy, tolerance-based, ratios) is DEPRECATED and described below only as history.
+
 # Mathematical specification
 
 **Gold engine (src/precisiontrap/methods/identify.py).** Linear evidence (boxes, equalities, inequalities) over exact Fractions; endpoints from SciPy HiGHS LPs; ratios by Charnes-Cooper when the denominator is bounded away from 0. LP outputs are *not* certified: each finite endpoint's vertex is re-checked exactly in rationals (`witness_ok`) and only then labelled sharp. Naive interval arithmetic is returned only as an `interval_outer` bound (labelled outer, ignoring dependency). Not yet done: exact rational simplex / dual certificates, nonlinear targets, SymPy cross-check, endpoint attainability beyond vertex witnesses.
