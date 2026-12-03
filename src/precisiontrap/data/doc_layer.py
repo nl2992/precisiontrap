@@ -26,6 +26,30 @@ def context_cells(entry):
         for c, cell in enumerate(row): out.append(("cell", (r, c), str(cell)))
     return out
 
+def table_values(table):
+    """{(r, c): value} for every parseable numeric table cell."""
+    return {(r, c): norm_num(str(x)) for r, row in enumerate(table) for c, x in enumerate(row) if norm_num(str(x)) is not None}
+
+def reconstructible(table, loc, max_line=12):
+    """Arithmetic-reconstruction audit: is the value at `loc` recoverable from the OTHER cells of its row or column as a subset sum (components -> total)
+    or as another cell minus a subset sum (total - other components)? Repeated numerals are not enough: ordinary accounting totals defeat the intervention."""
+    vals = table_values(table); v = vals.get(loc)
+    if v is None: return False
+    for line in ([k for k in vals if k[0] == loc[0] and k != loc], [k for k in vals if k[1] == loc[1] and k != loc]):
+        xs = [vals[k] for k in line][:max_line]; n = len(xs)
+        for mask in range(1, 1 << n):
+            sub = [xs[i] for i in range(n) if mask >> i & 1]; ssum = sum(sub)
+            if len(sub) >= 2 and ssum == v: return True                                    # components sum to the value
+            if len(sub) >= 2:
+                for i in range(n):                                                          # another cell (a total) minus the other components
+                    if not mask >> i & 1 and xs[i] - ssum == v: return True
+            elif len(sub) == 1:
+                for i in range(n):
+                    if not mask >> i & 1 and xs[i] - ssum == v and xs[i] != v: return True    # difference of two other cells (only reported when it differs from a plain copy)
+    return False
+
+CLEAN_HEADER = re.compile(r"^\s*(?:(?:december|june|september|march|january|[a-z]{3,9})\.?\s*\d{0,2},?\s*)?(?:19|20)\d\d\s*$|^\s*(?:fiscal\s*)?(?:19|20)\d\d\s*$", re.I)
+
 def candidate(entry):
     """Return a candidate dict or (None, reason). Eligibility: single add/subtract of two non-constant operands, each value occurring exactly once
     in the whole context and located in a table cell; answer equals recomputation."""
@@ -43,6 +67,10 @@ def candidate(entry):
         if len(hits) != 1: return None, f"redundancy_audit_failed({key}:{len(hits)}_occurrences)"
         if hits[0][0] != "cell": return None, f"operand_{key}_not_in_table"
         loc[key] = hits[0][1]
+    for key in ("a", "b"):
+        if reconstructible(entry["table"], loc[key]): return None, f"arithmetic_reconstruction({key})"
+        if not CLEAN_HEADER.match(str(entry["table"][0][loc[key][1]])) or not str(entry["table"][loc[key][0]][0]).strip() or norm_num(str(entry["table"][loc[key][0]][0])) is not None:
+            return None, f"header_or_row_label_not_clean({key})"
     res = va + vb if op == "add" else va - vb
     try:
         if abs(F(str(entry["qa"]["exe_ans"])) - res) > F(1, 100) and abs(F(str(entry["qa"]["exe_ans"])) * 100 - res) > F(1, 10): return None, "answer_mismatch"
@@ -93,19 +121,23 @@ def prose(c, v):
     if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
     return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
 
+SCREEN_EXCLUDE = {}      # source id -> "reason: detail" after author screening of the review sheet (NOT an independent audit); filled below by scripts/build_feasibility.py
+
 def build_items(entries, n_sources, seed_key=lambda e: e["id"]):
     """Deterministic: first n_sources eligible entries in sorted-id order (grouped by source filename: at most one entry per filename). Returns (items, exclusions)."""
     items, excl, seen_files = [], {}, set()
     for e in sorted(entries, key=seed_key):
         c, why = candidate(e)
         if c is None: excl[why.split("(")[0]] = excl.get(why.split("(")[0], 0) + 1; continue
-        if e["filename"] in seen_files: excl["same_source_document"] = excl.get("same_source_document", 0) + 1; continue
-        seen_files.add(e["filename"])
+        grp = "/".join(e["filename"].split("/")[:2])                    # company-year (AAA/2005), not page
+        if grp in seen_files: excl["same_company_year"] = excl.get("same_company_year", 0) + 1; continue
+        if e["id"] in SCREEN_EXCLUDE: excl["author_screen_" + SCREEN_EXCLUDE[e["id"]].split(":")[0]] = excl.get("author_screen_" + SCREEN_EXCLUDE[e["id"]].split(":")[0], 0) + 1; continue
+        seen_files.add(grp)
         for v in VARIANTS:
             if v == "D3" and not inherently_nonnegative(c["label_b"]): excl["d3_quantity_not_inherently_nonnegative"] = excl.get("d3_quantity_not_inherently_nonnegative", 0) + 1; continue
             S, t = formal(c, v); g = identify(S, t)
             if not g.certified: excl["gold_not_certified"] = excl.get("gold_not_certified", 0) + 1; continue
-            items.append(dict(item_id=f"{e['id']}::{v}", source_id=e["id"], group=e["filename"], variant=v, op=c["op"], unit="document units",
+            items.append(dict(item_id=f"{e['id']}::{v}", source_id=e["id"], group=grp, variant=v, op=c["op"], unit="document units",
                               question=e["qa"]["question"], source_answer=str(c["result"]),
                               edits=dict(table_cells_blanked=[c[k] for k, on in (("loc_b", v in ("D3", "D9")), ("loc_a", v == "D9")) if on], appended_notes=notes(c, v)),
                               document=render_document(e, c, v), prose=prose(c, v), formal=dict(names=S.names, lo={k: str(x) for k, x in S.lo.items()}, hi={k: str(x) for k, x in S.hi.items()},
