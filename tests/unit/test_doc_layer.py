@@ -69,3 +69,12 @@ def test_duplicated_percent_rendering():
     from precisiontrap.data.doc_layer import norm_num
     from fractions import Fraction as F
     assert norm_num("14% ( 14 % )") == F(14) and norm_num("100% ( 100 % )") == F(100)
+
+
+def test_three_representations_carry_same_definitions():
+    from precisiontrap.data.doc_layer import stimulus
+    items, _ = build_items([entry("A/2005/p.pdf-1")], 1)
+    for it in items:
+        outs = [stimulus(it, r) for r in ("formal", "prose", "document")]
+        for o in outs: assert it["question"] in o and it["variables"]["x1"]["quantity"] in o and "The requested value is" in o
+        assert "unbounded" not in outs[0] or it["variant"] == "D3"
