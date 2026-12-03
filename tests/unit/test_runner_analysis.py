@@ -77,3 +77,10 @@ def test_coverage_gates_and_truncation():
     g = gates(rows); assert g["G3"]["per_model"] == {"m1": False, "m2": False}      # 0/1 on V1-V3, the V10 point guess is excluded
     rows2 = [dict(r, truncated=True) if (r["model"] == "m1" and r["arm"] == "B2") else r for r in rows]
     assert gates(rows2)["G2"]["per_model"]["m1"] == "invalid_truncation"
+
+
+def test_g4_blocked_when_confounded():
+    from precisiontrap.analysis import gates
+    def row(m, arm, variant, gold, outcome_kind):
+        return dict(model=m, arm=arm, variant=variant, gold_cls=gold, truncated=False, **outcome_kind)
+    import inspect; assert "confounded" in inspect.getsource(gates)

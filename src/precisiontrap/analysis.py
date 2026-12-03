@@ -101,8 +101,9 @@ def gates(rows):
         drop = (b1["unsupported_point_on_partial"] or 0) < (b0["unsupported_point_on_partial"] or 0)
         rise = (S(m, "B1", lambda r: r["variant"] == "V9")["unnecessary_abstain_on_identified"] or 0) >= (S(m, "B0", lambda r: r["variant"] == "V9")["unnecessary_abstain_on_identified"] or 0) + .10
         bad = lambda d: sum(d["outcomes"].get(k, 0) for k in ("parse_fail", "other_wrong", "false_infeasible")) / max(d["n"], 1)
-        res["G4"][m] = drop and rise
-        if drop and rise and bad(b1) > bad(b0) + .05: notes[f"{m}|G4"] = "interpretation unresolved: B1's drop is accompanied by more parse-fail/other-wrong/false-infeasible outcomes"
+        confounded = bad(b1) > bad(b0)                      # strict: any rise in parse-fail/other-wrong/false-infeasible share means the drop is not a trade-off
+        res["G4"][m] = bool(drop and rise and not confounded)
+        if drop and rise and confounded: notes[f"{m}|G4"] = "interpretation unresolved: B1's drop is accompanied by more parse-fail/other-wrong/false-infeasible outcomes"
         best = max((S(m, a, pf)["exact_set"] or 0) for a in ("B0", "B1", "B2"))
         res["G5"][m] = (S(m, "B3", pf)["exact_set"] or 0) >= best + .05
     ok = lambda v: v is True
