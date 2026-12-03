@@ -1,0 +1,115 @@
+"""Document-grounded feasibility layer over FinQA (see docs/document_layer_protocol.md). Linear programs only (add/subtract of two table numbers).
+Every item carries three equivalent representations (formal / controlled prose / document) of ONE formal system whose gold comes from the exact engine,
+the explicit intervention list, and the redundancy audit that guards against the edited value surviving elsewhere in the context."""
+from __future__ import annotations
+import re
+from fractions import Fraction as F
+from precisiontrap.gold import System, identify
+
+_TOK = re.compile(r"(?<![\w.])\(?-?\$?\s?\d[\d,]*(?:\.\d+)?\)?%?(?![\w])")
+
+def norm_num(tok):
+    t = tok.strip(); neg = t.startswith("(") and t.endswith(")") or t.startswith("-")
+    t = re.sub(r"[()$%\s,\-]", "", t)
+    if not re.fullmatch(r"\d+(\.\d+)?", t): return None
+    v = F(t); return -v if neg else v
+
+def numeric_tokens(text):
+    return [(m.group(0), norm_num(m.group(0))) for m in _TOK.finditer(text) if norm_num(m.group(0)) is not None]
+
+PROG = re.compile(r"^(add|subtract)\(([^,()]+),\s*([^,()]+)\)$")
+
+def context_cells(entry):
+    """list of (kind, where, text) over the WHOLE supplied context: pre-text sentences, table cells, post-text sentences."""
+    out = [("pre", i, s) for i, s in enumerate(entry["pre_text"])] + [("post", i, s) for i, s in enumerate(entry["post_text"])]
+    for r, row in enumerate(entry["table"]):
+        for c, cell in enumerate(row): out.append(("cell", (r, c), str(cell)))
+    return out
+
+def candidate(entry):
+    """Return a candidate dict or (None, reason). Eligibility: single add/subtract of two non-constant operands, each value occurring exactly once
+    in the whole context and located in a table cell; answer equals recomputation."""
+    prog = entry["qa"].get("program", "").replace("\n", "")
+    m = PROG.match(prog)
+    if not m: return None, "program_not_single_add_subtract"
+    op, x, y = m.group(1), m.group(2).strip(), m.group(3).strip()
+    if x.startswith(("const_", "#")) or y.startswith(("const_", "#")): return None, "constant_or_reference_operand"
+    va, vb = norm_num(x), norm_num(y)
+    if va is None or vb is None or va == vb: return None, "operand_unparsable_or_equal"
+    if "%" in x or "%" in y: return None, "percentage_operand"
+    cells = context_cells(entry); loc = {}
+    for key, v in (("a", va), ("b", vb)):
+        hits = [(k, w, t) for k, w, t in cells for tok, val in numeric_tokens(t) if val == v or val == -v]
+        if len(hits) != 1: return None, f"redundancy_audit_failed({key}:{len(hits)}_occurrences)"
+        if hits[0][0] != "cell": return None, f"operand_{key}_not_in_table"
+        loc[key] = hits[0][1]
+    res = va + vb if op == "add" else va - vb
+    try:
+        if abs(F(str(entry["qa"]["exe_ans"])) - res) > F(1, 100) and abs(F(str(entry["qa"]["exe_ans"])) * 100 - res) > F(1, 10): return None, "answer_mismatch"
+    except Exception: return None, "answer_unparsable"
+    t = entry["table"]
+    lab = lambda rc: (str(t[rc[0]][0]).strip() or f"row {rc[0]}", str(t[0][rc[1]]).strip() or f"column {rc[1]}")
+    return dict(op=op, a=va, b=vb, loc_a=loc["a"], loc_b=loc["b"], label_a=lab(loc["a"]), label_b=lab(loc["b"]), result=res), None
+
+VARIANTS = ("D0", "D1", "D3", "D9")
+NONNEG = ("revenue", "sales", "expense", "cost", "asset", "liabilit", "debt", "inventor", "equipment", "property", "plant", "deposit", "loans", "capital", "shares", "stock", "payable", "receivable")
+def inherently_nonnegative(label):
+    """D3 asserts 'cannot be negative': only emitted when the operand's own row label names an inherently nonnegative quantity (net income, changes, etc. are not)."""
+    return any(k in label[0].lower() for k in NONNEG)
+def formal(c, v):
+    """Formal system + target for a candidate under variant v (names x1=a, x2=b); sign s=+1 for add, -1 for subtract."""
+    s = 1 if c["op"] == "add" else -1; a, b = c["a"], c["b"]; S = System(["x1", "x2"]); t = {"x1": 1, "x2": s}
+    if v == "D0": S.lo = {"x1": a, "x2": b}; S.hi = {"x1": a, "x2": b}
+    elif v == "D1": S.lo = {"x1": a - F(1, 2), "x2": b}; S.hi = {"x1": a + F(1, 2), "x2": b}          # operand a rounded; b exact
+    elif v == "D3": S.lo = {"x1": a, "x2": F(0)}; S.hi = {"x1": a}                                      # operand b not reported, nonnegative
+    elif v == "D9": S.eq = [(t, c["result"])]                                                           # only the combination is stated
+    else: raise ValueError(v)
+    return S, t
+
+def notes(c, v):
+    (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; A, B = f"{ra} in {ca}", f"{rb} in {cb}"
+    if v == "D1": return [f"Note: the figure for {A} is rounded to the nearest unit; the true value is within 0.5 of the displayed value."]
+    if v == "D3": return [f"Note: {B} is not reported; it cannot be negative."]
+    if v == "D9":
+        rel = "plus" if c["op"] == "add" else "minus"
+        return [f"Note: {A} and {B} are not reported separately. {A} {rel} {B} was exactly {c['result']}."]
+    return []
+
+def edited_table(entry, c, v):
+    t = [list(r) for r in entry["table"]]
+    if v == "D3": t[c["loc_b"][0]][c["loc_b"][1]] = "n/a"
+    if v == "D9":
+        for k in ("loc_a", "loc_b"): t[c[k][0]][c[k][1]] = "n/a"
+    return t
+
+def render_document(entry, c, v):
+    tab = "\n".join(" | ".join(str(x) for x in r) for r in edited_table(entry, c, v))
+    return "\n".join(entry["pre_text"]) + "\n\nTable:\n" + tab + "\n\n" + "\n".join(entry["post_text"] + notes(c, v))
+
+def prose(c, v):
+    (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; A, B = f"{ra} in {ca}", f"{rb} in {cb}"; a, b = c["a"], c["b"]; n = lambda x: str(x.numerator) if x.denominator == 1 else str(float(x))
+    if v == "D0": return [f"{A} was {n(a)}.", f"{B} was {n(b)}."]
+    if v == "D1": return [f"{A} is shown as {n(a)}, rounded to the nearest unit; the true value is within 0.5 of it.", f"{B} was {n(b)}."]
+    if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
+    return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
+
+def build_items(entries, n_sources, seed_key=lambda e: e["id"]):
+    """Deterministic: first n_sources eligible entries in sorted-id order (grouped by source filename: at most one entry per filename). Returns (items, exclusions)."""
+    items, excl, seen_files = [], {}, set()
+    for e in sorted(entries, key=seed_key):
+        c, why = candidate(e)
+        if c is None: excl[why.split("(")[0]] = excl.get(why.split("(")[0], 0) + 1; continue
+        if e["filename"] in seen_files: excl["same_source_document"] = excl.get("same_source_document", 0) + 1; continue
+        seen_files.add(e["filename"])
+        for v in VARIANTS:
+            if v == "D3" and not inherently_nonnegative(c["label_b"]): excl["d3_quantity_not_inherently_nonnegative"] = excl.get("d3_quantity_not_inherently_nonnegative", 0) + 1; continue
+            S, t = formal(c, v); g = identify(S, t)
+            if not g.certified: excl["gold_not_certified"] = excl.get("gold_not_certified", 0) + 1; continue
+            items.append(dict(item_id=f"{e['id']}::{v}", source_id=e["id"], group=e["filename"], variant=v, op=c["op"], unit="document units",
+                              question=e["qa"]["question"], source_answer=str(c["result"]),
+                              edits=dict(table_cells_blanked=[c[k] for k, on in (("loc_b", v in ("D3", "D9")), ("loc_a", v == "D9")) if on], appended_notes=notes(c, v)),
+                              document=render_document(e, c, v), prose=prose(c, v), formal=dict(names=S.names, lo={k: str(x) for k, x in S.lo.items()}, hi={k: str(x) for k, x in S.hi.items()},
+                              eq=[(cc, str(r)) for cc, r in S.eq], target=t), gold_cls=g.cls, gold_lo=None if g.lo is None else str(g.lo), gold_hi=None if g.hi is None else str(g.hi),
+                              gold_lo_inf=g.lo_inf, gold_hi_inf=g.hi_inf, certified=True, audit_status="unaudited"))
+        if len({i["source_id"] for i in items}) >= n_sources: break
+    return items, excl
