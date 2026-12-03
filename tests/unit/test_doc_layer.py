@@ -3,7 +3,7 @@ from precisiontrap.gold import identify
 from fractions import Fraction as F
 
 def entry(i="X/2010/page_1.pdf-1", prog="subtract(5829, 5735)", pre=None, post=None, ans="94"):
-    return dict(id=i, filename=i.split("-")[0], pre_text=pre or ["The company reported results."], post_text=post or ["Management discussed liquidity."],
+    return dict(id=i, filename=i.rsplit("-", 1)[0], pre_text=pre or ["The company reported results."], post_text=post or ["Management discussed liquidity."],
                 table=[["", "2010", "2009"], ["revenue", "$ 5829", "$ 6100"], ["costs", "$ 5735", "$ 6000"]], qa=dict(question="what was the margin in 2010?", program=prog, exe_ans=ans))
 
 def test_numbers():
@@ -24,9 +24,22 @@ def test_variants_gold_and_edits():
     assert all(i["certified"] for i in items) and len({i["group"] for i in items}) == 1
 
 def test_one_entry_per_source_document():
-    items, excl = build_items([entry("A/p1-1"), entry("A/p1-2"), entry("B/p2-1")], 5); assert {i["group"] for i in items} == {"A/p1", "B/p2"} and excl["same_source_document"] == 1
+    items, excl = build_items([entry("A/p1/x-1"), entry("A/p1/y-2"), entry("B/p2/z-1")], 5); assert {i["group"] for i in items} == {"A/p1", "B/p2"} and excl.get("same_company_year", 0) == 1
 
 
 def test_d3_requires_inherently_nonnegative_operand():
     e = entry(); e["table"][2][0] = "net income"; items, excl = build_items([e], 1)
     assert {i["variant"] for i in items} == {"D0", "D1", "D9"} and excl["d3_quantity_not_inherently_nonnegative"] == 1
+
+
+def test_arithmetic_reconstruction_audit():
+    from precisiontrap.data.doc_layer import reconstructible
+    tab = [["", "2010"], ["a", "17,187"], ["b", "9,223"], ["total", "26,410"], ["other", "500"]]
+    assert reconstructible(tab, (3, 1)) and reconstructible(tab, (1, 1)) and reconstructible(tab, (2, 1))           # total from parts; part from total minus the other part
+    assert not reconstructible([["", "2010"], ["a", "17187"], ["b", "9111"], ["c", "50"]], (1, 1))
+    e = entry(); e["table"] = [["", "2010"], ["revenue", "5829"], ["costs", "5735"], ["gap", "94"]]
+    c, why = candidate(e); assert c is None and why.startswith("arithmetic_reconstruction")                            # 94 = 5829 - 5735 is itself in the table
+
+def test_header_and_company_year_grouping():
+    e = entry(); e["table"][0] = ["", "third quarter high"]; assert candidate(e)[1].startswith("header_or_row_label_not_clean")
+    items, excl = build_items([entry("A/2005/page_1.pdf-1"), entry("A/2005/page_9.pdf-1")], 5); assert {i["group"] for i in items} == {"A/2005"} and excl["same_company_year"] == 1

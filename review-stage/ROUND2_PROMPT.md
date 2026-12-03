@@ -1,4 +1,4 @@
-[Round 2/5 of an autonomous review loop for PrecisionTrap. Reasoning effort capped at medium by the user.]
+[Round 3/5 of an autonomous review loop for PrecisionTrap. Reasoning effort capped at medium by the user.]
 Read review-stage/CURRENT_REVIEW_INPUTS.md and the files it lists yourself; executor notes are not evidence. Do not run anything that calls a model. You may run `uv run --frozen pytest -q` equivalents only if process execution is available.
 Act as a senior ML/NLP reviewer (ACL/NeurIPS level). Start from the assumption it is broken somewhere; verify, do not trust.
 Give TWO scores 1-10, stated honestly:
