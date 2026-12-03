@@ -3,19 +3,28 @@
  "n_entries": 883,
  "eligibility": {
   "program_not_single_add_subtract": 716,
-  "ELIGIBLE": 69,
   "redundancy_audit_failed": 43,
   "operand_a_not_in_table": 37,
+  "header_or_row_label_not_clean": 26,
+  "arithmetic_reconstruction": 25,
+  "ELIGIBLE": 18,
   "percentage_operand": 6,
   "constant_or_reference_operand": 6,
   "operand_b_not_in_table": 4,
   "operand_unparsable_or_equal": 2
  },
  "selection_exclusions": {
-  "program_not_single_add_subtract": 105,
-  "d3_quantity_not_inherently_nonnegative": 5,
-  "operand_a_not_in_table": 4,
-  "redundancy_audit_failed": 3,
-  "same_source_document": 4
+  "program_not_single_add_subtract": 497,
+  "header_or_row_label_not_clean": 22,
+  "operand_a_not_in_table": 17,
+  "redundancy_audit_failed": 22,
+  "same_company_year": 6,
+  "arithmetic_reconstruction": 17,
+  "author_screen_recoverable": 1,
+  "percentage_operand": 2,
+  "constant_or_reference_operand": 4,
+  "author_screen_semantics": 1,
+  "operand_b_not_in_table": 2,
+  "d3_quantity_not_inherently_nonnegative": 2
  }
 }

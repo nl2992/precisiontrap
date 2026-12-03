@@ -43,3 +43,8 @@ def test_arithmetic_reconstruction_audit():
 def test_header_and_company_year_grouping():
     e = entry(); e["table"][0] = ["", "third quarter high"]; assert candidate(e)[1].startswith("header_or_row_label_not_clean")
     items, excl = build_items([entry("A/2005/page_1.pdf-1"), entry("A/2005/page_9.pdf-1")], 5); assert {i["group"] for i in items} == {"A/2005"} and excl["same_company_year"] == 1
+
+
+def test_author_screen_exclusions_registered():
+    from precisiontrap.data.doc_layer import SCREEN_EXCLUDE
+    assert "AMT/2005/page_85.pdf-1" in SCREEN_EXCLUDE
