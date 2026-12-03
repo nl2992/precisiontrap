@@ -48,3 +48,18 @@ def test_header_and_company_year_grouping():
 def test_author_screen_exclusions_registered():
     from precisiontrap.data.doc_layer import SCREEN_EXCLUDE
     assert "AMT/2005/page_85.pdf-1" in SCREEN_EXCLUDE
+
+
+def test_duplicated_negative_rendering_and_regressions():
+    from precisiontrap.data.doc_layer import norm_num, reconstructible, SCREEN_EXCLUDE
+    from fractions import Fraction as F
+    assert norm_num("-1035 ( 1035 )") == F(-1035) and norm_num("(12)") == F(-12)
+    tab = [["", "2015"], ["gross debt", "16296"], ["deduction", "-1035 ( 1035 )"], ["net debt", "15261"]]
+    assert reconstructible(tab, (3, 1)) and reconstructible(tab, (1, 1))
+    assert "IP/2005/page_19.pdf-1" in SCREEN_EXCLUDE
+
+
+def test_target_stated_in_text_is_rejected():
+    e = entry(); e["post_text"] = list(e.get("post_text", [])) + ["operating profits were 94 million lower in 2010"]; e["table"] = [["", "2010"], ["revenue", "5829"], ["cost", "5735"]]
+    e["answer"] = "94"
+    c, why = candidate(e); assert c is None

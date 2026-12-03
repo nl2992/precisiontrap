@@ -1,3 +1,5 @@
+> STATUS (round 4): older candidate claims below are historical; see docs/novelty_delta.md 'Status note' for the current conditional positioning.
+
 # Novelty dossier (PrecisionTrap (Paper 9))
 **Provisional, self-assessed, not independently reviewed.**
 

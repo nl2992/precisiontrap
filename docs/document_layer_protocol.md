@@ -22,7 +22,7 @@ Goal: items whose evidence is a real FinQA/TAT-QA context, with an exact certifi
 ## Grouping and splits
 Group by company-year (e.g. AMT/2005), not page: all pages of a filing share a group and at most one source per group enters the set. The feasibility set is drawn from **FinQA dev**, which is DEVELOPMENT data here (train was not fully downloadable). It is used to build and debug the layer, never for confirmatory claims. FinQA test and TAT-QA stay untouched until the confirmation design is frozen.
 
-Screening budget: 25 of 883 dev entries pass the reconstruction audit (about 2.8%, 18 eligible after other filters), so 300 confirmatory candidates would need roughly 10,000 entries screened; the FinQA test split alone cannot supply that, so the confirmation size must be set from the achievable yield, not the other way round. Every manual screen exclusion (`SCREEN_EXCLUDE` in `doc_layer.py`) is an author screen, not an independent audit.
+Screening budget: 18 of 883 dev entries are eligible after all filters (25 more were rejected specifically for arithmetic reconstruction; about 2% yield), so 300 confirmatory candidates would need roughly 10,000 entries screened; the FinQA test split alone cannot supply that, so the confirmation size must be set from the achievable yield, not the other way round. Every manual screen exclusion (`SCREEN_EXCLUDE` in `doc_layer.py`) is an author screen, not an independent audit.
 
 ## Audit
 Every document item is checked by two annotators with the same five questions as the synthetic audit plus: (6) does any other part of the context state or imply a value for the edited quantity? (7) is the target (and period) unambiguous? Disagreements are adjudicated; failed items are excluded in the ledger.

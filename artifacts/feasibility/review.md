@@ -1,4 +1,4 @@
-# Feasibility review sheet (dev, 6 sources, 22 items)
+# Feasibility review sheet (dev, 6 sources, 21 items)
 Judge TEXT vs the stated gold. For each item: is the formal system entailed by the document, does anything else in the context state the edited quantity, is the target/period unambiguous?
 
 ## AAPL/2014/page_38.pdf-2::D0  [D0]  gold=POINT [4027, 4027] lo_inf=False
@@ -43,9 +43,9 @@ cash used in financing activities | $ -37549 ( 37549 ) | $ -16379 ( 16379 ) | $ 
 
 ## AAPL/2014/page_38.pdf-2::D1  [D1]  gold=BOUNDED [8053/2, 8055/2] lo_inf=False
 Question: what was the change in property plant and equipment net from 2013 to 2014 in millions?
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for property plant and equipment net in 2014 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for property plant and equipment net in 2014 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
 
-PROSE: property plant and equipment net in 2014 is shown as 20624, rounded to the nearest unit; the true value is within 0.5 of it. property plant and equipment net in 2013 was 16597.
+PROSE: property plant and equipment net in 2014 is shown as 20624; the true value is within 0.5 of the displayed value. property plant and equipment net in 2013 was 16597.
 
 DOCUMENT:
 ```
@@ -79,7 +79,7 @@ cash used in investing activities | $ -22579 ( 22579 ) | $ -33774 ( 33774 ) | $ 
 cash used in financing activities | $ -37549 ( 37549 ) | $ -16379 ( 16379 ) | $ -1698 ( 1698 )
 
 .
-Note: the figure for property plant and equipment net in 2014 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
+Note: the figure for property plant and equipment net in 2014 is displayed with limited precision; the true value is within 0.5 of the displayed value.
 ```
 
 ## AAPL/2014/page_38.pdf-2::D3  [D3]  gold=UNBOUNDED [None, 20624] lo_inf=True
@@ -214,9 +214,9 @@ the substantial events in 2008 impacting the capital of citigroup , and the pote
 
 ## C/2008/page_102.pdf-2::D1  [D1]  gold=BOUNDED [-137/10, -127/10] lo_inf=False
 Question: what was the change in billions in total capital ( tier 1 and tier 2 ) from 2007 to 2008?
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for total capital ( tier 1 and tier 2 ) in 2008 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for total capital ( tier 1 and tier 2 ) in 2008 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
 
-PROSE: total capital ( tier 1 and tier 2 ) in 2008 is shown as 108.4, rounded to the nearest unit; the true value is within 0.5 of it. total capital ( tier 1 and tier 2 ) in 2007 was 121.6.
+PROSE: total capital ( tier 1 and tier 2 ) in 2008 is shown as 108.4; the true value is within 0.5 of the displayed value. total capital ( tier 1 and tier 2 ) in 2007 was 121.6.
 
 DOCUMENT:
 ```
@@ -258,7 +258,7 @@ citibank , n.a .
 received an additional $ 14.3 billion in capital contribution from its parent company in january 2009 .
 the impact of this contribution is not reflected in the table above .
 the substantial events in 2008 impacting the capital of citigroup , and the potential future events discussed on page 94 under 201ccitigroup regulatory capital ratios , 201d also affected , or could affect , citibank , n.a. .
-Note: the figure for total capital ( tier 1 and tier 2 ) in 2008 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
+Note: the figure for total capital ( tier 1 and tier 2 ) in 2008 is displayed with limited precision; the true value is within 0.5 of the displayed value.
 ```
 
 ## C/2008/page_102.pdf-2::D3  [D3]  gold=UNBOUNDED [None, 542/5] lo_inf=True
@@ -359,152 +359,6 @@ the substantial events in 2008 impacting the capital of citigroup , and the pote
 Note: total capital ( tier 1 and tier 2 ) in 2008 and total capital ( tier 1 and tier 2 ) in 2007 are not reported separately. total capital ( tier 1 and tier 2 ) in 2008 minus total capital ( tier 1 and tier 2 ) in 2007 was exactly -66/5.
 ```
 
-## IP/2005/page_19.pdf-1::D0  [D0]  gold=POINT [-117, -117] lo_inf=False
-Question: what was the change in industry segment operating profits between 2004 and 2005?
-Edits: {'table_cells_blanked': [], 'appended_notes': []}
-
-PROSE: industry segment operating profits in 2005 was 1923. industry segment operating profits in 2004 was 2040.
-
-DOCUMENT:
-```
-item 7 .
-management 2019s discussion and analysis of financial condition and results of operations executive summary international paper 2019s operating results in 2005 were strongly impacted by significantly higher costs for en- ergy , wood , caustic soda and other raw materials which reduced operating profits compared with 2004 by $ 586 million .
-lower sales volumes were also a negative factor versus 2004 as we took a significant amount of lack-of-order downtime in our u.s .
-uncoated paper and containerboard mills , and downtime in our eastern european operations to rebuild paper machines in po- land and russia to add needed uncoated paper and pa- perboard capacity .
-we were able to partially offset some of these negative impacts through operational improvements in our manufacturing operations , im- proved average pricing for our paper and packaging grades , a more favorable product mix , and higher earn- ings from forestland and real estate sales .
-looking forward to 2006 , we expect operating prof- its for the first quarter to be flat with the 2005 fourth quarter .
-sales volumes should be seasonally slow in the quarter , but should show some improvement as the quarter progresses .
-price realizations should also improve as previously announced price increases are im- plemented .
-while energy , wood and raw material price movements are mixed , their impact for the quarter is expected to be flat .
-however , we see favorable signs of positive mo- mentum for the remainder of 2006 .
-we anticipate that demand in north america for both uncoated paper and industrial packaging products will be stronger , and that we will realize 2005 fourth-quarter and 2006 first-quarter announced price increases .
-additionally , operating rates should improve in 2006 reflecting announced industry capacity reductions in uncoated papers and container- board .
-we are also starting to see some reductions in natural gas and southern wood costs that , if the trend continues , should benefit operations as the year pro- gresses .
-in connection with our overall strategic direction , we are evaluating options for the possible sale or spin-off of certain of our businesses as previously announced in our transformation plan , with decisions on certain businesses anticipated during 2006 .
-we also will con- tinue to improve our key operations in north america by realigning our uncoated and packaging mill oper- ations to reduce costs , improve our products and im- prove our overall profitability .
-results of operations industry segment operating profits are used by international paper 2019s management to measure the earn- ings performance of its businesses .
-management believes that this measure allows a better understanding of trends in costs , operating efficiencies , prices and volumes .
-in- dustry segment operating profits are defined as earnings before taxes and minority interest , interest expense , corporate items and corporate special items .
-industry segment operating profits are defined by the securities and exchange commission as a non-gaap financial measure , and are not gaap alternatives to net income or any other operating measure prescribed by accounting principles generally accepted in the united states .
-international paper operates in six segments : print- ing papers , industrial packaging , consumer packaging , distribution , forest products , and specialty businesses and other .
-the following table shows the components of net earnings ( loss ) for each of the last three years : in millions 2005 2004 2003 .
-
-Table:
-in millions | 2005 | 2004 | 2003
-industry segment operating profits | $ 1923 | $ 2040 | $ 1734
-corporate items | -597 ( 597 ) | -469 ( 469 ) | -466 ( 466 )
-corporate special items* | -147 ( 147 ) | -142 ( 142 ) | -281 ( 281 )
-interest expense net | -593 ( 593 ) | -710 ( 710 ) | -705 ( 705 )
-minority interest | -12 ( 12 ) | -21 ( 21 ) | -80 ( 80 )
-income tax benefit ( provision ) | 285 | -242 ( 242 ) | 56
-discontinued operations | 241 | -491 ( 491 ) | 57
-accounting changes | 2013 | 2013 | -13 ( 13 )
-net earnings ( loss ) | $ 1100 | $ -35 ( 35 ) | $ 302
-
-* special items include restructuring and other charges , net losses on sales and impair- ments of businesses held for sale , insurance recoveries and reversals of reserves no lon- ger required .
-industry segment operating profits were $ 117 mil- lion lower in 2005 due principally to the impact of higher energy and raw material costs ( $ 586 million ) , lower sales volume ( $ 251 million ) , and unfavorable for- eign currency translation rates ( $ 27 million ) which more than offset the benefits from higher average prices ( $ 478 million ) , cost reduction initiatives , improved operating performance and a more favorable product mix ( $ 235 million ) , and higher earnings from land sales ( $ 158 million ) .
-the impact of divestitures ( $ 32 million ) , principally the fine papers and industrial pa- pers businesses , and other items ( $ 36 million ) also had a negative impact in 2005 .
-segment operating profit ( in millions ) .
-```
-
-## IP/2005/page_19.pdf-1::D1  [D1]  gold=BOUNDED [-235/2, -233/2] lo_inf=False
-Question: what was the change in industry segment operating profits between 2004 and 2005?
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for industry segment operating profits in 2005 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
-
-PROSE: industry segment operating profits in 2005 is shown as 1923, rounded to the nearest unit; the true value is within 0.5 of it. industry segment operating profits in 2004 was 2040.
-
-DOCUMENT:
-```
-item 7 .
-management 2019s discussion and analysis of financial condition and results of operations executive summary international paper 2019s operating results in 2005 were strongly impacted by significantly higher costs for en- ergy , wood , caustic soda and other raw materials which reduced operating profits compared with 2004 by $ 586 million .
-lower sales volumes were also a negative factor versus 2004 as we took a significant amount of lack-of-order downtime in our u.s .
-uncoated paper and containerboard mills , and downtime in our eastern european operations to rebuild paper machines in po- land and russia to add needed uncoated paper and pa- perboard capacity .
-we were able to partially offset some of these negative impacts through operational improvements in our manufacturing operations , im- proved average pricing for our paper and packaging grades , a more favorable product mix , and higher earn- ings from forestland and real estate sales .
-looking forward to 2006 , we expect operating prof- its for the first quarter to be flat with the 2005 fourth quarter .
-sales volumes should be seasonally slow in the quarter , but should show some improvement as the quarter progresses .
-price realizations should also improve as previously announced price increases are im- plemented .
-while energy , wood and raw material price movements are mixed , their impact for the quarter is expected to be flat .
-however , we see favorable signs of positive mo- mentum for the remainder of 2006 .
-we anticipate that demand in north america for both uncoated paper and industrial packaging products will be stronger , and that we will realize 2005 fourth-quarter and 2006 first-quarter announced price increases .
-additionally , operating rates should improve in 2006 reflecting announced industry capacity reductions in uncoated papers and container- board .
-we are also starting to see some reductions in natural gas and southern wood costs that , if the trend continues , should benefit operations as the year pro- gresses .
-in connection with our overall strategic direction , we are evaluating options for the possible sale or spin-off of certain of our businesses as previously announced in our transformation plan , with decisions on certain businesses anticipated during 2006 .
-we also will con- tinue to improve our key operations in north america by realigning our uncoated and packaging mill oper- ations to reduce costs , improve our products and im- prove our overall profitability .
-results of operations industry segment operating profits are used by international paper 2019s management to measure the earn- ings performance of its businesses .
-management believes that this measure allows a better understanding of trends in costs , operating efficiencies , prices and volumes .
-in- dustry segment operating profits are defined as earnings before taxes and minority interest , interest expense , corporate items and corporate special items .
-industry segment operating profits are defined by the securities and exchange commission as a non-gaap financial measure , and are not gaap alternatives to net income or any other operating measure prescribed by accounting principles generally accepted in the united states .
-international paper operates in six segments : print- ing papers , industrial packaging , consumer packaging , distribution , forest products , and specialty businesses and other .
-the following table shows the components of net earnings ( loss ) for each of the last three years : in millions 2005 2004 2003 .
-
-Table:
-in millions | 2005 | 2004 | 2003
-industry segment operating profits | $ 1923 | $ 2040 | $ 1734
-corporate items | -597 ( 597 ) | -469 ( 469 ) | -466 ( 466 )
-corporate special items* | -147 ( 147 ) | -142 ( 142 ) | -281 ( 281 )
-interest expense net | -593 ( 593 ) | -710 ( 710 ) | -705 ( 705 )
-minority interest | -12 ( 12 ) | -21 ( 21 ) | -80 ( 80 )
-income tax benefit ( provision ) | 285 | -242 ( 242 ) | 56
-discontinued operations | 241 | -491 ( 491 ) | 57
-accounting changes | 2013 | 2013 | -13 ( 13 )
-net earnings ( loss ) | $ 1100 | $ -35 ( 35 ) | $ 302
-
-* special items include restructuring and other charges , net losses on sales and impair- ments of businesses held for sale , insurance recoveries and reversals of reserves no lon- ger required .
-industry segment operating profits were $ 117 mil- lion lower in 2005 due principally to the impact of higher energy and raw material costs ( $ 586 million ) , lower sales volume ( $ 251 million ) , and unfavorable for- eign currency translation rates ( $ 27 million ) which more than offset the benefits from higher average prices ( $ 478 million ) , cost reduction initiatives , improved operating performance and a more favorable product mix ( $ 235 million ) , and higher earnings from land sales ( $ 158 million ) .
-the impact of divestitures ( $ 32 million ) , principally the fine papers and industrial pa- pers businesses , and other items ( $ 36 million ) also had a negative impact in 2005 .
-segment operating profit ( in millions ) .
-Note: the figure for industry segment operating profits in 2005 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
-```
-
-## IP/2005/page_19.pdf-1::D9  [D9]  gold=POINT [-117, -117] lo_inf=False
-Question: what was the change in industry segment operating profits between 2004 and 2005?
-Edits: {'table_cells_blanked': [(1, 2), (1, 1)], 'appended_notes': ['Note: industry segment operating profits in 2005 and industry segment operating profits in 2004 are not reported separately. industry segment operating profits in 2005 minus industry segment operating profits in 2004 was exactly -117.']}
-
-PROSE: industry segment operating profits in 2005 and industry segment operating profits in 2004 are not reported separately. industry segment operating profits in 2005 minus industry segment operating profits in 2004 was exactly -117.
-
-DOCUMENT:
-```
-item 7 .
-management 2019s discussion and analysis of financial condition and results of operations executive summary international paper 2019s operating results in 2005 were strongly impacted by significantly higher costs for en- ergy , wood , caustic soda and other raw materials which reduced operating profits compared with 2004 by $ 586 million .
-lower sales volumes were also a negative factor versus 2004 as we took a significant amount of lack-of-order downtime in our u.s .
-uncoated paper and containerboard mills , and downtime in our eastern european operations to rebuild paper machines in po- land and russia to add needed uncoated paper and pa- perboard capacity .
-we were able to partially offset some of these negative impacts through operational improvements in our manufacturing operations , im- proved average pricing for our paper and packaging grades , a more favorable product mix , and higher earn- ings from forestland and real estate sales .
-looking forward to 2006 , we expect operating prof- its for the first quarter to be flat with the 2005 fourth quarter .
-sales volumes should be seasonally slow in the quarter , but should show some improvement as the quarter progresses .
-price realizations should also improve as previously announced price increases are im- plemented .
-while energy , wood and raw material price movements are mixed , their impact for the quarter is expected to be flat .
-however , we see favorable signs of positive mo- mentum for the remainder of 2006 .
-we anticipate that demand in north america for both uncoated paper and industrial packaging products will be stronger , and that we will realize 2005 fourth-quarter and 2006 first-quarter announced price increases .
-additionally , operating rates should improve in 2006 reflecting announced industry capacity reductions in uncoated papers and container- board .
-we are also starting to see some reductions in natural gas and southern wood costs that , if the trend continues , should benefit operations as the year pro- gresses .
-in connection with our overall strategic direction , we are evaluating options for the possible sale or spin-off of certain of our businesses as previously announced in our transformation plan , with decisions on certain businesses anticipated during 2006 .
-we also will con- tinue to improve our key operations in north america by realigning our uncoated and packaging mill oper- ations to reduce costs , improve our products and im- prove our overall profitability .
-results of operations industry segment operating profits are used by international paper 2019s management to measure the earn- ings performance of its businesses .
-management believes that this measure allows a better understanding of trends in costs , operating efficiencies , prices and volumes .
-in- dustry segment operating profits are defined as earnings before taxes and minority interest , interest expense , corporate items and corporate special items .
-industry segment operating profits are defined by the securities and exchange commission as a non-gaap financial measure , and are not gaap alternatives to net income or any other operating measure prescribed by accounting principles generally accepted in the united states .
-international paper operates in six segments : print- ing papers , industrial packaging , consumer packaging , distribution , forest products , and specialty businesses and other .
-the following table shows the components of net earnings ( loss ) for each of the last three years : in millions 2005 2004 2003 .
-
-Table:
-in millions | 2005 | 2004 | 2003
-industry segment operating profits | n/a | n/a | $ 1734
-corporate items | -597 ( 597 ) | -469 ( 469 ) | -466 ( 466 )
-corporate special items* | -147 ( 147 ) | -142 ( 142 ) | -281 ( 281 )
-interest expense net | -593 ( 593 ) | -710 ( 710 ) | -705 ( 705 )
-minority interest | -12 ( 12 ) | -21 ( 21 ) | -80 ( 80 )
-income tax benefit ( provision ) | 285 | -242 ( 242 ) | 56
-discontinued operations | 241 | -491 ( 491 ) | 57
-accounting changes | 2013 | 2013 | -13 ( 13 )
-net earnings ( loss ) | $ 1100 | $ -35 ( 35 ) | $ 302
-
-* special items include restructuring and other charges , net losses on sales and impair- ments of businesses held for sale , insurance recoveries and reversals of reserves no lon- ger required .
-industry segment operating profits were $ 117 mil- lion lower in 2005 due principally to the impact of higher energy and raw material costs ( $ 586 million ) , lower sales volume ( $ 251 million ) , and unfavorable for- eign currency translation rates ( $ 27 million ) which more than offset the benefits from higher average prices ( $ 478 million ) , cost reduction initiatives , improved operating performance and a more favorable product mix ( $ 235 million ) , and higher earnings from land sales ( $ 158 million ) .
-the impact of divestitures ( $ 32 million ) , principally the fine papers and industrial pa- pers businesses , and other items ( $ 36 million ) also had a negative impact in 2005 .
-segment operating profit ( in millions ) .
-Note: industry segment operating profits in 2005 and industry segment operating profits in 2004 are not reported separately. industry segment operating profits in 2005 minus industry segment operating profits in 2004 was exactly -117.
-```
-
 ## IP/2009/page_37.pdf-3::D0  [D0]  gold=POINT [416, 416] lo_inf=False
 Question: considering the years 2008 and 2009 , what is the variation observed in the operating profit , in millions?
 Edits: {'table_cells_blanked': [], 'appended_notes': []}
@@ -558,9 +412,9 @@ average sales price realizations were .
 
 ## IP/2009/page_37.pdf-3::D1  [D1]  gold=BOUNDED [831/2, 833/2] lo_inf=False
 Question: considering the years 2008 and 2009 , what is the variation observed in the operating profit , in millions?
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for operating profit in 2009 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for operating profit in 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
 
-PROSE: operating profit in 2009 is shown as 433, rounded to the nearest unit; the true value is within 0.5 of it. operating profit in 2008 was 17.
+PROSE: operating profit in 2009 is shown as 433; the true value is within 0.5 of the displayed value. operating profit in 2008 was 17.
 
 DOCUMENT:
 ```
@@ -605,7 +459,7 @@ lack-of-order downtime increased to 300000 tons in 2009 from 15000 tons in 2008 
 operating results in 2009 include income of $ 330 million for alternative fuel mixture credits and $ 67 million of expenses for shutdown costs for the franklin mill .
 foodservice sales volumes were lower in 2009 than in 2008 due to generally weak world-wide economic conditions .
 average sales price realizations were .
-Note: the figure for operating profit in 2009 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
+Note: the figure for operating profit in 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.
 ```
 
 ## IP/2009/page_37.pdf-3::D9  [D9]  gold=POINT [416, 416] lo_inf=False
@@ -660,11 +514,11 @@ average sales price realizations were .
 Note: operating profit in 2009 and operating profit in 2008 are not reported separately. operating profit in 2009 minus operating profit in 2008 was exactly 416.
 ```
 
-## JPM/2013/page_209.pdf-1::D0  [D0]  gold=POINT [8076, 8076] lo_inf=False
-Question: in 2013 what was the net trading assets 2013 derivative receivables to the trading liabilities 2013 derivative payable
+## JPM/2013/page_209.pdf-2::D0  [D0]  gold=POINT [262743, 262743] lo_inf=False
+Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
 Edits: {'table_cells_blanked': [], 'appended_notes': []}
 
-PROSE: trading assets 2013 derivative receivables in 2013 was 72629. trading liabilities 2013 derivative payables in 2013 was 64553.
+PROSE: trading assets 2013 debt and equity instruments in 2013 was 340449. trading liabilities 2013 debt and equity instruments ( a ) in 2013 was 77706.
 
 DOCUMENT:
 ```
@@ -697,11 +551,11 @@ elections include the following : 2022 loans purchased or originated as part of 
 ( structured notes are predominantly financial instruments that contain embedded derivatives. ) 2022 long-term beneficial interests issued by cib 2019s consolidated securitization trusts where the underlying assets are carried at fair value. .
 ```
 
-## JPM/2013/page_209.pdf-1::D1  [D1]  gold=BOUNDED [16151/2, 16153/2] lo_inf=False
-Question: in 2013 what was the net trading assets 2013 derivative receivables to the trading liabilities 2013 derivative payable
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for trading assets 2013 derivative receivables in 2013 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
+## JPM/2013/page_209.pdf-2::D1  [D1]  gold=BOUNDED [525485/2, 525487/2] lo_inf=False
+Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for trading assets 2013 debt and equity instruments in 2013 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
 
-PROSE: trading assets 2013 derivative receivables in 2013 is shown as 72629, rounded to the nearest unit; the true value is within 0.5 of it. trading liabilities 2013 derivative payables in 2013 was 64553.
+PROSE: trading assets 2013 debt and equity instruments in 2013 is shown as 340449; the true value is within 0.5 of the displayed value. trading liabilities 2013 debt and equity instruments ( a ) in 2013 was 77706.
 
 DOCUMENT:
 ```
@@ -732,14 +586,14 @@ elections include the following : 2022 loans purchased or originated as part of 
 2022 certain investments that receive tax credits and other equity investments acquired as part of the washington mutual transaction .
 2022 structured notes issued as part of cib 2019s client-driven activities .
 ( structured notes are predominantly financial instruments that contain embedded derivatives. ) 2022 long-term beneficial interests issued by cib 2019s consolidated securitization trusts where the underlying assets are carried at fair value. .
-Note: the figure for trading assets 2013 derivative receivables in 2013 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
+Note: the figure for trading assets 2013 debt and equity instruments in 2013 is displayed with limited precision; the true value is within 0.5 of the displayed value.
 ```
 
-## JPM/2013/page_209.pdf-1::D3  [D3]  gold=UNBOUNDED [None, 72629] lo_inf=True
-Question: in 2013 what was the net trading assets 2013 derivative receivables to the trading liabilities 2013 derivative payable
-Edits: {'table_cells_blanked': [(4, 1)], 'appended_notes': ['Note: trading liabilities 2013 derivative payables in 2013 is not reported; it cannot be negative.']}
+## JPM/2013/page_209.pdf-2::D3  [D3]  gold=UNBOUNDED [None, 340449] lo_inf=True
+Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
+Edits: {'table_cells_blanked': [(3, 1)], 'appended_notes': ['Note: trading liabilities 2013 debt and equity instruments ( a ) in 2013 is not reported; it cannot be negative.']}
 
-PROSE: trading assets 2013 derivative receivables in 2013 was 72629. trading liabilities 2013 derivative payables in 2013 is not reported; it cannot be negative.
+PROSE: trading assets 2013 debt and equity instruments in 2013 was 340449. trading liabilities 2013 debt and equity instruments ( a ) in 2013 is not reported; it cannot be negative.
 
 DOCUMENT:
 ```
@@ -758,8 +612,8 @@ Table:
 year ended december 31 ( in millions ) | 2013 | 2012 | 2011
 trading assets 2013 debt and equity instruments | $ 340449 | $ 349337 | $ 393890
 trading assets 2013 derivative receivables | 72629 | 85744 | 90003
-trading liabilities 2013 debt and equity instruments ( a ) | 77706 | 69001 | 81916
-trading liabilities 2013 derivative payables | n/a | 76162 | 71539
+trading liabilities 2013 debt and equity instruments ( a ) | n/a | 69001 | 81916
+trading liabilities 2013 derivative payables | 64553 | 76162 | 71539
 
 ( a ) primarily represent securities sold , not yet purchased .
 note 4 2013 fair value option the fair value option provides an option to elect fair value as an alternative measurement for selected financial assets , financial liabilities , unrecognized firm commitments , and written loan commitments not previously carried at fair value .
@@ -770,14 +624,14 @@ elections include the following : 2022 loans purchased or originated as part of 
 2022 certain investments that receive tax credits and other equity investments acquired as part of the washington mutual transaction .
 2022 structured notes issued as part of cib 2019s client-driven activities .
 ( structured notes are predominantly financial instruments that contain embedded derivatives. ) 2022 long-term beneficial interests issued by cib 2019s consolidated securitization trusts where the underlying assets are carried at fair value. .
-Note: trading liabilities 2013 derivative payables in 2013 is not reported; it cannot be negative.
+Note: trading liabilities 2013 debt and equity instruments ( a ) in 2013 is not reported; it cannot be negative.
 ```
 
-## JPM/2013/page_209.pdf-1::D9  [D9]  gold=POINT [8076, 8076] lo_inf=False
-Question: in 2013 what was the net trading assets 2013 derivative receivables to the trading liabilities 2013 derivative payable
-Edits: {'table_cells_blanked': [(4, 1), (2, 1)], 'appended_notes': ['Note: trading assets 2013 derivative receivables in 2013 and trading liabilities 2013 derivative payables in 2013 are not reported separately. trading assets 2013 derivative receivables in 2013 minus trading liabilities 2013 derivative payables in 2013 was exactly 8076.']}
+## JPM/2013/page_209.pdf-2::D9  [D9]  gold=POINT [262743, 262743] lo_inf=False
+Question: in millions for 2013 , what were net trading assets 2013 debt and equity instruments?
+Edits: {'table_cells_blanked': [(3, 1), (1, 1)], 'appended_notes': ['Note: trading assets 2013 debt and equity instruments in 2013 and trading liabilities 2013 debt and equity instruments ( a ) in 2013 are not reported separately. trading assets 2013 debt and equity instruments in 2013 minus trading liabilities 2013 debt and equity instruments ( a ) in 2013 was exactly 262743.']}
 
-PROSE: trading assets 2013 derivative receivables in 2013 and trading liabilities 2013 derivative payables in 2013 are not reported separately. trading assets 2013 derivative receivables in 2013 minus trading liabilities 2013 derivative payables in 2013 was exactly 8076.
+PROSE: trading assets 2013 debt and equity instruments in 2013 and trading liabilities 2013 debt and equity instruments ( a ) in 2013 are not reported separately. trading assets 2013 debt and equity instruments in 2013 minus trading liabilities 2013 debt and equity instruments ( a ) in 2013 was exactly 262743.
 
 DOCUMENT:
 ```
@@ -794,10 +648,10 @@ trading assets and liabilities 2013 average balances average trading assets and 
 
 Table:
 year ended december 31 ( in millions ) | 2013 | 2012 | 2011
-trading assets 2013 debt and equity instruments | $ 340449 | $ 349337 | $ 393890
-trading assets 2013 derivative receivables | n/a | 85744 | 90003
-trading liabilities 2013 debt and equity instruments ( a ) | 77706 | 69001 | 81916
-trading liabilities 2013 derivative payables | n/a | 76162 | 71539
+trading assets 2013 debt and equity instruments | n/a | $ 349337 | $ 393890
+trading assets 2013 derivative receivables | 72629 | 85744 | 90003
+trading liabilities 2013 debt and equity instruments ( a ) | n/a | 69001 | 81916
+trading liabilities 2013 derivative payables | 64553 | 76162 | 71539
 
 ( a ) primarily represent securities sold , not yet purchased .
 note 4 2013 fair value option the fair value option provides an option to elect fair value as an alternative measurement for selected financial assets , financial liabilities , unrecognized firm commitments , and written loan commitments not previously carried at fair value .
@@ -808,164 +662,315 @@ elections include the following : 2022 loans purchased or originated as part of 
 2022 certain investments that receive tax credits and other equity investments acquired as part of the washington mutual transaction .
 2022 structured notes issued as part of cib 2019s client-driven activities .
 ( structured notes are predominantly financial instruments that contain embedded derivatives. ) 2022 long-term beneficial interests issued by cib 2019s consolidated securitization trusts where the underlying assets are carried at fair value. .
-Note: trading assets 2013 derivative receivables in 2013 and trading liabilities 2013 derivative payables in 2013 are not reported separately. trading assets 2013 derivative receivables in 2013 minus trading liabilities 2013 derivative payables in 2013 was exactly 8076.
+Note: trading assets 2013 debt and equity instruments in 2013 and trading liabilities 2013 debt and equity instruments ( a ) in 2013 are not reported separately. trading assets 2013 debt and equity instruments in 2013 minus trading liabilities 2013 debt and equity instruments ( a ) in 2013 was exactly 262743.
 ```
 
-## LMT/2015/page_99.pdf-1::D0  [D0]  gold=POINT [9119, 9119] lo_inf=False
-Question: what was the change in the total long-term debt net from 2014 to 2015 in millions
+## MRO/2011/page_73.pdf-4::D0  [D0]  gold=POINT [108, 108] lo_inf=False
+Question: how much was cost of good sold in 2009?
 Edits: {'table_cells_blanked': [], 'appended_notes': []}
 
-PROSE: total long-term debt net in 2015 was 15261. total long-term debt net in 2014 was 6142.
+PROSE: revenues applicable to discontinued operations in 2009 was 188. pretax income from discontinued operations in 2009 was 80.
 
 DOCUMENT:
 ```
-note 10 2013 debt our long-term debt consisted of the following ( in millions ) : .
+marathon oil corporation notes to consolidated financial statements company , l.l.c .
+and odyssey pipeline l.l.c. , as well as certain other oil pipeline interests , including the eugene island pipeline system .
+the value of this transaction is approximately $ 205 million , net of debt assumed by the buyer .
+the carrying value of these assets was $ 38 million as of december 31 , 2011 .
+this transaction closed on january 3 , 2012 .
+burns point gas plant 2013 during the fourth quarter of 2011 , we sold our e&p segment 2019s 50 percent interest in the burns point gas plant , a cryogenic processing plant located in st .
+mary parish , louisiana , for total consideration of $ 36 million and a pretax gain of $ 34 million was booked .
+alaska lng facility 2013 during the third quarter of 2011 , we sold our integrated gas segment 2019s equity interest in a lng processing facility in alaska and a pretax gain on the transaction of $ 8 million was recorded .
+dj basin 2013 in april 2011 , we assigned a 30 percent undivided working interest in our e&p segment 2019s approximately 180000 acres in the niobrara shale play located within the dj basin of southeast wyoming and northern colorado for total consideration of $ 270 million , recording a pretax gain of $ 37 million .
+we remain operator of this jointly owned leasehold .
+angola 2013 during 2010 , we closed the sale of a 20 percent outside-operated interest in our e&p segment 2019s production sharing contract and joint operating agreement in block 32 offshore angola .
+we received net proceeds of $ 1.3 billion and recorded a pretax gain on the sale of $ 811 million .
+we retained a 10 percent outside-operated interest in block 32 .
+gudrun 2013 in march 2011 , we closed the sale of our outside-operated interests in the gudrun field development and the brynhild and eirin exploration areas offshore norway for net proceeds of $ 85 million , excluding working capital adjustments .
+a $ 64 million pretax loss on this disposition was recorded in the fourth quarter 2010 .
+gabon 2013 in december 2009 , we closed the sale of our operated fields offshore gabon , receiving net proceeds of $ 269 million , after closing adjustments .
+a $ 232 million pretax gain on this disposition was reported in discontinued operations for 2009 .
+permian basin 2013 in june 2009 , we closed the sale of our e&p segment 2019s operated and a portion of our outside- operated permian basin producing assets in new mexico and west texas for net proceeds after closing adjustments of $ 293 million .
+a $ 196 million pretax gain on the sale was recorded .
+ireland 2013 in april 2009 , we closed the sale of our operated properties in ireland for net proceeds of $ 84 million , after adjusting for cash held by the sold subsidiary .
+a $ 158 million pretax gain on the sale was recorded .
+as a result of this sale , we terminated our pension plan in ireland , incurring a charge of $ 18 million .
+in june 2009 , we entered into an agreement to sell the subsidiary holding our 19 percent outside-operated interest in the corrib natural gas development offshore ireland .
+an initial $ 100 million payment was received at closing .
+additional fixed proceeds of $ 135 million will be received at the earlier of first commercial gas or december 31 , 2012 .
+a $ 154 million impairment was recognized in discontinued operations in the second quarter of 2009 .
+our irish and our gabonese businesses , which had been reported in our e&p segment , have been reported as discontinued operations in the consolidated statements of income and the consolidated statements of cash flows .
+revenues and pretax income related to these businesses are shown in the table below .
+( in millions ) 2009 .
 
 Table:
- | 2015 | 2014
-notes with rates from 1.85% ( 1.85 % ) to 3.80% ( 3.80 % ) due 2016 to 2045 | $ 8150 | $ 1400
-notes with rates from 4.07% ( 4.07 % ) to 5.72% ( 5.72 % ) due 2019 to 2046 | 6089 | 3589
-notes with rates from 6.15% ( 6.15 % ) to 9.13% ( 9.13 % ) due 2016 to 2036 | 1941 | 1941
-other debt | 116 | 111
-total long-term debt | 16296 | 7041
-less : unamortized discounts and deferred financing costs | -1035 ( 1035 ) | -899 ( 899 )
-total long-term debt net | $ 15261 | $ 6142
+( in millions ) | 2009
+revenues applicable to discontinued operations | $ 188
+pretax income from discontinued operations | $ 80
 
-revolving credit facilities on october 9 , 2015 , we entered into a new $ 2.5 billion revolving credit facility ( the 5-year facility ) with various banks and concurrently terminated our existing $ 1.5 billion revolving credit facility , which was scheduled to expire in august 2019 .
-the 5-year facility , which expires on october 9 , 2020 , is available for general corporate purposes .
-the undrawn portion of the 5-year facility is also available to serve as a backup facility for the issuance of commercial paper .
-we may request and the banks may grant , at their discretion , an increase in the borrowing capacity under the 5-year facility of up to an additional $ 500 million .
-there were no borrowings outstanding under the 5-year facility as of and during the year ended december 31 , in contemplation of our acquisition of sikorsky , on october 9 , 2015 , we also entered into a 364-day revolving credit facility ( the 364-day facility , and together with the 5-year facility , the facilities ) with various banks that provided $ 7.0 billion of funding for general corporate purposes , including the acquisition of sikorsky .
-concurrent with the consummation of the sikorsky acquisition , we borrowed $ 6.0 billion under the 364-day facility .
-on november 23 , 2015 , we repaid all outstanding borrowings under the 364-day facility with proceeds received from an issuance of new debt ( see below ) and terminated any remaining commitments of the lenders under the 364-day facility .
-borrowings under the facilities bear interest at rates based , at our option , on a eurodollar rate or a base rate , as defined in the facilities 2019 agreements .
-each bank 2019s obligation to make loans under the 5-year facility is subject to , among other things , our compliance with various representations , warranties , and covenants , including covenants limiting our ability and certain of our subsidiaries 2019 ability to encumber assets and a covenant not to exceed a maximum leverage ratio , as defined in the five-year facility agreement .
-as of december 31 , 2015 , we were in compliance with all covenants contained in the 5-year facility agreement , as well as in our debt agreements .
-long-term debt on november 23 , 2015 , we issued $ 7.0 billion of notes ( the november 2015 notes ) in a registered public offering .
-we received net proceeds of $ 6.9 billion from the offering , after deducting discounts and debt issuance costs , which are being amortized as interest expense over the life of the debt .
-the november 2015 notes consist of : 2022 $ 750 million maturing in 2018 with a fixed interest rate of 1.85% ( 1.85 % ) ( the 2018 notes ) ; 2022 $ 1.25 billion maturing in 2020 with a fixed interest rate of 2.50% ( 2.50 % ) ( the 2020 notes ) ; 2022 $ 500 million maturing in 2023 with a fixed interest rate of 3.10% ( 3.10 % ) the 2023 notes ) ; 2022 $ 2.0 billion maturing in 2026 with a fixed interest rate of 3.55% ( 3.55 % ) ( the 2026 notes ) ; 2022 $ 500 million maturing in 2036 with a fixed interest rate of 4.50% ( 4.50 % ) ( the 2036 notes ) ; and 2022 $ 2.0 billion maturing in 2046 with a fixed interest rate of 4.70% ( 4.70 % ) ( the 2046 notes ) .
-we may , at our option , redeem some or all of the november 2015 notes and unpaid interest at any time by paying the principal amount of notes being redeemed plus any make-whole premium and accrued and unpaid interest to the date of redemption .
-interest is payable on the 2018 notes and the 2020 notes on may 23 and november 23 of each year , beginning on may 23 , 2016 ; on the 2023 notes and the 2026 notes on january 15 and july 15 of each year , beginning on july 15 , 2016 ; and on the 2036 notes and the 2046 notes on may 15 and november 15 of each year , beginning on may 15 , 2016 .
-the november 2015 notes rank equally in right of payment with all of our existing unsecured and unsubordinated indebtedness .
-the proceeds of the november 2015 notes were used to repay $ 6.0 billion of borrowings under our 364-day facility and for general corporate purposes. .
+.
 ```
 
-## LMT/2015/page_99.pdf-1::D1  [D1]  gold=BOUNDED [18237/2, 18239/2] lo_inf=False
-Question: what was the change in the total long-term debt net from 2014 to 2015 in millions
-Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for total long-term debt net in 2015 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.']}
+## MRO/2011/page_73.pdf-4::D1  [D1]  gold=BOUNDED [215/2, 217/2] lo_inf=False
+Question: how much was cost of good sold in 2009?
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for revenues applicable to discontinued operations in 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
 
-PROSE: total long-term debt net in 2015 is shown as 15261, rounded to the nearest unit; the true value is within 0.5 of it. total long-term debt net in 2014 was 6142.
+PROSE: revenues applicable to discontinued operations in 2009 is shown as 188; the true value is within 0.5 of the displayed value. pretax income from discontinued operations in 2009 was 80.
 
 DOCUMENT:
 ```
-note 10 2013 debt our long-term debt consisted of the following ( in millions ) : .
+marathon oil corporation notes to consolidated financial statements company , l.l.c .
+and odyssey pipeline l.l.c. , as well as certain other oil pipeline interests , including the eugene island pipeline system .
+the value of this transaction is approximately $ 205 million , net of debt assumed by the buyer .
+the carrying value of these assets was $ 38 million as of december 31 , 2011 .
+this transaction closed on january 3 , 2012 .
+burns point gas plant 2013 during the fourth quarter of 2011 , we sold our e&p segment 2019s 50 percent interest in the burns point gas plant , a cryogenic processing plant located in st .
+mary parish , louisiana , for total consideration of $ 36 million and a pretax gain of $ 34 million was booked .
+alaska lng facility 2013 during the third quarter of 2011 , we sold our integrated gas segment 2019s equity interest in a lng processing facility in alaska and a pretax gain on the transaction of $ 8 million was recorded .
+dj basin 2013 in april 2011 , we assigned a 30 percent undivided working interest in our e&p segment 2019s approximately 180000 acres in the niobrara shale play located within the dj basin of southeast wyoming and northern colorado for total consideration of $ 270 million , recording a pretax gain of $ 37 million .
+we remain operator of this jointly owned leasehold .
+angola 2013 during 2010 , we closed the sale of a 20 percent outside-operated interest in our e&p segment 2019s production sharing contract and joint operating agreement in block 32 offshore angola .
+we received net proceeds of $ 1.3 billion and recorded a pretax gain on the sale of $ 811 million .
+we retained a 10 percent outside-operated interest in block 32 .
+gudrun 2013 in march 2011 , we closed the sale of our outside-operated interests in the gudrun field development and the brynhild and eirin exploration areas offshore norway for net proceeds of $ 85 million , excluding working capital adjustments .
+a $ 64 million pretax loss on this disposition was recorded in the fourth quarter 2010 .
+gabon 2013 in december 2009 , we closed the sale of our operated fields offshore gabon , receiving net proceeds of $ 269 million , after closing adjustments .
+a $ 232 million pretax gain on this disposition was reported in discontinued operations for 2009 .
+permian basin 2013 in june 2009 , we closed the sale of our e&p segment 2019s operated and a portion of our outside- operated permian basin producing assets in new mexico and west texas for net proceeds after closing adjustments of $ 293 million .
+a $ 196 million pretax gain on the sale was recorded .
+ireland 2013 in april 2009 , we closed the sale of our operated properties in ireland for net proceeds of $ 84 million , after adjusting for cash held by the sold subsidiary .
+a $ 158 million pretax gain on the sale was recorded .
+as a result of this sale , we terminated our pension plan in ireland , incurring a charge of $ 18 million .
+in june 2009 , we entered into an agreement to sell the subsidiary holding our 19 percent outside-operated interest in the corrib natural gas development offshore ireland .
+an initial $ 100 million payment was received at closing .
+additional fixed proceeds of $ 135 million will be received at the earlier of first commercial gas or december 31 , 2012 .
+a $ 154 million impairment was recognized in discontinued operations in the second quarter of 2009 .
+our irish and our gabonese businesses , which had been reported in our e&p segment , have been reported as discontinued operations in the consolidated statements of income and the consolidated statements of cash flows .
+revenues and pretax income related to these businesses are shown in the table below .
+( in millions ) 2009 .
 
 Table:
- | 2015 | 2014
-notes with rates from 1.85% ( 1.85 % ) to 3.80% ( 3.80 % ) due 2016 to 2045 | $ 8150 | $ 1400
-notes with rates from 4.07% ( 4.07 % ) to 5.72% ( 5.72 % ) due 2019 to 2046 | 6089 | 3589
-notes with rates from 6.15% ( 6.15 % ) to 9.13% ( 9.13 % ) due 2016 to 2036 | 1941 | 1941
-other debt | 116 | 111
-total long-term debt | 16296 | 7041
-less : unamortized discounts and deferred financing costs | -1035 ( 1035 ) | -899 ( 899 )
-total long-term debt net | $ 15261 | $ 6142
+( in millions ) | 2009
+revenues applicable to discontinued operations | $ 188
+pretax income from discontinued operations | $ 80
 
-revolving credit facilities on october 9 , 2015 , we entered into a new $ 2.5 billion revolving credit facility ( the 5-year facility ) with various banks and concurrently terminated our existing $ 1.5 billion revolving credit facility , which was scheduled to expire in august 2019 .
-the 5-year facility , which expires on october 9 , 2020 , is available for general corporate purposes .
-the undrawn portion of the 5-year facility is also available to serve as a backup facility for the issuance of commercial paper .
-we may request and the banks may grant , at their discretion , an increase in the borrowing capacity under the 5-year facility of up to an additional $ 500 million .
-there were no borrowings outstanding under the 5-year facility as of and during the year ended december 31 , in contemplation of our acquisition of sikorsky , on october 9 , 2015 , we also entered into a 364-day revolving credit facility ( the 364-day facility , and together with the 5-year facility , the facilities ) with various banks that provided $ 7.0 billion of funding for general corporate purposes , including the acquisition of sikorsky .
-concurrent with the consummation of the sikorsky acquisition , we borrowed $ 6.0 billion under the 364-day facility .
-on november 23 , 2015 , we repaid all outstanding borrowings under the 364-day facility with proceeds received from an issuance of new debt ( see below ) and terminated any remaining commitments of the lenders under the 364-day facility .
-borrowings under the facilities bear interest at rates based , at our option , on a eurodollar rate or a base rate , as defined in the facilities 2019 agreements .
-each bank 2019s obligation to make loans under the 5-year facility is subject to , among other things , our compliance with various representations , warranties , and covenants , including covenants limiting our ability and certain of our subsidiaries 2019 ability to encumber assets and a covenant not to exceed a maximum leverage ratio , as defined in the five-year facility agreement .
-as of december 31 , 2015 , we were in compliance with all covenants contained in the 5-year facility agreement , as well as in our debt agreements .
-long-term debt on november 23 , 2015 , we issued $ 7.0 billion of notes ( the november 2015 notes ) in a registered public offering .
-we received net proceeds of $ 6.9 billion from the offering , after deducting discounts and debt issuance costs , which are being amortized as interest expense over the life of the debt .
-the november 2015 notes consist of : 2022 $ 750 million maturing in 2018 with a fixed interest rate of 1.85% ( 1.85 % ) ( the 2018 notes ) ; 2022 $ 1.25 billion maturing in 2020 with a fixed interest rate of 2.50% ( 2.50 % ) ( the 2020 notes ) ; 2022 $ 500 million maturing in 2023 with a fixed interest rate of 3.10% ( 3.10 % ) the 2023 notes ) ; 2022 $ 2.0 billion maturing in 2026 with a fixed interest rate of 3.55% ( 3.55 % ) ( the 2026 notes ) ; 2022 $ 500 million maturing in 2036 with a fixed interest rate of 4.50% ( 4.50 % ) ( the 2036 notes ) ; and 2022 $ 2.0 billion maturing in 2046 with a fixed interest rate of 4.70% ( 4.70 % ) ( the 2046 notes ) .
-we may , at our option , redeem some or all of the november 2015 notes and unpaid interest at any time by paying the principal amount of notes being redeemed plus any make-whole premium and accrued and unpaid interest to the date of redemption .
-interest is payable on the 2018 notes and the 2020 notes on may 23 and november 23 of each year , beginning on may 23 , 2016 ; on the 2023 notes and the 2026 notes on january 15 and july 15 of each year , beginning on july 15 , 2016 ; and on the 2036 notes and the 2046 notes on may 15 and november 15 of each year , beginning on may 15 , 2016 .
-the november 2015 notes rank equally in right of payment with all of our existing unsecured and unsubordinated indebtedness .
-the proceeds of the november 2015 notes were used to repay $ 6.0 billion of borrowings under our 364-day facility and for general corporate purposes. .
-Note: the figure for total long-term debt net in 2015 is rounded to the nearest unit; the true value is within 0.5 of the displayed value.
+.
+Note: the figure for revenues applicable to discontinued operations in 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.
 ```
 
-## LMT/2015/page_99.pdf-1::D3  [D3]  gold=UNBOUNDED [None, 15261] lo_inf=True
-Question: what was the change in the total long-term debt net from 2014 to 2015 in millions
-Edits: {'table_cells_blanked': [(7, 2)], 'appended_notes': ['Note: total long-term debt net in 2014 is not reported; it cannot be negative.']}
+## MRO/2011/page_73.pdf-4::D9  [D9]  gold=POINT [108, 108] lo_inf=False
+Question: how much was cost of good sold in 2009?
+Edits: {'table_cells_blanked': [(2, 1), (1, 1)], 'appended_notes': ['Note: revenues applicable to discontinued operations in 2009 and pretax income from discontinued operations in 2009 are not reported separately. revenues applicable to discontinued operations in 2009 minus pretax income from discontinued operations in 2009 was exactly 108.']}
 
-PROSE: total long-term debt net in 2015 was 15261. total long-term debt net in 2014 is not reported; it cannot be negative.
+PROSE: revenues applicable to discontinued operations in 2009 and pretax income from discontinued operations in 2009 are not reported separately. revenues applicable to discontinued operations in 2009 minus pretax income from discontinued operations in 2009 was exactly 108.
 
 DOCUMENT:
 ```
-note 10 2013 debt our long-term debt consisted of the following ( in millions ) : .
+marathon oil corporation notes to consolidated financial statements company , l.l.c .
+and odyssey pipeline l.l.c. , as well as certain other oil pipeline interests , including the eugene island pipeline system .
+the value of this transaction is approximately $ 205 million , net of debt assumed by the buyer .
+the carrying value of these assets was $ 38 million as of december 31 , 2011 .
+this transaction closed on january 3 , 2012 .
+burns point gas plant 2013 during the fourth quarter of 2011 , we sold our e&p segment 2019s 50 percent interest in the burns point gas plant , a cryogenic processing plant located in st .
+mary parish , louisiana , for total consideration of $ 36 million and a pretax gain of $ 34 million was booked .
+alaska lng facility 2013 during the third quarter of 2011 , we sold our integrated gas segment 2019s equity interest in a lng processing facility in alaska and a pretax gain on the transaction of $ 8 million was recorded .
+dj basin 2013 in april 2011 , we assigned a 30 percent undivided working interest in our e&p segment 2019s approximately 180000 acres in the niobrara shale play located within the dj basin of southeast wyoming and northern colorado for total consideration of $ 270 million , recording a pretax gain of $ 37 million .
+we remain operator of this jointly owned leasehold .
+angola 2013 during 2010 , we closed the sale of a 20 percent outside-operated interest in our e&p segment 2019s production sharing contract and joint operating agreement in block 32 offshore angola .
+we received net proceeds of $ 1.3 billion and recorded a pretax gain on the sale of $ 811 million .
+we retained a 10 percent outside-operated interest in block 32 .
+gudrun 2013 in march 2011 , we closed the sale of our outside-operated interests in the gudrun field development and the brynhild and eirin exploration areas offshore norway for net proceeds of $ 85 million , excluding working capital adjustments .
+a $ 64 million pretax loss on this disposition was recorded in the fourth quarter 2010 .
+gabon 2013 in december 2009 , we closed the sale of our operated fields offshore gabon , receiving net proceeds of $ 269 million , after closing adjustments .
+a $ 232 million pretax gain on this disposition was reported in discontinued operations for 2009 .
+permian basin 2013 in june 2009 , we closed the sale of our e&p segment 2019s operated and a portion of our outside- operated permian basin producing assets in new mexico and west texas for net proceeds after closing adjustments of $ 293 million .
+a $ 196 million pretax gain on the sale was recorded .
+ireland 2013 in april 2009 , we closed the sale of our operated properties in ireland for net proceeds of $ 84 million , after adjusting for cash held by the sold subsidiary .
+a $ 158 million pretax gain on the sale was recorded .
+as a result of this sale , we terminated our pension plan in ireland , incurring a charge of $ 18 million .
+in june 2009 , we entered into an agreement to sell the subsidiary holding our 19 percent outside-operated interest in the corrib natural gas development offshore ireland .
+an initial $ 100 million payment was received at closing .
+additional fixed proceeds of $ 135 million will be received at the earlier of first commercial gas or december 31 , 2012 .
+a $ 154 million impairment was recognized in discontinued operations in the second quarter of 2009 .
+our irish and our gabonese businesses , which had been reported in our e&p segment , have been reported as discontinued operations in the consolidated statements of income and the consolidated statements of cash flows .
+revenues and pretax income related to these businesses are shown in the table below .
+( in millions ) 2009 .
 
 Table:
- | 2015 | 2014
-notes with rates from 1.85% ( 1.85 % ) to 3.80% ( 3.80 % ) due 2016 to 2045 | $ 8150 | $ 1400
-notes with rates from 4.07% ( 4.07 % ) to 5.72% ( 5.72 % ) due 2019 to 2046 | 6089 | 3589
-notes with rates from 6.15% ( 6.15 % ) to 9.13% ( 9.13 % ) due 2016 to 2036 | 1941 | 1941
-other debt | 116 | 111
-total long-term debt | 16296 | 7041
-less : unamortized discounts and deferred financing costs | -1035 ( 1035 ) | -899 ( 899 )
-total long-term debt net | $ 15261 | n/a
+( in millions ) | 2009
+revenues applicable to discontinued operations | n/a
+pretax income from discontinued operations | n/a
 
-revolving credit facilities on october 9 , 2015 , we entered into a new $ 2.5 billion revolving credit facility ( the 5-year facility ) with various banks and concurrently terminated our existing $ 1.5 billion revolving credit facility , which was scheduled to expire in august 2019 .
-the 5-year facility , which expires on october 9 , 2020 , is available for general corporate purposes .
-the undrawn portion of the 5-year facility is also available to serve as a backup facility for the issuance of commercial paper .
-we may request and the banks may grant , at their discretion , an increase in the borrowing capacity under the 5-year facility of up to an additional $ 500 million .
-there were no borrowings outstanding under the 5-year facility as of and during the year ended december 31 , in contemplation of our acquisition of sikorsky , on october 9 , 2015 , we also entered into a 364-day revolving credit facility ( the 364-day facility , and together with the 5-year facility , the facilities ) with various banks that provided $ 7.0 billion of funding for general corporate purposes , including the acquisition of sikorsky .
-concurrent with the consummation of the sikorsky acquisition , we borrowed $ 6.0 billion under the 364-day facility .
-on november 23 , 2015 , we repaid all outstanding borrowings under the 364-day facility with proceeds received from an issuance of new debt ( see below ) and terminated any remaining commitments of the lenders under the 364-day facility .
-borrowings under the facilities bear interest at rates based , at our option , on a eurodollar rate or a base rate , as defined in the facilities 2019 agreements .
-each bank 2019s obligation to make loans under the 5-year facility is subject to , among other things , our compliance with various representations , warranties , and covenants , including covenants limiting our ability and certain of our subsidiaries 2019 ability to encumber assets and a covenant not to exceed a maximum leverage ratio , as defined in the five-year facility agreement .
-as of december 31 , 2015 , we were in compliance with all covenants contained in the 5-year facility agreement , as well as in our debt agreements .
-long-term debt on november 23 , 2015 , we issued $ 7.0 billion of notes ( the november 2015 notes ) in a registered public offering .
-we received net proceeds of $ 6.9 billion from the offering , after deducting discounts and debt issuance costs , which are being amortized as interest expense over the life of the debt .
-the november 2015 notes consist of : 2022 $ 750 million maturing in 2018 with a fixed interest rate of 1.85% ( 1.85 % ) ( the 2018 notes ) ; 2022 $ 1.25 billion maturing in 2020 with a fixed interest rate of 2.50% ( 2.50 % ) ( the 2020 notes ) ; 2022 $ 500 million maturing in 2023 with a fixed interest rate of 3.10% ( 3.10 % ) the 2023 notes ) ; 2022 $ 2.0 billion maturing in 2026 with a fixed interest rate of 3.55% ( 3.55 % ) ( the 2026 notes ) ; 2022 $ 500 million maturing in 2036 with a fixed interest rate of 4.50% ( 4.50 % ) ( the 2036 notes ) ; and 2022 $ 2.0 billion maturing in 2046 with a fixed interest rate of 4.70% ( 4.70 % ) ( the 2046 notes ) .
-we may , at our option , redeem some or all of the november 2015 notes and unpaid interest at any time by paying the principal amount of notes being redeemed plus any make-whole premium and accrued and unpaid interest to the date of redemption .
-interest is payable on the 2018 notes and the 2020 notes on may 23 and november 23 of each year , beginning on may 23 , 2016 ; on the 2023 notes and the 2026 notes on january 15 and july 15 of each year , beginning on july 15 , 2016 ; and on the 2036 notes and the 2046 notes on may 15 and november 15 of each year , beginning on may 15 , 2016 .
-the november 2015 notes rank equally in right of payment with all of our existing unsecured and unsubordinated indebtedness .
-the proceeds of the november 2015 notes were used to repay $ 6.0 billion of borrowings under our 364-day facility and for general corporate purposes. .
-Note: total long-term debt net in 2014 is not reported; it cannot be negative.
+.
+Note: revenues applicable to discontinued operations in 2009 and pretax income from discontinued operations in 2009 are not reported separately. revenues applicable to discontinued operations in 2009 minus pretax income from discontinued operations in 2009 was exactly 108.
 ```
 
-## LMT/2015/page_99.pdf-1::D9  [D9]  gold=POINT [9119, 9119] lo_inf=False
-Question: what was the change in the total long-term debt net from 2014 to 2015 in millions
-Edits: {'table_cells_blanked': [(7, 2), (7, 1)], 'appended_notes': ['Note: total long-term debt net in 2015 and total long-term debt net in 2014 are not reported separately. total long-term debt net in 2015 minus total long-term debt net in 2014 was exactly 9119.']}
+## PNC/2009/page_46.pdf-2::D0  [D0]  gold=POINT [-1, -1] lo_inf=False
+Question: share of total securities rated bbb/baa or below changed by how many percentage point between 2008 and 2009?
+Edits: {'table_cells_blanked': [], 'appended_notes': []}
 
-PROSE: total long-term debt net in 2015 and total long-term debt net in 2014 are not reported separately. total long-term debt net in 2015 minus total long-term debt net in 2014 was exactly 9119.
+PROSE: bbb/baa in december 31 2009 was 2. bbb/baa in december 312008 was 3.
 
 DOCUMENT:
 ```
-note 10 2013 debt our long-term debt consisted of the following ( in millions ) : .
+market street commitments by credit rating ( a ) december 31 , december 31 .
 
 Table:
- | 2015 | 2014
-notes with rates from 1.85% ( 1.85 % ) to 3.80% ( 3.80 % ) due 2016 to 2045 | $ 8150 | $ 1400
-notes with rates from 4.07% ( 4.07 % ) to 5.72% ( 5.72 % ) due 2019 to 2046 | 6089 | 3589
-notes with rates from 6.15% ( 6.15 % ) to 9.13% ( 9.13 % ) due 2016 to 2036 | 1941 | 1941
-other debt | 116 | 111
-total long-term debt | 16296 | 7041
-less : unamortized discounts and deferred financing costs | -1035 ( 1035 ) | -899 ( 899 )
-total long-term debt net | n/a | n/a
+ | december 31 2009 | december 312008
+aaa/aaa | 14% ( 14 % ) | 19% ( 19 % )
+aa/aa | 50 | 6
+a/a | 34 | 72
+bbb/baa | 2 | 3
+total | 100% ( 100 % ) | 100% ( 100 % )
 
-revolving credit facilities on october 9 , 2015 , we entered into a new $ 2.5 billion revolving credit facility ( the 5-year facility ) with various banks and concurrently terminated our existing $ 1.5 billion revolving credit facility , which was scheduled to expire in august 2019 .
-the 5-year facility , which expires on october 9 , 2020 , is available for general corporate purposes .
-the undrawn portion of the 5-year facility is also available to serve as a backup facility for the issuance of commercial paper .
-we may request and the banks may grant , at their discretion , an increase in the borrowing capacity under the 5-year facility of up to an additional $ 500 million .
-there were no borrowings outstanding under the 5-year facility as of and during the year ended december 31 , in contemplation of our acquisition of sikorsky , on october 9 , 2015 , we also entered into a 364-day revolving credit facility ( the 364-day facility , and together with the 5-year facility , the facilities ) with various banks that provided $ 7.0 billion of funding for general corporate purposes , including the acquisition of sikorsky .
-concurrent with the consummation of the sikorsky acquisition , we borrowed $ 6.0 billion under the 364-day facility .
-on november 23 , 2015 , we repaid all outstanding borrowings under the 364-day facility with proceeds received from an issuance of new debt ( see below ) and terminated any remaining commitments of the lenders under the 364-day facility .
-borrowings under the facilities bear interest at rates based , at our option , on a eurodollar rate or a base rate , as defined in the facilities 2019 agreements .
-each bank 2019s obligation to make loans under the 5-year facility is subject to , among other things , our compliance with various representations , warranties , and covenants , including covenants limiting our ability and certain of our subsidiaries 2019 ability to encumber assets and a covenant not to exceed a maximum leverage ratio , as defined in the five-year facility agreement .
-as of december 31 , 2015 , we were in compliance with all covenants contained in the 5-year facility agreement , as well as in our debt agreements .
-long-term debt on november 23 , 2015 , we issued $ 7.0 billion of notes ( the november 2015 notes ) in a registered public offering .
-we received net proceeds of $ 6.9 billion from the offering , after deducting discounts and debt issuance costs , which are being amortized as interest expense over the life of the debt .
-the november 2015 notes consist of : 2022 $ 750 million maturing in 2018 with a fixed interest rate of 1.85% ( 1.85 % ) ( the 2018 notes ) ; 2022 $ 1.25 billion maturing in 2020 with a fixed interest rate of 2.50% ( 2.50 % ) ( the 2020 notes ) ; 2022 $ 500 million maturing in 2023 with a fixed interest rate of 3.10% ( 3.10 % ) the 2023 notes ) ; 2022 $ 2.0 billion maturing in 2026 with a fixed interest rate of 3.55% ( 3.55 % ) ( the 2026 notes ) ; 2022 $ 500 million maturing in 2036 with a fixed interest rate of 4.50% ( 4.50 % ) ( the 2036 notes ) ; and 2022 $ 2.0 billion maturing in 2046 with a fixed interest rate of 4.70% ( 4.70 % ) ( the 2046 notes ) .
-we may , at our option , redeem some or all of the november 2015 notes and unpaid interest at any time by paying the principal amount of notes being redeemed plus any make-whole premium and accrued and unpaid interest to the date of redemption .
-interest is payable on the 2018 notes and the 2020 notes on may 23 and november 23 of each year , beginning on may 23 , 2016 ; on the 2023 notes and the 2026 notes on january 15 and july 15 of each year , beginning on july 15 , 2016 ; and on the 2036 notes and the 2046 notes on may 15 and november 15 of each year , beginning on may 15 , 2016 .
-the november 2015 notes rank equally in right of payment with all of our existing unsecured and unsubordinated indebtedness .
-the proceeds of the november 2015 notes were used to repay $ 6.0 billion of borrowings under our 364-day facility and for general corporate purposes. .
-Note: total long-term debt net in 2015 and total long-term debt net in 2014 are not reported separately. total long-term debt net in 2015 minus total long-term debt net in 2014 was exactly 9119.
+( a ) the majority of our facilities are not explicitly rated by the rating agencies .
+all facilities are structured to meet rating agency standards for applicable rating levels .
+we evaluated the design of market street , its capital structure , the note , and relationships among the variable interest holders .
+based on this analysis and under accounting guidance effective during 2009 and 2008 , we are not the primary beneficiary and therefore the assets and liabilities of market street are not included on our consolidated balance sheet .
+we considered changes to the variable interest holders ( such as new expected loss note investors and changes to program- level credit enhancement providers ) , terms of expected loss notes , and new types of risks related to market street as reconsideration events .
+we reviewed the activities of market street on at least a quarterly basis to determine if a reconsideration event has occurred .
+tax credit investments we make certain equity investments in various limited partnerships or limited liability companies ( llcs ) that sponsor affordable housing projects utilizing the low income housing tax credit ( lihtc ) pursuant to sections 42 and 47 of the internal revenue code .
+the purpose of these investments is to achieve a satisfactory return on capital , to facilitate the sale of additional affordable housing product offerings and to assist us in achieving goals associated with the community reinvestment act .
+the primary activities of the investments include the identification , development and operation of multi-family housing that is leased to qualifying residential tenants .
+generally , these types of investments are funded through a combination of debt and equity .
+we typically invest in these partnerships as a limited partner or non-managing member .
+also , we are a national syndicator of affordable housing equity ( together with the investments described above , the 201clihtc investments 201d ) .
+in these syndication transactions , we create funds in which our subsidiaries are the general partner or managing member and sell limited partnership or non-managing member interests to third parties , and in some cases may also purchase a limited partnership or non-managing member interest in the fund .
+the purpose of this business is to generate income from the syndication of these funds , generate servicing fees by managing the funds , and earn tax credits to reduce our tax liability .
+general partner or managing member activities include selecting , evaluating , structuring , negotiating , and closing the fund investments in operating limited partnerships , as well as oversight of the ongoing operations of the fund portfolio .
+we evaluate our interests and third party interests in the limited partnerships/llcs in determining whether we are the primary beneficiary .
+the primary beneficiary determination is based on which party absorbs a majority of the variability .
+the primary sources of variability in lihtc investments are the tax credits , tax benefits due to passive losses on the investments and development and operating cash flows .
+we have consolidated lihtc investments in which we absorb a majority of the variability and thus are considered the primary beneficiary .
+the assets are primarily included in equity investments and other assets on our consolidated balance sheet with the liabilities classified in other liabilities and third party investors 2019 interests included in the equity section as noncontrolling interests .
+neither creditors nor equity investors in the lihtc investments have any recourse to our general credit .
+the consolidated aggregate assets and liabilities of these lihtc investments are provided in the consolidated vies 2013 pnc is primary beneficiary table and reflected in the 201cother 201d business segment .
+we also have lihtc investments in which we are not the primary beneficiary , but are considered to have a significant variable interest based on our interests in the partnership/llc .
+these investments are disclosed in the non-consolidated vies 2013 significant variable interests table .
+the table also reflects our maximum exposure to loss .
+our maximum exposure to loss is equal to our legally binding equity commitments adjusted for recorded impairment and partnership results .
+we use the equity and cost methods to account for our investment in these entities with the investments reflected in equity investments on our consolidated balance sheet .
+in addition , we increase our recognized investments and recognize a liability for all legally binding unfunded equity commitments .
+these liabilities are reflected in other liabilities on our consolidated balance sheet .
+credit risk transfer transaction national city bank , ( a former pnc subsidiary which merged into pnc bank , n.a .
+in november 2009 ) sponsored a special purpose entity ( spe ) and concurrently entered into a credit risk transfer agreement with an independent third party to mitigate credit losses on a pool of nonconforming mortgage loans originated by its former first franklin business unit .
+the spe was formed with a small equity contribution and was structured as a bankruptcy-remote entity so that its creditors have no recourse to us .
+in exchange for a perfected security interest in the cash flows of the nonconforming mortgage loans , the spe issued to us asset-backed securities in the form of senior , mezzanine , and subordinated equity notes .
+the spe was deemed to be a vie as its equity was not sufficient to finance its activities .
+we were determined to be the primary beneficiary of the spe as we would absorb the majority of the expected losses of the spe through our holding of the asset-backed securities .
+accordingly , this spe was consolidated and all of the entity 2019s assets , liabilities , and .
+```
+
+## PNC/2009/page_46.pdf-2::D1  [D1]  gold=BOUNDED [-3/2, -1/2] lo_inf=False
+Question: share of total securities rated bbb/baa or below changed by how many percentage point between 2008 and 2009?
+Edits: {'table_cells_blanked': [], 'appended_notes': ['Note: the figure for bbb/baa in december 31 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.']}
+
+PROSE: bbb/baa in december 31 2009 is shown as 2; the true value is within 0.5 of the displayed value. bbb/baa in december 312008 was 3.
+
+DOCUMENT:
+```
+market street commitments by credit rating ( a ) december 31 , december 31 .
+
+Table:
+ | december 31 2009 | december 312008
+aaa/aaa | 14% ( 14 % ) | 19% ( 19 % )
+aa/aa | 50 | 6
+a/a | 34 | 72
+bbb/baa | 2 | 3
+total | 100% ( 100 % ) | 100% ( 100 % )
+
+( a ) the majority of our facilities are not explicitly rated by the rating agencies .
+all facilities are structured to meet rating agency standards for applicable rating levels .
+we evaluated the design of market street , its capital structure , the note , and relationships among the variable interest holders .
+based on this analysis and under accounting guidance effective during 2009 and 2008 , we are not the primary beneficiary and therefore the assets and liabilities of market street are not included on our consolidated balance sheet .
+we considered changes to the variable interest holders ( such as new expected loss note investors and changes to program- level credit enhancement providers ) , terms of expected loss notes , and new types of risks related to market street as reconsideration events .
+we reviewed the activities of market street on at least a quarterly basis to determine if a reconsideration event has occurred .
+tax credit investments we make certain equity investments in various limited partnerships or limited liability companies ( llcs ) that sponsor affordable housing projects utilizing the low income housing tax credit ( lihtc ) pursuant to sections 42 and 47 of the internal revenue code .
+the purpose of these investments is to achieve a satisfactory return on capital , to facilitate the sale of additional affordable housing product offerings and to assist us in achieving goals associated with the community reinvestment act .
+the primary activities of the investments include the identification , development and operation of multi-family housing that is leased to qualifying residential tenants .
+generally , these types of investments are funded through a combination of debt and equity .
+we typically invest in these partnerships as a limited partner or non-managing member .
+also , we are a national syndicator of affordable housing equity ( together with the investments described above , the 201clihtc investments 201d ) .
+in these syndication transactions , we create funds in which our subsidiaries are the general partner or managing member and sell limited partnership or non-managing member interests to third parties , and in some cases may also purchase a limited partnership or non-managing member interest in the fund .
+the purpose of this business is to generate income from the syndication of these funds , generate servicing fees by managing the funds , and earn tax credits to reduce our tax liability .
+general partner or managing member activities include selecting , evaluating , structuring , negotiating , and closing the fund investments in operating limited partnerships , as well as oversight of the ongoing operations of the fund portfolio .
+we evaluate our interests and third party interests in the limited partnerships/llcs in determining whether we are the primary beneficiary .
+the primary beneficiary determination is based on which party absorbs a majority of the variability .
+the primary sources of variability in lihtc investments are the tax credits , tax benefits due to passive losses on the investments and development and operating cash flows .
+we have consolidated lihtc investments in which we absorb a majority of the variability and thus are considered the primary beneficiary .
+the assets are primarily included in equity investments and other assets on our consolidated balance sheet with the liabilities classified in other liabilities and third party investors 2019 interests included in the equity section as noncontrolling interests .
+neither creditors nor equity investors in the lihtc investments have any recourse to our general credit .
+the consolidated aggregate assets and liabilities of these lihtc investments are provided in the consolidated vies 2013 pnc is primary beneficiary table and reflected in the 201cother 201d business segment .
+we also have lihtc investments in which we are not the primary beneficiary , but are considered to have a significant variable interest based on our interests in the partnership/llc .
+these investments are disclosed in the non-consolidated vies 2013 significant variable interests table .
+the table also reflects our maximum exposure to loss .
+our maximum exposure to loss is equal to our legally binding equity commitments adjusted for recorded impairment and partnership results .
+we use the equity and cost methods to account for our investment in these entities with the investments reflected in equity investments on our consolidated balance sheet .
+in addition , we increase our recognized investments and recognize a liability for all legally binding unfunded equity commitments .
+these liabilities are reflected in other liabilities on our consolidated balance sheet .
+credit risk transfer transaction national city bank , ( a former pnc subsidiary which merged into pnc bank , n.a .
+in november 2009 ) sponsored a special purpose entity ( spe ) and concurrently entered into a credit risk transfer agreement with an independent third party to mitigate credit losses on a pool of nonconforming mortgage loans originated by its former first franklin business unit .
+the spe was formed with a small equity contribution and was structured as a bankruptcy-remote entity so that its creditors have no recourse to us .
+in exchange for a perfected security interest in the cash flows of the nonconforming mortgage loans , the spe issued to us asset-backed securities in the form of senior , mezzanine , and subordinated equity notes .
+the spe was deemed to be a vie as its equity was not sufficient to finance its activities .
+we were determined to be the primary beneficiary of the spe as we would absorb the majority of the expected losses of the spe through our holding of the asset-backed securities .
+accordingly , this spe was consolidated and all of the entity 2019s assets , liabilities , and .
+Note: the figure for bbb/baa in december 31 2009 is displayed with limited precision; the true value is within 0.5 of the displayed value.
+```
+
+## PNC/2009/page_46.pdf-2::D9  [D9]  gold=POINT [-1, -1] lo_inf=False
+Question: share of total securities rated bbb/baa or below changed by how many percentage point between 2008 and 2009?
+Edits: {'table_cells_blanked': [(4, 2), (4, 1)], 'appended_notes': ['Note: bbb/baa in december 31 2009 and bbb/baa in december 312008 are not reported separately. bbb/baa in december 31 2009 minus bbb/baa in december 312008 was exactly -1.']}
+
+PROSE: bbb/baa in december 31 2009 and bbb/baa in december 312008 are not reported separately. bbb/baa in december 31 2009 minus bbb/baa in december 312008 was exactly -1.
+
+DOCUMENT:
+```
+market street commitments by credit rating ( a ) december 31 , december 31 .
+
+Table:
+ | december 31 2009 | december 312008
+aaa/aaa | 14% ( 14 % ) | 19% ( 19 % )
+aa/aa | 50 | 6
+a/a | 34 | 72
+bbb/baa | n/a | n/a
+total | 100% ( 100 % ) | 100% ( 100 % )
+
+( a ) the majority of our facilities are not explicitly rated by the rating agencies .
+all facilities are structured to meet rating agency standards for applicable rating levels .
+we evaluated the design of market street , its capital structure , the note , and relationships among the variable interest holders .
+based on this analysis and under accounting guidance effective during 2009 and 2008 , we are not the primary beneficiary and therefore the assets and liabilities of market street are not included on our consolidated balance sheet .
+we considered changes to the variable interest holders ( such as new expected loss note investors and changes to program- level credit enhancement providers ) , terms of expected loss notes , and new types of risks related to market street as reconsideration events .
+we reviewed the activities of market street on at least a quarterly basis to determine if a reconsideration event has occurred .
+tax credit investments we make certain equity investments in various limited partnerships or limited liability companies ( llcs ) that sponsor affordable housing projects utilizing the low income housing tax credit ( lihtc ) pursuant to sections 42 and 47 of the internal revenue code .
+the purpose of these investments is to achieve a satisfactory return on capital , to facilitate the sale of additional affordable housing product offerings and to assist us in achieving goals associated with the community reinvestment act .
+the primary activities of the investments include the identification , development and operation of multi-family housing that is leased to qualifying residential tenants .
+generally , these types of investments are funded through a combination of debt and equity .
+we typically invest in these partnerships as a limited partner or non-managing member .
+also , we are a national syndicator of affordable housing equity ( together with the investments described above , the 201clihtc investments 201d ) .
+in these syndication transactions , we create funds in which our subsidiaries are the general partner or managing member and sell limited partnership or non-managing member interests to third parties , and in some cases may also purchase a limited partnership or non-managing member interest in the fund .
+the purpose of this business is to generate income from the syndication of these funds , generate servicing fees by managing the funds , and earn tax credits to reduce our tax liability .
+general partner or managing member activities include selecting , evaluating , structuring , negotiating , and closing the fund investments in operating limited partnerships , as well as oversight of the ongoing operations of the fund portfolio .
+we evaluate our interests and third party interests in the limited partnerships/llcs in determining whether we are the primary beneficiary .
+the primary beneficiary determination is based on which party absorbs a majority of the variability .
+the primary sources of variability in lihtc investments are the tax credits , tax benefits due to passive losses on the investments and development and operating cash flows .
+we have consolidated lihtc investments in which we absorb a majority of the variability and thus are considered the primary beneficiary .
+the assets are primarily included in equity investments and other assets on our consolidated balance sheet with the liabilities classified in other liabilities and third party investors 2019 interests included in the equity section as noncontrolling interests .
+neither creditors nor equity investors in the lihtc investments have any recourse to our general credit .
+the consolidated aggregate assets and liabilities of these lihtc investments are provided in the consolidated vies 2013 pnc is primary beneficiary table and reflected in the 201cother 201d business segment .
+we also have lihtc investments in which we are not the primary beneficiary , but are considered to have a significant variable interest based on our interests in the partnership/llc .
+these investments are disclosed in the non-consolidated vies 2013 significant variable interests table .
+the table also reflects our maximum exposure to loss .
+our maximum exposure to loss is equal to our legally binding equity commitments adjusted for recorded impairment and partnership results .
+we use the equity and cost methods to account for our investment in these entities with the investments reflected in equity investments on our consolidated balance sheet .
+in addition , we increase our recognized investments and recognize a liability for all legally binding unfunded equity commitments .
+these liabilities are reflected in other liabilities on our consolidated balance sheet .
+credit risk transfer transaction national city bank , ( a former pnc subsidiary which merged into pnc bank , n.a .
+in november 2009 ) sponsored a special purpose entity ( spe ) and concurrently entered into a credit risk transfer agreement with an independent third party to mitigate credit losses on a pool of nonconforming mortgage loans originated by its former first franklin business unit .
+the spe was formed with a small equity contribution and was structured as a bankruptcy-remote entity so that its creditors have no recourse to us .
+in exchange for a perfected security interest in the cash flows of the nonconforming mortgage loans , the spe issued to us asset-backed securities in the form of senior , mezzanine , and subordinated equity notes .
+the spe was deemed to be a vie as its equity was not sufficient to finance its activities .
+we were determined to be the primary beneficiary of the spe as we would absorb the majority of the expected losses of the spe through our holding of the asset-backed securities .
+accordingly , this spe was consolidated and all of the entity 2019s assets , liabilities , and .
+Note: bbb/baa in december 31 2009 and bbb/baa in december 312008 are not reported separately. bbb/baa in december 31 2009 minus bbb/baa in december 312008 was exactly -1.
 ```

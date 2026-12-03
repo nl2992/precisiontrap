@@ -74,7 +74,7 @@ def report(rows, n_boot=10000):
         for a in sorted({r["arm"] for r in rows}):
             cell = [r for r in rows if r["model"] == m and r["arm"] == a]
             if not cell: continue
-            d = summarize(cell); d["truncated_rate"] = sum(r["truncated"] for r in cell) / len(cell); d["truncation_flag"] = d["truncated_rate"] > .10
+            d = summarize(cell); d["truncated_rate"] = sum(r["truncated"] for r in cell) / len(cell); d["truncation_flag"] = d["truncated_rate"] > .10; d["invalid_cell"] = d["truncation_flag"]; d["interpretation"] = "WITHHELD: >10% truncated, cell invalid (Amendment 3)" if d["truncation_flag"] else "ok"
             d["exact_ci"] = boot_ci(cell, lambda x: summarize(x)["exact_set"], n_boot)
             d["by_variant"] = {v: summarize([r for r in cell if r["variant"] == v]) for v in sorted({r["variant"] for r in cell})}
             d["confusion"] = confusion(cell); d["excess_width"] = excess_width_mean(cell)

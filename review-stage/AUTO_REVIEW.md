@@ -11,3 +11,6 @@ Analysis refuses partial/duplicate runs, G3 uses V1/V2/V3, 10000 bootstrap, full
 
 | Round 3 | gpt-6.1-sol medium | A=2, B=6 | not ready | runner/ledger fixed; doc-layer validity, grouping/power, audit linkage, G4/truncation, novelty docs open |
 | Round 3 fixes (partial) | - | - | - | reconstruction audit, header check, company-year grouping, author-screen exclusions (AMT p85, APTV p49), untruncated review.md |
+
+| Round 4 | gpt-6.1-sol medium | A=2, B=7 | not ready | IP/2005 target stated, LMT numeral concatenation, audit linkage, G4 test vacuity, power/budget |
+| Round 4 fixes | - | - | - | norm_num duplicate-negative fix, target_stated_in_text check, author-screen exclusions (IP p19, JPM p209, MRO p73), D1 wording, audit replacement linkage, behavioural G4 test, report marks invalid cells (Amendment 4), power/budget section |

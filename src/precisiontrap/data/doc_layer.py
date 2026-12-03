@@ -9,7 +9,10 @@ from precisiontrap.gold import System, identify
 _TOK = re.compile(r"(?<![\w.])\(?-?\$?\s?\d[\d,]*(?:\.\d+)?\)?%?(?![\w])")
 
 def norm_num(tok):
-    t = tok.strip(); neg = t.startswith("(") and t.endswith(")") or t.startswith("-")
+    t = tok.strip()
+    m = re.fullmatch(r"-?\s*\$?\s*([\d,]+(?:\.\d+)?)\s*\(\s*\$?\s*([\d,]+(?:\.\d+)?)\s*\)", t)         # duplicated rendering "-1035 ( 1035 )": one negative number, not 10351035
+    if m and m.group(1) == m.group(2): return -F(m.group(1).replace(",", ""))
+    neg = t.startswith("(") and t.endswith(")") or t.startswith("-")
     t = re.sub(r"[()$%\s,\-]", "", t)
     if not re.fullmatch(r"\d+(\.\d+)?", t): return None
     v = F(t); return -v if neg else v
@@ -72,6 +75,8 @@ def candidate(entry):
         if not CLEAN_HEADER.match(str(entry["table"][0][loc[key][1]])) or not str(entry["table"][loc[key][0]][0]).strip() or norm_num(str(entry["table"][loc[key][0]][0])) is not None:
             return None, f"header_or_row_label_not_clean({key})"
     res = va + vb if op == "add" else va - vb
+    for kind, where, text in context_cells(entry):
+        if kind in ("pre", "post") and any(v is not None and abs(v) == abs(res) and res != 0 for _, v in numeric_tokens(text)): return None, "target_stated_in_text"
     try:
         if abs(F(str(entry["qa"]["exe_ans"])) - res) > F(1, 100) and abs(F(str(entry["qa"]["exe_ans"])) * 100 - res) > F(1, 10): return None, "answer_mismatch"
     except Exception: return None, "answer_unparsable"
@@ -96,7 +101,7 @@ def formal(c, v):
 
 def notes(c, v):
     (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; A, B = f"{ra} in {ca}", f"{rb} in {cb}"
-    if v == "D1": return [f"Note: the figure for {A} is rounded to the nearest unit; the true value is within 0.5 of the displayed value."]
+    if v == "D1": return [f"Note: the figure for {A} is displayed with limited precision; the true value is within 0.5 of the displayed value."]
     if v == "D3": return [f"Note: {B} is not reported; it cannot be negative."]
     if v == "D9":
         rel = "plus" if c["op"] == "add" else "minus"
@@ -117,11 +122,14 @@ def render_document(entry, c, v):
 def prose(c, v):
     (ra, ca), (rb, cb) = c["label_a"], c["label_b"]; A, B = f"{ra} in {ca}", f"{rb} in {cb}"; a, b = c["a"], c["b"]; n = lambda x: str(x.numerator) if x.denominator == 1 else str(float(x))
     if v == "D0": return [f"{A} was {n(a)}.", f"{B} was {n(b)}."]
-    if v == "D1": return [f"{A} is shown as {n(a)}, rounded to the nearest unit; the true value is within 0.5 of it.", f"{B} was {n(b)}."]
+    if v == "D1": return [f"{A} is shown as {n(a)}; the true value is within 0.5 of the displayed value.", f"{B} was {n(b)}."]
     if v == "D3": return [f"{A} was {n(a)}.", f"{B} is not reported; it cannot be negative."]
     return notes(c, v) and [notes(c, v)[0].replace("Note: ", "")]
 
-SCREEN_EXCLUDE = {"AMT/2005/page_85.pdf-1": "recoverable: removed debt derivable from other table lines (round-3 review)",
+SCREEN_EXCLUDE = {"JPM/2013/page_209.pdf-1": "semantics: compound question (ratio-style phrasing), not a plain two-operand difference",
+                  "MRO/2011/page_73.pdf-2": "semantics: question asks for a level, program is a derived sum; operand meaning unclear",
+                  "IP/2005/page_19.pdf-1": "target stated: text says operating profits were $117 million lower, fixing the requested change (round-4 review)",
+                  "AMT/2005/page_85.pdf-1": "recoverable: removed debt derivable from other table lines (round-3 review)",
                   "APTV/2014/page_49.pdf-3": "semantics: highest/lowest return over a series, not a two-operand period difference"}      # source id -> "reason: detail" after author screening of the review sheet (NOT an independent audit); filled below by scripts/build_feasibility.py
 
 def build_items(entries, n_sources, seed_key=lambda e: e["id"]):

@@ -7,7 +7,7 @@ from precisiontrap.data.manifest import build, VARIANTS
 from precisiontrap.rendering import render, build_prompt, FRAMES, TEMPLATES
 from precisiontrap.runner_guard import sha256_file
 CFG = ROOT / "configs" / "pilot"; LOCK = CFG / "LOCK.json"
-AMENDMENT_REASON = ("Amendment 3 (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, "
+AMENDMENT_REASON = ("Amendment 4 (after Codex round-4 review, before any model call): report marks truncation-invalid cells and withholds interpretation. Earlier: Amendment 3 (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, "
   "full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; "
   "run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.")
 AMEND = "--amend" in sys.argv; PRIOR = []
