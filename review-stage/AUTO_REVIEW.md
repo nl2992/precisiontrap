@@ -22,3 +22,6 @@ Analysis refuses partial/duplicate runs, G3 uses V1/V2/V3, 10000 bootstrap, full
 
 | Round 6 | gpt-6.1-sol medium | A=2, B=7 | almost | JPM average-balance basis, D9 rendering, controls lacked unresolved inputs + stimuli, stale prompts in audit completion, stale supply/protocol docs |
 | Round 6 fixes | - | - | - | basis field, ordinary-algebra D9, identified-despite-gaps control with rendered text, audit checks prompts too, tiny-exemplar framing and bounded dev-study budget |
+
+| Round 7 | gpt-6.1-sol medium | A=2, B=7 | almost | needs independent annotation of exemplars (human); controls neutral/twin packaging; coherent dev spec + power-consistent expansion rule |
+| Round 7 fixes | - | - | - | neutral controls with V10 twin, docs/development_study_spec.md (114 calls, cap 150), protocol/inputs consistency. Remaining for 8: human validation of exemplar set |

@@ -23,3 +23,6 @@ Bounded development study (what current supply supports): the 2 retained sources
 Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at the PILOT-style design of 8 items per group and 4 call-bearing arms that is 32 calls per group per model (the document layer builds 4 items per source, so its cost is lower) (the oracle arm needs none), so G = 100 costs about 3,200 calls per model and a capable-model subset capped at 25 groups costs 800. Both caps are proposals pending a dated freeze.
 
 Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.
+
+
+Update: the bounded development study is now specified in docs/development_study_spec.md (114 calls, cap 150); the controls are implemented in src/precisiontrap/data/controls.py. Where the older paragraph above budgets 168 calls with extraction on all representations, the spec supersedes it.

@@ -5149,4 +5149,306 @@ Primary question: does presenting equivalent evidence as a real document (rather
 - Added controls: derivation-requiring identified-despite-gaps item; an uncoupled counterpart with V10's identical boxes; a small explicitly budgeted capable-model subset (so small-model arithmetic failure is not read as a precision failure).
 - Meaningful effect size and sample size: set from the pilot/feasibility variance of the contrast (source-level SD), target a detectable difference of 10 percentage points at 80% power with the realised cluster count, frozen before any untouched data is opened. Multiplicity: one primary contrast; all else descriptive.
 - Inspection: a seeded sample of 30 extracted-constraint outputs per model is read by hand including correct answers.
-- Claims matrix: pena
+- Claims matrix: penalty present and larger with qualification, formal arm succeeds -> interpretation is the bottleneck (publishable finding); penalty absent -> the benchmark is not diagnostic of interpretation, report as negative; formal arm also fails -> reasoning/capability limit, no language-specific claim.
+
+
+## Power and budget (round-4 addendum, analytic, not simulated)
+
+Estimand: for each independent company-year group g, d_g = (D-minus-F accuracy gap on qualified items) minus (the same gap on unqualified items), averaged with equal weight over groups; D1 and D3 enter with equal weight per group, and a group missing a variant contributes only the contrasts it has (reported). One primary model family is named before the run; other models are secondary and not pooled.
+
+Detectable effect at 80% power, two-sided alpha 0.05: about 2.8 * s / sqrt(G), where s is the SD of d_g. Taking s = 0.5 as a planning assumption (not a bound: the difference-in-differences can range from -2 to 2; re-estimate s from development data and show sensitivity at s = 0.7) gives: G = 25 -> 0.28; G = 50 -> 0.20; G = 100 -> 0.14; G = 200 -> 0.10.
+
+Supply: the dev screen yields about 12 to 18 eligible sources in 883 entries (1.4 to 2%), with fewer after human audit. FinQA test (about 1,147 entries) would give roughly 15 to 25 groups, so only differences of about 0.3 or more are detectable from FinQA alone. A confirmatory claim at G >= 100 would need an extra source (TAT-QA, not yet validated) or a looser but still audited extraction. Until that supply exists the document layer is a pilot-scale diagnostic and no confirmatory claim is pre-committed.
+
+Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at 8 items per group and 4 call-bearing arms that is 32 calls per group per model (the oracle arm needs none), so G = 100 costs about 3,200 calls per model and a capable-model subset capped at 25 groups costs 800. Both caps are proposals pending a dated freeze.
+
+Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.
+
+def test_target_stated_in_text_is_rejected():
+    e = entry(); e["post_text"] = list(e.get("post_text", [])) + ["operating profits were 94 million lower in 2010"]; e["table"] = [["", "2010"], ["revenue", "5829"], ["cost", "5735"]]
+    e["answer"] = "94"
+    c, why = candidate(e); assert c is None
+
+
+def test_duplicated_percent_rendering():
+    from precisiontrap.data.doc_layer import norm_num
+    from fractions import Fraction as F
+    assert norm_num("14% ( 14 % )") == F(14) and norm_num("100% ( 100 % )") == F(100)
+
+
+def test_three_representations_carry_same_definitions():
+    from precisiontrap.data.doc_layer import stimulus
+    items, _ = build_items([entry("A/2005/p.pdf-1")], 1)
+    for it in items:
+        outs = [stimulus(it, r) for r in ("formal", "prose", "document")]
+        for o in outs: assert it["question"] in o and it["variables"]["x1"]["quantity"] in o and "The requested value is" in o
+        assert "unbounded" not in outs[0] or it["variant"] == "D3"
+# Round 4 inputs (repo HEAD on origin/main; read the files yourself)
+- Round 2 review: review-stage/round2_raw.md (A=2, B=6 not ready); log: review-stage/AUTO_REVIEW.md
+- Changed since round 2 (Amendment 2, configs/pilot/LOCK.json + LOCK.v2.json): src/precisiontrap/{analysis,runner,runner_guard,audit}.py, scripts/{analyse_results,run_experiment,benchmark_hardware,audit,freeze_pilot}.py, tests/unit/{test_runner_analysis,test_audit}.py
+- New: docs/document_layer_protocol.md, docs/confirmation_design.md, src/precisiontrap/data/doc_layer.py, scripts/build_feasibility.py, tests/unit/test_doc_layer.py, artifacts/feasibility/{items.jsonl,eligibility.json,review.md} (8 FinQA-dev sources, 27 items; strict eligibility yield 69/883)
+- Not done: human audit (user-owned), hardware benchmark (GPU fully occupied by another session's processes: 5.6-7.9 GB used), no model calls, no manuscript.
+
+Name         LastWriteTime       
+----         -------------       
+controls.py  3/12/2026 6:54:17 PM
+doc_layer.py 3/12/2026 6:54:03 PM
+stimuli.md   3/12/2026 6:54:04 PM
+
+
+
+codex
+The workspace changed during this review. I reread the affected files: JPM’s average-balance meaning is now included, the derivation control now leaves individual inputs unresolved, and audit status now checks that removed items are absent from prompts too. Those earlier concerns are resolved in the latest code. The remaining gaps are independent human audit and a concrete confirmation sample, stimulus, and call plan.
+exec
+"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content tests/unit/test_audit.py | Select-Object -Last 30; Get-Content src/precisiontrap/data/controls.py; Get-Content artifacts/feasibility/items.jsonl | ForEach-Object { $it = $_ | ConvertFrom-Json; '"'{0}: basis={1}; audit={2}' -f "'$it.item_id,$it.variables.basis,$it.audit_status }; Get-Content docs/confirmation_design.md | Select-Object -Last 9; Get-Content artifacts/feasibility/eligibility.json -TotalCount 20; Get-Content docs/novelty_matrix.md -TotalCount 1; Get-Content docs/mathematical_spec.md -TotalCount 1' in C:\Users\nigel\Desktop\ACL-27\precisiontrap
+ succeeded in 708ms:
+    _, p = au.write_adjudication(tmp_path, A, B, key)
+    with pytest.raises(FileExistsError): au.write_adjudication(tmp_path, A, B, key)
+    rows = list(csv.DictReader(open(p, encoding="utf-8-sig"))); v = "final_verdict(pass|repair|exclude)"; assert len(rows) == 2
+    assert au.adjudication_status(tmp_path, key)["pending"] == 2 and not au.adjudication_status(tmp_path, key)["audit_adjudicated"]
+    rows[0][v] = "exclude"; rows[1][v] = "repair"; _save(p, {i: r for i, r in enumerate(rows)})
+    st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["still_in_selection"] == 2       # verdicts alone change nothing
+    sel = tmp_path / "configs/pilot/pilot_items.jsonl"; drop = {key[r["audit_id"]] for r in rows}
+    sel.write_text("".join(l for l in sel.read_text().splitlines(True) if json.loads(l)["item_id"] not in drop))      # the amended selection
+    stale = tmp_path / "configs/pilot/pilot_prompts.jsonl"; stale.write_text(json.dumps(dict(item_id=sorted(drop)[0], arm="B0", prompt="old")) + chr(10))
+    assert au.adjudication_status(tmp_path, key)["still_in_selection"] >= 1                                           # a stale prompt of a removed item still blocks completion
+    stale.write_text("")
+    (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[0]["audit_id"])) + chr(10))
+    st = au.adjudication_status(tmp_path, key); assert not st["audit_adjudicated"] and st["repairs_not_reaudited"] == 1       # the repair still needs its re-audit
+    (out / "applied_exclusions.jsonl").write_text(json.dumps(dict(audit_id=rows[1]["audit_id"], reaudited=True)) + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # a bare reaudited=true flag is no longer enough
+    keep = next(json.loads(l)["item_id"] for l in sel.read_text().splitlines() if l.strip())
+    pf = tmp_path / "configs/pilot/pilot_prompts.jsonl"; pf.write_text(json.dumps(dict(item_id=keep, arm="B0", prompt="x")) + chr(10))
+    rec = dict(audit_id=rows[1]["audit_id"], reaudited=True, replacement_item_id="NOT_IN_SELECTION"); (out / "applied_exclusions.jsonl").write_text(json.dumps(rec) + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]
+    rec["replacement_item_id"] = keep; (out / "applied_exclusions.jsonl").write_text(json.dumps(rec) + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # no completed ratings yet
+    rp = out / "replacement_ratings.csv"; rp.write_text("item_id,annotator,verdict" + chr(10) + f"{keep},A,pass" + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # one annotator is not a completed audit
+    rp.write_text("item_id,annotator,verdict" + chr(10) + f"{keep},A,pass" + chr(10) + f"{keep},B,fail" + chr(10))
+    assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]                    # a failing rating blocks
+    rp.write_text("item_id,annotator,verdict" + chr(10) + f"{keep},A,pass" + chr(10) + f"{keep},B,pass" + chr(10))
+    assert au.adjudication_status(tmp_path, key)["audit_adjudicated"] is True
+    pf.write_text(""); assert not au.adjudication_status(tmp_path, key)["audit_adjudicated"]  # replacement absent from the amended prompt selection
+    pf.write_text(json.dumps(dict(item_id=keep, arm="B0", prompt="x")) + chr(10))
+    rows2 = rows[:1]; _save(p, {0: rows2[0]}); assert au.adjudication_status(tmp_path, key)["uncovered"] == 1                  # a dropped flagged row is detected
+"""Constructed controls for the confirmation design (not part of the frozen pilot). Gold comes from the certified exact engine, never from the generator.
+  derivation_identified: the target is identified only after one derivation step (a is stated as a sum of two known parts; the final difference is never stated).
+  uncoupled_v10: V10's boxes (+-k on a and b) WITHOUT the joint cap, so the naive interval IS sharp (width 4k); paired with V10 it isolates exploitation of the coupling."""
+from fractions import Fraction as F
+from ..gold.exact import System, identify
+
+def derivation_identified(total, c):
+    """Identified despite unresolved inputs: a and b are NOT individually known; only a + b = total and c are stated; the target a + b - c needs one derivation step."""
+    total, c = F(total), F(c)
+    S = System(["a", "b", "c"], lo={"c": c}, hi={"c": c}, eq=[({"a": 1, "b": 1}, total)])
+    return S, {"a": 1, "b": 1, "c": -1}
+
+def uncoupled_v10(a, b, k=2):
+    a, b, k = F(a), F(b), F(k)
+    return System(["a", "b"], lo={"a": a - k, "b": b - k}, hi={"a": a + k, "b": b + k}), {"a": 1, "b": -1}
+
+def render(S, t, name):
+    """Model-facing constraint text for a control system (same layout as the document-layer formal representation)."""
+    NL = chr(10); term = lambda cf: " ".join((("+ " if v > 0 else "- ") + (f"{abs(v)} * " if abs(v) != 1 else "") + k) for k, v in cf.items()).lstrip("+ ").strip()
+    lines = [f"  {S.lo[k]} <= {k} <= {S.hi.get(k, 'unbounded')}" for k in S.names if k in S.lo] + [f"  {term(cf)} = {r}" for cf, r in S.eq] + [f"  {term(cf)} <= {r}" for cf, r in S.le]
+    return f"Control {name}. The requested value is {term(t)}." + NL + "Constraints:" + NL + NL.join(lines)
+
+def build(vals):
+    """vals: list of (a, b) integers -> control item dicts with certified gold and model-facing text; the systems stay reproducible from (a, b)."""
+    out = []
+    for i, (a, b) in enumerate(vals):
+        pairs = (("derivation_identified", derivation_identified(a + b, b // 2)), ("uncoupled_v10", uncoupled_v10(a, b)))
+        for cid, (S, t) in pairs:
+            g = identify(S, t); assert g.certified
+            out.append(dict(item_id=f"ctl{i}::{cid}", control=cid, a=a, b=b, gold_cls=g.cls, gold_lo=None if g.lo is None else str(g.lo), gold_hi=None if g.hi is None else str(g.hi), text=render(S, t, cid)))
+    return out
+AAPL/2014/page_38.pdf-2::D0: basis=as stated in the source; audit=unaudited
+AAPL/2014/page_38.pdf-2::D1: basis=as stated in the source; audit=unaudited
+AAPL/2014/page_38.pdf-2::D3: basis=as stated in the source; audit=unaudited
+AAPL/2014/page_38.pdf-2::D9: basis=as stated in the source; audit=unaudited
+JPM/2013/page_209.pdf-2::D0: basis=average balances (as stated in the source); audit=unaudited
+JPM/2013/page_209.pdf-2::D1: basis=average balances (as stated in the source); audit=unaudited
+JPM/2013/page_209.pdf-2::D3: basis=average balances (as stated in the source); audit=unaudited
+JPM/2013/page_209.pdf-2::D9: basis=average balances (as stated in the source); audit=unaudited
+Supply (corrected): mechanical eligibility on dev is 11 of 883 entries (1.2%); after company-year grouping and author screening only 2 sources are retained, and none is yet independently audited. Automatic eligibility must not be read as audited yield. Extrapolating, the FinQA test split (about 1,147 entries) might give 10 to 15 candidates and perhaps 3 to 8 retained groups, which supports NO confirmatory inference (detectable effect above 0.5 at s = 0.5). TAT-QA is deferred and counts as zero available sample.
+
+Sensitivity: detectable effect = 2.8 * s / sqrt(G). At s = 0.7: G = 25 -> 0.39; G = 100 -> 0.20; a 0.10 effect needs about 385 groups.
+
+Bounded development study (what current supply supports): the 2 retained sources x 4 variants x 3 representations x 2 call-bearing arms (model-direct and extract-then-solve) x 3 models = 144 calls, plus the 4 control items (2 controls x 2 base values) x 3 models x 2 arms = 24 calls; cap 200 calls including at most 2 infrastructure retries per call that fails. Items per source are four (D0, D1, D3, D9; D3 only where the quantity is inherently nonnegative), not eight. It is descriptive only. Expansion to a confirmation study is conditional on (a) an independent audit of these items, (b) a scalable audited yield of at least about 100 groups from sources other than dev, and (c) a dated freeze naming the primary model and the capped budget; none of these exist yet.
+
+Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at the PILOT-style design of 8 items per group and 4 call-bearing arms that is 32 calls per group per model (the document layer builds 4 items per source, so its cost is lower) (the oracle arm needs none), so G = 100 costs about 3,200 calls per model and a capable-model subset capped at 25 groups costs 800. Both caps are proposals pending a dated freeze.
+
+Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.
+{
+ "split": "dev",
+ "n_entries": 883,
+ "eligibility": {
+  "program_not_single_add_subtract": 716,
+  "redundancy_audit_failed": 43,
+  "arithmetic_reconstruction": 41,
+  "operand_a_not_in_table": 37,
+  "header_or_row_label_not_clean": 16,
+  "ELIGIBLE": 11,
+  "percentage_operand": 6,
+  "constant_or_reference_operand": 6,
+  "operand_b_not_in_table": 4,
+  "operand_unparsable_or_equal": 2,
+  "target_stated_in_text": 1
+ },
+ "selection_exclusions": {
+  "program_not_single_add_subtract": 716,
+  "header_or_row_label_not_clean": 16,
+  "operand_a_not_in_table": 37,
+> STATUS (round 6): HISTORICAL. The current conditional positioning is in docs/novelty_delta.md ('Status note'): audited source-document interpretation with matched representations and exact numerical answer sets, conditional on SHARPSETBENCH item-level overlap (UNVERIFIED). Rows below predate that and are not current claims.
+> STATUS (round 6): the gold engine is now `src/precisiontrap/gold/exact.py` (exact rationals, primal/dual, Farkas and recession-ray certificates re-verified over the original system; linear, non-strict, real-valued only; ratios excluded). `methods/identify.py` (SciPy, tolerance-based, ratios) is DEPRECATED and described below only as history.
+
+exec
+"C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content docs/confirmation_design.md; Get-Content src/precisiontrap/data/controls.py | Select-Object -Skip 16 -First 8; Get-Content docs/document_layer_protocol.md | Select-Object -Last 8; Get-Content review-stage/CURRENT_REVIEW_INPUTS.md -TotalCount 2' in C:\Users\nigel\Desktop\ACL-27\precisiontrap
+ succeeded in 568ms:
+# Confirmation design (draft; frozen only after pilot + feasibility results, before touching untouched sources)
+Primary question: does presenting equivalent evidence as a real document (rather than explicit constraints) reduce exact-set accuracy, and is that penalty larger when the evidence carries a qualification (rounding / missing input) than when it is exact?
+- Primary paired contrast (one, frozen in advance): exact-set accuracy, document representation minus formal representation, difference-in-differences between qualified (D1, D3) and unqualified (D0) items, per model, with a cluster bootstrap over source documents.
+- Arms: (a) formal constraints -> model; (b) controlled prose -> model; (c) document -> model; (d) document -> extracted constraints -> exact solver; (e) oracle constraints -> exact solver (no calls; must be 100%). Arm (a) is what the synthetic pilot lacks and what separates reasoning from interpretation.
+- Added controls: derivation-requiring identified-despite-gaps item; an uncoupled counterpart with V10's identical boxes; a small explicitly budgeted capable-model subset (so small-model arithmetic failure is not read as a precision failure).
+- Meaningful effect size and sample size: set from the pilot/feasibility variance of the contrast (source-level SD), target a detectable difference of 10 percentage points at 80% power with the realised cluster count, frozen before any untouched data is opened. Multiplicity: one primary contrast; all else descriptive.
+- Inspection: a seeded sample of 30 extracted-constraint outputs per model is read by hand including correct answers.
+- Claims matrix: penalty present and larger with qualification, formal arm succeeds -> interpretation is the bottleneck (publishable finding); penalty absent -> the benchmark is not diagnostic of interpretation, report as negative; formal arm also fails -> reasoning/capability limit, no language-specific claim.
+
+
+## Power and budget (round-4 addendum, analytic, not simulated)
+
+Estimand: for each independent company-year group g, d_g = (D-minus-F accuracy gap on qualified items) minus (the same gap on unqualified items), averaged with equal weight over groups; D1 and D3 enter with equal weight per group, and a group missing a variant contributes only the contrasts it has (reported). One primary model family is named before the run; other models are secondary and not pooled.
+
+Detectable effect at 80% power, two-sided alpha 0.05: about 2.8 * s / sqrt(G), where s is the SD of d_g. Taking s = 0.5 as a planning assumption (not a bound: the difference-in-differences can range from -2 to 2; re-estimate s from development data and show sensitivity at s = 0.7) gives: G = 25 -> 0.28; G = 50 -> 0.20; G = 100 -> 0.14; G = 200 -> 0.10.
+
+Supply (corrected): mechanical eligibility on dev is 11 of 883 entries (1.2%); after company-year grouping and author screening only 2 sources are retained, and none is yet independently audited. Automatic eligibility must not be read as audited yield. Extrapolating, the FinQA test split (about 1,147 entries) might give 10 to 15 candidates and perhaps 3 to 8 retained groups, which supports NO confirmatory inference (detectable effect above 0.5 at s = 0.5). TAT-QA is deferred and counts as zero available sample.
+
+Sensitivity: detectable effect = 2.8 * s / sqrt(G). At s = 0.7: G = 25 -> 0.39; G = 100 -> 0.20; a 0.10 effect needs about 385 groups.
+
+Bounded development study (what current supply supports): the 2 retained sources x 4 variants x 3 representations x 2 call-bearing arms (model-direct and extract-then-solve) x 3 models = 144 calls, plus the 4 control items (2 controls x 2 base values) x 3 models x 2 arms = 24 calls; cap 200 calls including at most 2 infrastructure retries per call that fails. Items per source are four (D0, D1, D3, D9; D3 only where the quantity is inherently nonnegative), not eight. It is descriptive only. Expansion to a confirmation study is conditional on (a) an independent audit of these items, (b) a scalable audited yield of at least about 100 groups from sources other than dev, and (c) a dated freeze naming the primary model and the capped budget; none of these exist yet.
+
+Call budget: each group contributes (qualified + unqualified items) x 3 representations x 1 model call, plus the extraction arm; at the PILOT-style design of 8 items per group and 4 call-bearing arms that is 32 calls per group per model (the document layer builds 4 items per source, so its cost is lower) (the oracle arm needs none), so G = 100 costs about 3,200 calls per model and a capable-model subset capped at 25 groups costs 800. Both caps are proposals pending a dated freeze.
+
+Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.
+def render(S, t, name):
+    """Model-facing constraint text for a control system (same layout as the document-layer formal representation)."""
+    NL = chr(10); term = lambda cf: " ".join((("+ " if v > 0 else "- ") + (f"{abs(v)} * " if abs(v) != 1 else "") + k) for k, v in cf.items()).lstrip("+ ").strip()
+    lines = [f"  {S.lo[k]} <= {k} <= {S.hi.get(k, 'unbounded')}" for k in S.names if k in S.lo] + [f"  {term(cf)} = {r}" for cf, r in S.eq] + [f"  {term(cf)} <= {r}" for cf, r in S.le]
+    return f"Control {name}. The requested value is {term(t)}." + NL + "Constraints:" + NL + NL.join(lines)
+
+def build(vals):
+    """vals: list of (a, b) integers -> control item dicts with certified gold and model-facing text; the systems stay reproducible from (a, b)."""
+
+## Grouping and splits
+Group by company-year (e.g. AMT/2005), not page: all pages of a filing share a group and at most one source per group enters the set. The feasibility set is drawn from **FinQA dev**, which is DEVELOPMENT data here (train was not fully downloadable). It is used to build and debug the layer, never for confirmatory claims. FinQA test and TAT-QA stay untouched until the confirmation design is frozen.
+
+Yield (development split, 883 entries): 11 automatic candidates after every filter; after company-year grouping and author screening 2 sources remain (AAPL/2014 p38; JPM/2013 p209 q2), 8 items, all unaudited. This is a TINY FEASIBILITY EXEMPLAR set. It shows the construction works and where it fails; it does not estimate scalable yield, variance or breadth. The implemented program class is exactly one add or subtract of two table cells; broader programs are out of scope. Every manual exclusion (`SCREEN_EXCLUDE`) is an author screen, not an independent audit. The shared definitions (`variables`, `stimulus`) fix the quantity, period, scale and basis for all three representations, so the study measures interpretation GIVEN that mapping, not discovery of the relevant operands.
+
+## Audit
+Every document item is checked by two annotators with the same five questions as the synthetic audit plus: (6) does any other part of the context state or imply a value for the edited quantity? (7) is the target (and period) unambiguous? Disagreements are adjudicated; failed items are excluded in the ledger.
+# Round 6 inputs (repo HEAD on origin/main; read the files yourself)
+- Round 2 review: review-stage/round2_raw.md (A=2, B=6 not ready); log: review-stage/AUTO_REVIEW.md
+
+codex
+**(A) Top-venue paper readiness: 2/10.**
+
+**(B) Research-program readiness: 7/10. Verdict: almost.**
+
+**The 8/10 stop condition is not met.** The remaining gap is chiefly validation of the experimental materials, rather than another major gold-engine repair.
+
+I read the manifest and referenced code/artifacts directly. Files changed during this review; I reread the affected files and assess their latest inspected contents below. No model calls or file changes were made. **Test execution remains UNVERIFIED:** `uv` is unavailable, and the repository Python interpreter returns “Access is denied.”
+
+**Round-5 weaknesses checked**
+
+| Weakness | Status | Evidence and judgment |
+|---|---|---|
+| Retained sources, percentage normalization, exclusions | **PARTIAL** | The four demonstrated invalid sources are explicitly excluded. `norm_num()` handles `14% ( 14 % )` and `100% ( 100 % )`, with regression assertions. The retained artifacts contain only AAPL and JPM question 2. Both remain `unaudited`. |
+| Complete matched stimuli | **PARTIAL** | `variables()` and `stimulus()` now supply quantity, filing, period, scale, basis, and target consistently. The latest JPM stimuli explicitly preserve **average balances**. The three mathematical representations look equivalent for these exemplars; independent semantic review and final response-format instructions remain outstanding. |
+| Confirmation arithmetic and controls | **PARTIAL** | The arithmetic, SD caveat, sensitivity calculation, and current supply counts are corrected. The latest controls are mathematically valid and rendered. Their model-facing category labels and incomplete integration still need attention. |
+| Replacement audit linkage | **FIXED by inspection** | `audit.py` requires completed passing replacement ratings from two annotators and replacement presence in items and prompts. Removed originals must be absent from both. The test now exercises missing ratings, one annotator, failure, missing replacement prompt, stale original prompt, and dropped adjudication coverage. |
+| Stale-document banners | **FIXED for the requested files** | `novelty_matrix.md` marks its claims historical; `mathematical_spec.md` identifies the exact engine and labels the older engine historical. The review manifest now says Round 6, although its artifact-count description still contains obsolete numbers. |
+
+Evidence: [document layer](C:/Users/nigel/Desktop/ACL-27/precisiontrap/src/precisiontrap/data/doc_layer.py:140), [stimuli](C:/Users/nigel/Desktop/ACL-27/precisiontrap/artifacts/feasibility/stimuli.md:267), [controls](C:/Users/nigel/Desktop/ACL-27/precisiontrap/src/precisiontrap/data/controls.py:7), [audit](C:/Users/nigel/Desktop/ACL-27/precisiontrap/src/precisiontrap/audit.py:121), and [audit regression](C:/Users/nigel/Desktop/ACL-27/precisiontrap/tests/unit/test_audit.py:42).
+
+**Assessment of each retained source**
+
+- **AAPL/2014 p38:** The target is the change in net property, plant and equipment: `20624 − 16597 = 4027` million. I found no demonstrated competing statement or accounting identity in the supplied context that defeats D1 or D3. Cash used to acquire PPE does not by itself reconstruct the net PPE balance. This is a plausible retained exemplar.
+- **JPM/2013 p209 q2:** The target is net **average** debt-and-equity trading balances: `340449 − 77706 = 262743` million. The latest shared header now preserves that average-balance interpretation in all representations. I found no demonstrated reconstruction from the retained derivative balances or other years. This is also plausible.
+
+For both sources, the displayed D1 intervals and D3 upper endpoints agree with the intended formal systems. D9 fixes the target directly and remains an easy anti-abstention control.
+
+**Two sources are an honest tiny feasibility exemplar set.** They are too thin to establish breadth, scalable yield, variance, or a confirmation sample. Because independent judgments are absent, the accurate description today is **“two author-screened candidate sources,”** rather than an independently validated small clean set. I would not demand an arbitrary larger feasibility count merely to award B=8.
+
+**What is correct**
+
+The round-1 parser/scorer repairs work by inspection: malformed kinds and coefficients become schema failures; contradictory point upper bounds and empty intervals are rejected; numerical exact-set credit requires the requested unit; containment respects endpoint closure.
+
+The rational gold engine has appropriate primal–dual, Farkas, and recession-ray verification conditions. **I found no demonstrated wrong-gold defect in its supported linear domain.**
+
+Runner reservation-before-generation, completed-output caching, interrupted-attempt recovery, bounded infrastructure retries, complete-grid analysis checks, G3’s declared population, truncation invalidation, and benchmark attempt accounting are implemented coherently. V10 correctly holds the target fixed and tightens width from eight to four.
+
+The **SYNTHETIC** pilot is valid as an exploratory instrument check. Its gates cannot establish document interpretation, broad numerical competence, or scientific importance. The protocol acknowledges these limitations.
+
+**Remaining weaknesses, ranked, and minimum fixes**
+
+1. **High: semantic validity remains author-screened rather than independently established.**
+
+   All eight document items remain `unaudited`. Code consistency and my inspection cannot substitute for the planned independent judgments.
+
+   **Minimum fix:** obtain two independent completed reviews of the eight items and their matched representations, including redundant evidence, target meaning, units, and JPM’s average-balance basis. Resolve disagreements and regenerate any affected materials. These two sources can satisfy the feasibility-validation requirement if they pass.
+
+2. **Moderate: the new controls need a clean model-facing presentation.**
+
+   The latest derivation control is now correct: `a+b=130`, `c=15`, target `a+b−c=115`, while individual `a` and `b` remain unresolved. The uncoupled control correctly retains V10’s boxes and has width eight.
+
+   However, `controls.render()` exposes **`Control derivation_identified`** to the model. That label cues the very property the control should measure. The current controls also provide formal text without a demonstrated common response/unit specification or the complete matched experimental packaging.
+
+   **Minimum fix:** remove diagnostic category names from model-facing text; keep them in metadata. Render the actual control prompts, retain identical boxes and target in the coupled/uncoupled pair, and apply the same response instructions used for the compared tasks. No additional control machinery is needed.
+
+3. **Moderate: the development plan is now numerically honest, but its executable specification and documents need one reconciliation.**
+
+   The latest [confirmation design](C:/Users/nigel/Desktop/ACL-27/precisiontrap/docs/confirmation_design.md) correctly distinguishes **11 mechanical candidates, two retained sources, and zero independently audited sources**. Its bounded development budget is also correct: **144 document-study calls + 24 control calls = 168**, under a proposed cap of 200.
+
+   The sensitivity correction is sound: at SD 0.7, detecting 0.10 requires approximately **385 groups**. Consequently, “at least about 100 groups” is a supply milestone, not sufficient power for the stated ten-point effect. The ending still says controls are unconstructed despite their new implementation.
+
+   **Minimum fix:** reconcile the implemented controls, actual arms, model choices, final prompts, and call table in one dated development specification. State separately the minimum supply milestone and the sample size needed for the chosen effect/variance. Keep TAT-QA at **zero demonstrated available sample** until validated. Complete the human audit and measured hardware amendment before launching the pilot.
+
+**Novelty positioning**
+
+The defensible candidate is **audited document interpretation, given a shared quantity/target mapping, evaluated through matched representations and exact numerical answer sets**. Supplying that mapping makes the study narrower than unrestricted operand discovery; the latest document protocol correctly says so.
+
+- **SHARPSETBENCH** already describes sharp intervals, exact LP endpoints, matched assumption variants, typed extraction/optimization, and oracle-schema capability checks. Those cannot carry standalone novelty here. Its item-level document overlap remains **UNVERIFIED**. [Author description](https://bladedancer957.github.io/)
+- **QuestBench** establishes formal underspecification and clarification selection, including determinable cases. Identified-despite-gaps is a useful diagnostic control with precedent. [Paper](https://arxiv.org/html/2503.22674v1)
+- **RealFin** already studies financial missing conditions and unjustified definite answers. The proposed distinction is exact residual numerical information over audited document evidence. [Paper](https://arxiv.org/html/2602.07096v2)
+- **Ask, Condition or Abstain** already values useful conditional responses beyond generic refusal. Exact numerical-set recovery is the narrower evaluation distinction. [Paper](https://arxiv.org/html/2608.16554v1)
+
+That positioning is defensible **conditionally**. An empirical contribution is still unestablished.
+
+**Exactly what remains for B=8**
+
+Completed model experiments are unnecessary. I need:
+
+1. Completed independent judgments validating the retained feasibility items and matched representations.
+2. Final control prompts without diagnostic labels, with consistent task/response instructions.
+3. A reconciled development specification and a power-consistent, explicitly gated confirmation path.
+
+I would not require SHARPSETBENCH’s inaccessible full text or a completed large confirmation benchmark for this stage-appropriate score, provided uncertainty and conditionality remain explicit.
+
+**What must exist for A=8**
+
+An audited benchmark with sufficient independent source groups; frozen complete evaluations including formal-input and capable-model controls; inspected extraction faithfulness; a substantial reproducible finding with appropriate paired uncertainty on untouched groups; and a manuscript/release establishing what that finding adds beyond the closest work. A successful **SYNTHETIC** pilot alone cannot achieve A=8.
+
+## Memory Update
+
+- Percentage-duplicate normalization and the demonstrated invalid-source exclusions are resolved by inspection.
+- Latest JPM stimuli preserve average balances; do not repeat the earlier omission finding.
+- Latest derivation control leaves individual inputs unresolved; its mathematics is correct.
+- Track diagnostic labels in model-facing control text and final prompt integration.
+- Replacement ratings, replacement prompt presence, and stale-original prompt removal are now checked and covered in test source.
+- Retained sources remain independently unaudited.
+- Two sources establish exemplars, not scalable supply or variance.
+- Track confirmation power versus achievable audited group counts.
+- SHARPSETBENCH item-level overlap, hardware feasibility, and passing tests remain **UNVERIFIED**.
+tokens used
+147,852
