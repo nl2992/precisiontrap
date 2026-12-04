@@ -1,0 +1,45 @@
+{
+ "frozen_on": "2026-12-03",
+ "amendments": [
+  {
+   "n": 1,
+   "date": "2026-12-03",
+   "prior_lock_sha256": "5e24f8769b0d79841bc71317c83ac6a00f775b1993c745800285c761d178b274",
+   "reason": "Codex 6.1 medium review (docs/reviews/codex_round1_raw.md), before any model call: V10 redefined as a real coupling test (same target a-b, joint cap tightens bounds); V1c wording aligned to V1; parser/B3 hardening (type checks, no exponent notation, point/upper contradiction, empty intervals); unit enforced in exact-set; containment honours closure; outcome distribution reported with every headline rate; G5 restricted to partial items; serial runner, resumable cache, per-attempt ledger, analysis implemented; audit lifecycle hardened."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-03",
+   "prior_lock_sha256": "f1bdf411065b10534a4d55c029ad8e7b655172f2fd816aa50c5d5b780483809f",
+   "reason": "Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt."
+  },
+  {
+   "n": 3,
+   "date": "2026-12-03",
+   "prior_lock_sha256": "c1fb75681222997dbc1d9d9dbc78fca17d90bc4676fa903dad9ea0f7db319317",
+   "reason": "Amendment 3 (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt."
+  },
+  {
+   "n": 4,
+   "date": "2026-12-03",
+   "prior_lock_sha256": "06d51136fd7e19b68854ee33fdda2c7227b33c7bed3155f89b93c71152c73661",
+   "reason": "Amendment 4 (after Codex round-4 review, before any model call): report marks truncation-invalid cells and withholds interpretation. Earlier: Amendment 3 (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt."
+  }
+ ],
+ "files": {
+  "configs/pilot/protocol.yaml": "e00898718f39c0be43d3f944094d81d25c000c432435859d4010c852c5538093",
+  "configs/pilot/pilot_items.jsonl": "9fa8b65919c245b14d67afd9304efe7782c84fbb05d0303e67703c6f22c6d181",
+  "configs/pilot/pilot_prompts.jsonl": "e8e2cc969a231e0027ad57f93f5fe017ec147539e0645b183e09cb555bef3f51",
+  "src/precisiontrap/gold/exact.py": "58fac25770166cf5468c6e809a5bb3ccc45cef132d75f6e1244d582c6c69d9ee",
+  "src/precisiontrap/schemas.py": "23f6911f873c2c95345fecf58af15593b091773472a784b1ce368f0e3791b6b2",
+  "src/precisiontrap/rendering.py": "e75cd4b154661c36a5ab11a486d32ec2620242ecb0ab705e705af05453fd47b9",
+  "src/precisiontrap/evaluation/scoring.py": "494dadc5d23be2172d47c54c4fc81d54d48a89f4efc3a33ceeb66ecb1ba3140b",
+  "src/precisiontrap/data/manifest.py": "2f907536483654c16a2fdb560df50378e59cddf95ceef23125a34b25a7d73ef1",
+  "src/precisiontrap/runner_guard.py": "8a0c79e30bf06bbd24b18825a190cd6da949382407d25a7bb468bcbaebb54fd3",
+  "src/precisiontrap/runner.py": "a010caedc7edddc91cab14ecc3f35c0bdb3b7bf5d16eb281d553a8e63a49684d",
+  "src/precisiontrap/analysis.py": "835471d8897f1571be19d8540606ca35a6631162d2abec1d32471bea4bdf07f9",
+  "scripts/run_experiment.py": "58296b31d8076cc54ced188a0201eb922c1a7d70855b0522217024bf2b048f16",
+  "scripts/analyse_results.py": "9ad5675df574967550492e0b6f43a70f1d34e5102bc03f8f1b585c4d3fded614",
+  "scripts/freeze_pilot.py": "008a7a275b41e16ad95cc28815786d6e3153b321807f724d0ffa20e29e8ff459"
+ }
+}

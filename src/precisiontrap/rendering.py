@@ -29,7 +29,7 @@ def _sentences(item, fr, tpl):
         return [c(A, a, VA), c(B, b, VB)]
     if v == "V1":
         h = F(1, 2)
-        def r(n, val, var): return (pick(f"{n.capitalize()} are shown rounded to the nearest unit as {_n(val)} {u}; the true value differs from this figure by at most 0.5 {u}.",
+        def r(n, val, var): return (pick(f"{n.capitalize()} are shown as {_n(val)} {u}, a figure given with limited precision; the true value differs from this figure by at most 0.5 {u}, and a difference of exactly 0.5 {u} is possible.",
                                          f"{n.capitalize()} are reported as {_n(val)} {u}, rounded; the unrounded amount is within 0.5 {u} of {_n(val)}.",
                                          f"The displayed {n} of {_n(val)} {u} is rounded, and the real figure is no more than 0.5 {u} away from it."), [("range", var, val - h, val + h)])
         return [r(A, a, VA), r(B, b, VB)]
