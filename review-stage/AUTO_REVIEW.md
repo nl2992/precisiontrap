@@ -25,3 +25,5 @@ Analysis refuses partial/duplicate runs, G3 uses V1/V2/V3, 10000 bootstrap, full
 
 | Round 7 | gpt-6.1-sol medium | A=2, B=7 | almost | needs independent annotation of exemplars (human); controls neutral/twin packaging; coherent dev spec + power-consistent expansion rule |
 | Round 7 fixes | - | - | - | neutral controls with V10 twin, docs/development_study_spec.md (114 calls, cap 150), protocol/inputs consistency. Remaining for 8: human validation of exemplar set |
+
+| Round 8 | gpt-6.1-sol medium | A=2, B=7 | almost | proposed adjudications counted as final; rounding tie wording; status docs. Fixed: verdicts blanked, Amendment 5, docs. Remaining for 8: human adjudication + re-audit of 3 reworded items |

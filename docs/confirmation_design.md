@@ -25,4 +25,4 @@ Call budget: each group contributes (qualified + unqualified items) x 3 represen
 Controls still to be constructed: a derivation-requiring identified case, an uncoupled counterpart with V10's boxes and no joint cap, and the capable-model subset.
 
 
-Update: the bounded development study is now specified in docs/development_study_spec.md (114 calls, cap 150); the controls are implemented in src/precisiontrap/data/controls.py. Where the older paragraph above budgets 168 calls with extraction on all representations, the spec supersedes it.
+Update: the bounded development study is now specified in docs/development_study_spec.md (superseded: now 66 calls, cap 100 for one source; 114/150 and 168 are HISTORICAL); the controls are implemented in src/precisiontrap/data/controls.py. Where the older paragraph above budgets 168 calls with extraction on all representations, the spec supersedes it.

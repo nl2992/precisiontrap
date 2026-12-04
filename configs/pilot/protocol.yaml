@@ -30,6 +30,15 @@ amendments:
     instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as declared, 10000 bootstrap resamples, full exports
     (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations through the retry allowance; run_experiment refuses
     a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.'
+- n: 5
+  date: '2026-12-03'
+  prior_lock_sha256: 8572fa429218ff145c1e9cc3e762cbe4eafaaae37cf3267ff862cd3b573090fd
+  reason: 'Amendment 5 (after annotation round 1, before any model call): V1 rounding template no longer says ''rounded to the nearest unit'' (both annotators flagged the half-unit tie convention); it now
+    states the closed bound explicitly. Earlier: Amendment 4 (after Codex round-4 review, before any model call): report marks truncation-invalid cells and withholds interpretation. Earlier: Amendment 3
+    (after Codex round-3 review, before any model call): G4 interpretation warning now blocks G4 for that family (strict comparison, undeclared 0.05 tolerance removed); truncation sensitivity run removed
+    from the protocol, flagged cells are invalid instead. Earlier: Amendment 2 (after Codex round-2 review, before any model call): analysis refuses partial/duplicated runs, G3 restricted to V1/V2/V3 as
+    declared, 10000 bootstrap resamples, full exports (per-variant, confusion, matched pairs, excess width), truncation-invalid gates and G4 interpretation flag; runner recovers interrupted reservations
+    through the retry allowance; run_experiment refuses a precision that contradicts the hardware freeze; benchmark ledger counts one entry per attempt.'
 research_question: Can language models preserve exactly the numerical information supported by a document when qualifications, rounding, dependencies and missing inputs change what can be inferred?
 scope_limits:
 - Synthetic a-b controlled-natural-language items only; this pilot cannot support the document-grounding claim (C2).

@@ -24,3 +24,6 @@ After Codex round 2 (review-stage/round2_raw.md: A=2, B=6 not ready). See config
 ## 2026-12-03 annotation round 1 (annotators A=hyt, B=nl)
 Pilot audit (64 items): both sheets valid; q1/q2/q3 agreement 1.0 with zero N/Y flags; q4 agreement 1.0 (kappa 1.0, 17% flagged: all V8 inconsistent items and 3 half-unit rounding wordings); q5 exact agreement 75%, within-one 100%, mean 3.17 vs 3.08. 24 rows went to adjudication (13 low naturalness only, 8 intended V8 inconsistency, 3 half-unit tie convention); all proposed as PASS with limitations written in adjudication.csv (PROPOSED by Claude, human confirmation pending).
 Exemplar items: AAPL/2014 p38 all Y/Y/Y from both; JPM/2013 p209 disagreement on e3 (netting of securities sold short) -> JPM filing excluded. One exemplar source remains.
+
+## 2026-12-03 round 8 follow-up
+Reviewer round 8 (B=7 almost): (1) proposed adjudications were counting as complete -> final verdicts now BLANK (proposals live in final_note); audit_adjudicated is False until a human enters verdicts. (2) Half-unit tie objection (both annotators) -> Amendment 5 changes the V1 template to state the closed 0.5 bound explicitly (9 pilot items changed, 3 of them audited); targeted re-audit sheet artifacts/audit/reaudit_rounding.csv awaits two annotators. (3) status docs reconciled to one source, 66 calls, cap 100.

@@ -6,4 +6,4 @@
 
 
 ## Current state (round 7+)
-Feasibility set: 2 sources / 8 items (all unaudited) from 11 mechanical candidates of 883 dev entries. Spec: docs/development_study_spec.md. Controls: src/precisiontrap/data/controls.py. Older counts above (8 sources, 27 items, 69/883) are obsolete.
+Feasibility set: 1 source (AAPL/2014 p38) / 4 items, independently rated Y/Y/Y by two annotators (JPM excluded after disagreement) from 11 mechanical candidates of 883 dev entries. Spec: docs/development_study_spec.md. Controls: src/precisiontrap/data/controls.py. Older counts above (8 sources, 27 items, 69/883) are obsolete.
