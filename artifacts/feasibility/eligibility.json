@@ -19,7 +19,7 @@
   "header_or_row_label_not_clean": 16,
   "operand_a_not_in_table": 37,
   "redundancy_audit_failed": 43,
-  "same_company_year": 3,
+  "same_company_year": 2,
   "arithmetic_reconstruction": 41,
   "percentage_operand": 6,
   "constant_or_reference_operand": 6,
@@ -28,6 +28,8 @@
   "target_stated_in_text": 1,
   "operand_b_not_in_table": 4,
   "author_screen_target fixed": 1,
+  "author_screen_annotator disagreement (e3)": 1,
+  "author_screen_same filing/netting ambiguity as annotated q2 (derivative receivables minus payables on a netted basis); excluded pending review": 1,
   "operand_unparsable_or_equal": 2
  }
 }

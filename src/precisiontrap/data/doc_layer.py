@@ -157,7 +157,9 @@ def stimulus(item, rep):
         return head + NL + "Constraints:" + NL + NL.join(lines)
     raise ValueError(rep)
 
-SCREEN_EXCLUDE = {"IP/2009/page_37.pdf-3": "target fixed: prose enumerates the components summing to the change (round-5)",
+SCREEN_EXCLUDE = {"JPM/2013/page_209.pdf-3": "same filing/netting ambiguity as annotated q2 (derivative receivables minus payables on a netted basis); excluded pending review",
+                  "JPM/2013/page_209.pdf-2": "annotator disagreement (e3): A judged the question/target ambiguous because the source says balances already net identical securities sold short; B judged it correct. Excluded conservatively (annotation round 1)",
+                  "IP/2009/page_37.pdf-3": "target fixed: prose enumerates the components summing to the change (round-5)",
                   "MRO/2011/page_73.pdf-4": "semantics: revenue minus pretax income is not cost of goods sold (round-5)",
                   "PNC/2009/page_46.pdf-2": "reconstructible: rating shares reconstruct both operands (round-5)",
                   "C/2008/page_102.pdf-2": "component bound: total capital includes retained tier 1 value (round-5)",

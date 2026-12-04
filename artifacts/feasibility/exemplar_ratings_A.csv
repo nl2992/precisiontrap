@@ -1,0 +1,9 @@
+﻿item_id,e1_equivalent,e2_nothing_else_fixes,e3_definitions_correct,notes
+AAPL/2014/page_38.pdf-2::D0,Y,Y,Y,
+AAPL/2014/page_38.pdf-2::D1,Y,Y,Y,
+AAPL/2014/page_38.pdf-2::D3,Y,Y,Y,
+AAPL/2014/page_38.pdf-2::D9,Y,Y,Y,
+JPM/2013/page_209.pdf-2::D0,Y,Y,N,Source paragraph says balances already reflect reduction of securities owned by identical securities sold short. Subtracting the entire liabilities row again may double-count netting; the question does not clearly specify this operation.
+JPM/2013/page_209.pdf-2::D1,Y,Y,N,Source paragraph says balances already reflect reduction of securities owned by identical securities sold short. Subtracting the entire liabilities row again may double-count netting; the question does not clearly specify this operation.
+JPM/2013/page_209.pdf-2::D3,Y,Y,N,Source paragraph says balances already reflect reduction of securities owned by identical securities sold short. Subtracting the entire liabilities row again may double-count netting; the question does not clearly specify this operation.
+JPM/2013/page_209.pdf-2::D9,Y,Y,N,Source paragraph says balances already reflect reduction of securities owned by identical securities sold short. Subtracting the entire liabilities row again may double-count netting; the question does not clearly specify this operation.

@@ -20,3 +20,7 @@ Codex 6.1 medium review (docs/reviews/codex_round1_raw.md) found real defects; f
 
 ## 2026-12-03 Amendment 2 to pilot_v1 (no model calls yet)
 After Codex round 2 (review-stage/round2_raw.md: A=2, B=6 not ready). See configs/pilot/protocol.yaml amendments, LOCK.v2.json. New design docs: docs/document_layer_protocol.md, docs/confirmation_design.md. GPU benchmark deferred while another session's processes hold 5.6 GB of the 8 GB GPU.
+
+## 2026-12-03 annotation round 1 (annotators A=hyt, B=nl)
+Pilot audit (64 items): both sheets valid; q1/q2/q3 agreement 1.0 with zero N/Y flags; q4 agreement 1.0 (kappa 1.0, 17% flagged: all V8 inconsistent items and 3 half-unit rounding wordings); q5 exact agreement 75%, within-one 100%, mean 3.17 vs 3.08. 24 rows went to adjudication (13 low naturalness only, 8 intended V8 inconsistency, 3 half-unit tie convention); all proposed as PASS with limitations written in adjudication.csv (PROPOSED by Claude, human confirmation pending).
+Exemplar items: AAPL/2014 p38 all Y/Y/Y from both; JPM/2013 p209 disagreement on e3 (netting of securities sold short) -> JPM filing excluded. One exemplar source remains.
