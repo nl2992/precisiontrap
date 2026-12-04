@@ -27,3 +27,6 @@ Exemplar items: AAPL/2014 p38 all Y/Y/Y from both; JPM/2013 p209 disagreement on
 
 ## 2026-12-03 round 8 follow-up
 Reviewer round 8 (B=7 almost): (1) proposed adjudications were counting as complete -> final verdicts now BLANK (proposals live in final_note); audit_adjudicated is False until a human enters verdicts. (2) Half-unit tie objection (both annotators) -> Amendment 5 changes the V1 template to state the closed 0.5 bound explicitly (9 pilot items changed, 3 of them audited); targeted re-audit sheet artifacts/audit/reaudit_rounding.csv awaits two annotators. (3) status docs reconciled to one source, 66 calls, cap 100.
+
+## 2026-12-04 hardware check
+GPU has 8188 MiB total with about 2 GiB held by another session's process (pid 43064), leaving about 6 GiB. Analytic floors: Qwen bf16 6.32 GiB (not ruled out), SmolLM bf16 6.48 GiB (not ruled out), Phi bf16 8.17 GiB (cannot meet the 7.0 GiB rule, needs nf4). bitsandbytes is absent from the linguarisk venv and I will not modify that project's environment. The measured benchmark is postponed until the GPU is free; Phi nf4 additionally needs bitsandbytes installed in a project-local environment.
