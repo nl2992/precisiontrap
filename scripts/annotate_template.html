@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PrecisionTrap annotation</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:16px;color:#222}
+h1{font-size:20px} .bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;padding:8px 0;z-index:5}
+.card{border:1px solid #ccc;border-radius:8px;padding:14px;margin:12px 0;background:#fafafa}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px;font:13px/1.45 ui-monospace,monospace}
+.q{margin:8px 0} .q b{display:block} label{margin-right:14px} textarea{width:100%;height:60px}
+button{padding:6px 12px;margin-right:6px;cursor:pointer} .done{color:#0a7a2f;font-weight:600} .todo{color:#b45309}
+.tabs button.on{background:#222;color:#fff} small{color:#555} .warn{background:#fff7e0;border:1px solid #e8c766;padding:8px;border-radius:6px}
+</style></head><body>
+<h1>PrecisionTrap annotation</h1>
+<div class="warn">Work alone. Do not discuss items with the other annotator or look for answers. Judge the TEXT only. Everything autosaves in this browser; export the CSV when done (and re-export if you change something).</div>
+<div class="bar">
+ Annotator: <label><input type="radio" name="who" value="A"> A</label><label><input type="radio" name="who" value="B"> B</label>
+ <span class="tabs"><button id="t1" class="on">Part 1: pilot text audit</button><button id="t2">Part 2: document exemplars</button></span>
+ <span id="prog"></span><br><button id="e1">Export Part 1 CSV</button><button id="e2">Export Part 2 CSV</button>
+</div>
+<div id="main"></div>
+<script>
+const DATA=__DATA__; let who=null, part=1, S={};
+const key=()=>"pt_annot_"+who; let NOSTORE=false; const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){NOSTORE=true}};
+const load=()=>{try{S=JSON.parse(localStorage.getItem(key())||"{}")}catch(e){S={};NOSTORE=true}};
+const E=(s)=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const Q1={q1_all_encoded_entailed:["Y","N"],q2_missing_constraint:["Y","N"],q3_target_units_correct:["Y","N"],q4_alt_reading:["Y","N"]};
+const EXQ=[["e1_equivalent","Do the three versions (formal, prose, document) carry the SAME information about the target, given the stated intervention?"],
+ ["e2_nothing_else_fixes","Is it true that NOTHING else in the document (other sentences, other table cells, arithmetic from other cells) fixes or narrows the edited quantity or the target beyond what the formal version states?"],
+ ["e3_definitions_correct","Are the question, target (x1 - x2 or x1 + x2), quantity, period, scale and basis stated in the header correct for this document?"]];
+function r1(){let h="";DATA.pilot.forEach((p,i)=>{const s=S["p"+p.audit_id]||{};const ok=DATA.questions.every(q=>s[q]);
+ h+=`<div class="card"><b>${i+1}/${DATA.pilot.length}</b> <span class="${ok?"done":"todo"}">${ok?"done":"todo"}</span> <small>id ${p.audit_id}</small>
+ <p><b>Document</b></p><pre>${E(p.document)}</pre><p><b>Question:</b> ${E(p.question)} <small>(unit: ${E(p.unit)})</small></p>
+ <p><b>Encoded target:</b> <code>${E(p.target_encoded)}</code></p><p><b>Each sentence is MEANT to say:</b></p><pre>${E(p.encoded_constraints)}</pre>`;
+ for(const q in Q1)h+=`<div class="q"><b>${q}: ${E(DATA.bin[q])}</b>`+Q1[q].map(v=>`<label><input type="radio" name="${p.audit_id}${q}" ${s[q]===v?"checked":""} onchange="set1('${p.audit_id}','${q}','${v}')">${v}</label>`).join("")+`</div>`;
+ h+=`<div class="q"><b>q5_natural_1to5: ${E(DATA.bin.q5_natural_1to5||"1 = stilted, 5 = reads like real financial prose")}</b>`+[1,2,3,4,5].map(v=>`<label><input type="radio" name="${p.audit_id}q5" ${s.q5_natural_1to5==v?"checked":""} onchange="set1('${p.audit_id}','q5_natural_1to5','${v}')">${v}</label>`).join("")+`</div>
+ <div class="q"><b>Notes</b> <small>(REQUIRED, with sentence ids s1, s2.., if q1=N, q2=Y, q3=N or q4=Y)</small><textarea oninput="note1('${p.audit_id}',this.value)">${E(s.notes||"")}</textarea></div></div>`});return h}
+function set1(id,q,v){S["p"+id]=S["p"+id]||{};S["p"+id][q]=v;save();prog()}
+function note1(id,v){S["p"+id]=S["p"+id]||{};S["p"+id].notes=v;save()}
+function r2(){let h="<p>For each item, read the <b>three</b> versions of the same information. They should say the same thing about the target; the document is the original filing excerpt with the stated edit (blanked cells and/or an added note).</p>";
+ DATA.exemplars.forEach((x,i)=>{const s=S["x"+x.item_id]||{};const ok=EXQ.every(q=>s[q[0]]);
+ h+=`<div class="card"><b>${i+1}/${DATA.exemplars.length}</b> <span class="${ok?"done":"todo"}">${ok?"done":"todo"}</span> <small>${E(x.item_id)}</small>
+ <p><b>FORMAL</b></p><pre>${E(x.formal)}</pre><p><b>PROSE</b></p><pre>${E(x.prose)}</pre><details><summary><b>DOCUMENT (click to expand)</b></summary><pre>${E(x.document)}</pre></details>`;
+ EXQ.forEach(([q,t])=>{h+=`<div class="q"><b>${E(t)}</b>`+["Y","N"].map(v=>`<label><input type="radio" name="${x.item_id}${q}" ${s[q]===v?"checked":""} onchange="set2('${x.item_id}','${q}','${v}')">${v}</label>`).join("")+`</div>`});
+ h+=`<div class="q"><b>Notes</b> <small>(REQUIRED if any answer is N: say which sentence or cell)</small><textarea oninput="note2('${x.item_id}',this.value)">${E(s.notes||"")}</textarea></div></div>`});return h}
+function set2(id,q,v){S["x"+id]=S["x"+id]||{};S["x"+id][q]=v;save();prog()}
+function note2(id,v){S["x"+id]=S["x"+id]||{};S["x"+id].notes=v;save()}
+function prog(){if(!who){document.getElementById("prog").textContent="";return}
+ const a=DATA.pilot.filter(p=>DATA.questions.every(q=>(S["p"+p.audit_id]||{})[q])).length,b=DATA.exemplars.filter(x=>EXQ.every(q=>(S["x"+x.item_id]||{})[q[0]])).length;
+ document.getElementById("prog").textContent=` Part 1: ${a}/${DATA.pilot.length}  Part 2: ${b}/${DATA.exemplars.length}`}
+function render(){if(NOSTORE)document.getElementById("prog").insertAdjacentHTML("afterend","<b style=\"color:#b00\"> (autosave unavailable here: export before closing!)</b>");document.getElementById("main").innerHTML=!who?"<p>Pick annotator A or B first.</p>":(part==1?r1():r2());prog()}
+document.querySelectorAll("input[name=who]").forEach(r=>r.onchange=()=>{who=r.value;load();render()});
+t1.onclick=()=>{part=1;t1.className="on";t2.className="";render()};t2.onclick=()=>{part=2;t2.className="on";t1.className="";render()};
+const csv=(rows)=>rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+function dl(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv"}));a.download=name;a.click()}
+e1.onclick=()=>{if(!who)return alert("Pick A or B");const miss=DATA.pilot.filter(p=>!DATA.questions.every(q=>(S["p"+p.audit_id]||{})[q])).length;
+ if(miss&&!confirm(miss+" rows are incomplete. Export anyway? (audit.py will reject incomplete sheets)"))return;
+ const need=DATA.pilot.filter(p=>{const s=S["p"+p.audit_id]||{};return (s.q1_all_encoded_entailed=="N"||s.q2_missing_constraint=="Y"||s.q3_target_units_correct=="N"||s.q4_alt_reading=="Y")&&!(s.notes||"").trim()}).length;
+ if(need&&!confirm(need+" flagged rows have no note. Export anyway?"))return;
+ const rows=[DATA.columns].concat(DATA.pilot.map(p=>{const s=S["p"+p.audit_id]||{};return DATA.columns.map(c=>c in p?p[c]:(c=="problem_sentences_or_notes"?s.notes||"":s[c]||""))}));
+ dl("annotator_"+who+".csv",csv(rows))};
+e2.onclick=()=>{if(!who)return alert("Pick A or B");const cols=["item_id"].concat(EXQ.map(q=>q[0])).concat(["notes"]);
+ dl("exemplar_ratings_"+who+".csv",csv([cols].concat(DATA.exemplars.map(x=>{const s=S["x"+x.item_id]||{};return [x.item_id].concat(EXQ.map(q=>s[q[0]]||"")).concat([s.notes||""])}))))};
+render();
+</script></body></html>
