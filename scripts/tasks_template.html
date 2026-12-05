@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PrecisionTrap: my tasks</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px;color:#222}
+h1{font-size:20px} h2{font-size:17px;margin-top:28px;border-bottom:2px solid #222}
+.card{border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0;background:#fafafa}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px;font:13px/1.45 ui-monospace,monospace}
+table{border-collapse:collapse;font-size:13px} td,th{border:1px solid #ccc;padding:3px 8px}
+button{padding:6px 12px;margin:4px 6px 4px 0;cursor:pointer} textarea{width:100%;height:50px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;padding:6px 0;z-index:5}
+.ok{color:#0a7a2f;font-weight:600} .no{color:#b45309} select{font-size:15px} small{color:#555}
+.tabs button.on{background:#222;color:#fff}
+</style></head><body>
+<h1>PrecisionTrap: everything I still need from you</h1>
+<div class="bar tabs"><button id="b1" class="on">1 Adjudicate (24)</button><button id="b2">2 Re-rate 3 reworded items</button><button id="b3">3 Sign-off</button> <span id="prog"></span></div>
+<div id="main"></div>
+<script>
+const D=__DATA__; let tab=1, S={}; try{S=JSON.parse(localStorage.getItem("pt_tasks")||"{}")}catch(e){S={}};
+const sv=()=>{try{localStorage.setItem("pt_tasks",JSON.stringify(S))}catch(e){}};
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const g=(k)=>S[k]||{};
+function t1(){let h=`<p>Both annotators agreed on every substantive answer. These 24 rows were flagged (any issue by either) and need <b>your</b> verdict. My proposal is shown; it is only a suggestion. <button onclick="acceptAll()">Fill ALL with my proposals (you can still change each)</button> <button onclick="dl1()">Export adjudication.csv</button></p>`;
+ D.adj.forEach((r,i)=>{const s=g("a"+r.audit_id);h+=`<div class="card"><b>${i+1}/24</b> <small>${r.audit_id} | ${E(r.category)} | proposal: <b>${r.proposal}</b></small><pre>${E(r.document)}</pre>
+ <table><tr><th></th><th>q1 entailed</th><th>q2 missing</th><th>q3 target ok</th><th>q4 alt reading</th><th>q5</th><th>note</th></tr>
+ ${["A","B"].map(x=>`<tr><td>${x}</td><td>${r["q1_all_encoded_entailed_"+x]}</td><td>${r["q2_missing_constraint_"+x]}</td><td>${r["q3_target_units_correct_"+x]}</td><td>${r["q4_alt_reading_"+x]}</td><td>${r["q5_natural_1to5_"+x]}</td><td>${E(r["notes_"+x])}</td></tr>`).join("")}</table>
+ <p>Final verdict: <select onchange="sv1('${r.audit_id}','v',this.value)"><option value="">(choose)</option>${["pass","repair","exclude"].map(v=>`<option ${s.v===v?"selected":""}>${v}</option>`).join("")}</select>
+ ${r.category.startsWith("half")?"<small> (choose pass AFTER step 2 shows the new wording is fine)</small>":""}
+ <br><small>Note (optional; limitation to record)</small><textarea oninput="sv1('${r.audit_id}','n',this.value)">${E(s.n||"")}</textarea></div>`});return h}
+function sv1(id,k,v){S["a"+id]=S["a"+id]||{};S["a"+id][k]=v;sv();prog()}
+function acceptAll(){D.adj.forEach(r=>{const s=g("a"+r.audit_id);if(!s.v)sv1(r.audit_id,"v","pass")});render()}
+function t2(){let h=`<p>Amendment 5 reworded the V1 rounding sentences (the old "rounded to the nearest unit" left a tie-convention doubt). Each of the two annotators rates the <b>new</b> text on three items. <button onclick="dl2()">Export reaudit_rounding_filled.csv</button></p>`;
+ D.rea.forEach(r=>{h+=`<div class="card"><small>${r.audit_id}</small><pre>${E(r.new_document)}</pre><p><b>Question:</b> ${E(r.question)}</p>
+ ${["A","B"].map(x=>{const s=g("r"+r.audit_id+x);return `<p><b>Annotator ${x}</b> &nbsp; q1 text entails the encoded constraints (closed bound +-0.5)?
+ ${["Y","N"].map(v=>`<label><input type="radio" name="r${r.audit_id}${x}1" ${s.q1===v?"checked":""} onchange="sv2('${r.audit_id}${x}','q1','${v}')">${v}</label>`).join(" ")}
+ &nbsp; q4 could a careful reader read it differently?
+ ${["Y","N"].map(v=>`<label><input type="radio" name="r${r.audit_id}${x}4" ${s.q4===v?"checked":""} onchange="sv2('${r.audit_id}${x}','q4','${v}')">${v}</label>`).join(" ")}
+ <br><textarea placeholder="note (required if q1=N or q4=Y)" oninput="sv2('${r.audit_id}${x}','n',this.value)">${E(s.n||"")}</textarea></p>`}).join("")}</div>`});return h}
+function sv2(k,f,v){S["r"+k]=S["r"+k]||{};S["r"+k][f]=v;sv();prog()}
+function t3(){const a=D.adj.every(r=>g("a"+r.audit_id).v), rr=D.rea.every(r=>["A","B"].every(x=>{const s=g("r"+r.audit_id+x);return s.q1&&s.q4})), c=S.chk||{};
+ const items=[["variant","I confirm the variant choice (24 bases x 8 variants V0,V1,V1c,V2,V3,V8,V9,V10; arms B0-B3) as described in docs/pilot_protocol.md"],["gpu","I confirm the hardware benchmark was run and its precision amendment recorded (hardware_freeze_done). NOT TRUE YET: leave unchecked until it is"]];
+ return `<p>Status: step 1 ${a?'<span class="ok">complete</span>':'<span class="no">incomplete</span>'}; step 2 ${rr?'<span class="ok">complete</span>':'<span class="no">incomplete</span>'}.</p>
+ ${items.map(([k,t])=>`<p><label><input type="checkbox" ${c[k]?"checked":""} onchange="chk('${k}',this.checked)"> ${t}</label></p>`).join("")}
+ <p>This writes <code>pilot_v1.json</code> bound to protocol sha256 <code>${D.proto_sha.slice(0,12)}...</code>. Save it as <code>precisiontrap/artifacts/signoff/pilot_v1.json</code>. The launcher refuses to run unless every flag is true, so exporting early is harmless.</p>
+ <button onclick="dl3()">Export pilot_v1.json</button>`}
+function chk(k,v){S.chk=S.chk||{};S.chk[k]=v;sv();prog()}
+function prog(){const a=D.adj.filter(r=>g("a"+r.audit_id).v).length,b=D.rea.filter(r=>["A","B"].every(x=>{const s=g("r"+r.audit_id+x);return s.q1&&s.q4})).length;
+ document.getElementById("prog").textContent=` step 1: ${a}/${D.adj.length}  step 2: ${b}/${D.rea.length}`}
+function render(){document.getElementById("main").innerHTML=tab==1?t1():tab==2?t2():t3();prog()}
+[1,2,3].forEach(n=>document.getElementById("b"+n).onclick=()=>{tab=n;[1,2,3].forEach(m=>document.getElementById("b"+m).className=m==n?"on":"");render()});
+const csv=rows=>rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([type=="text/csv"?"﻿"+text:text],{type}));a.download=name;a.click()}
+function dl1(){const miss=D.adj.filter(r=>!g("a"+r.audit_id).v).length;if(miss&&!confirm(miss+" rows have no verdict. Export anyway? (they stay incomplete)"))return;
+ const cols=D.adj_cols, last="final_verdict(pass|repair|exclude)";
+ dl("adjudication.csv",csv([cols].concat(D.adj.map(r=>cols.map(c=>c==last?(g("a"+r.audit_id).v||""):c=="final_note"?(g("a"+r.audit_id).n||""):r[c])))),"text/csv")}
+function dl2(){const cols=Object.keys(D.rea[0]);dl("reaudit_rounding_filled.csv",csv([["audit_id","annotator","q1_entailed","q4_alt_reading","note"]].concat(D.rea.flatMap(r=>["A","B"].map(x=>{const s=g("r"+r.audit_id+x);return [r.audit_id,x,s.q1||"",s.q4||"",s.n||""]})))),"text/csv")}
+function dl3(){const c=S.chk||{};const o={protocol_sha256:D.proto_sha,variant_choice_confirmed_by_user:!!c.variant,audit_items:64,audit_adjudicated:D.adj.every(r=>g("a"+r.audit_id).v)&&D.rea.every(r=>["A","B"].every(x=>{const s=g("r"+r.audit_id+x);return s.q1==="Y"&&s.q4==="N"})),hardware_freeze_done:!!c.gpu,signed_at:new Date().toISOString()};
+ dl("pilot_v1.json",JSON.stringify(o,null,2),"application/json")}
+render();
+</script></body></html>
